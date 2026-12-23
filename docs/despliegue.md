@@ -9,7 +9,7 @@ Cuidado: con ese workflow, un push a `main` corre los tests y, si pasan, publica
 1. `npm test` en verde y el recibo de la tarea cerrado.
 2. Preguntar al usuario, una sola vez y todo junto: ¿desplegamos?, ¿con backup?, ¿hay que guardar alguna credencial?
 3. Si quiere backup, lo hace el agente, sin pasos manuales:
-   - etiqueta `prod-AAAAMMDD-HHMM` en el commit que se publica;
+   - carpeta `prod-AAAAMMDD-HHMM` con el commit publicado anotado en `LEEME.txt`;
    - copia del repositorio completo (`git bundle`) y de la página en línea, con su SHA-256, en `../landing RLJMDP - backups/`;
    - comprobar que la copia se puede descomprimir y que coincide.
 4. Si falla un test en GitHub, no se publica y queda la versión anterior.
@@ -17,7 +17,15 @@ Cuidado: con ese workflow, un push a `main` corre los tests y, si pasan, publica
 
 ## Volver atrás
 
-Publicar otra vez la última etiqueta `prod-*` buena. Si la etiqueta no alcanza, usar la copia comprimida.
+Solo se publica lo que está en `main`. Para volver a una versión buena, sin borrar historia:
+
+```bash
+git restore --source=<commit bueno> --staged --worktree :/
+git commit -m "revert: volver a <commit bueno>"
+git push origin main
+```
+
+El commit bueno anterior a esta landing es `49d3be8`. Si GitHub no lo tuviera, está en el backup (`git clone rljmdp.bundle`).
 
 ## Credenciales
 

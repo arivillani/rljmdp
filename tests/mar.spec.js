@@ -1,12 +1,13 @@
 // @ts-check
 // S14 con el mar en movimiento. Necesita placa de video: js/mar.js no arranca con dibujo por software (S14.f), así que
-// sin ella (CI) los tests que miran el canvas se saltean y lo dicen.
+// sin ella (CI) los tests que miran el canvas se saltean y lo dicen. En Linux no se pasa --enable-gpu: activaría el dibujo
+// por software, y cada captura tardaría segundos.
 const { test, expect } = require('@playwright/test');
 const { MIN_CONTRAST, scrollTo, lowContrast } = require('./ayudas');
 
 test.use({
   contextOptions: { reducedMotion: 'no-preference' },
-  launchOptions: { args: process.platform === 'win32' ? ['--use-angle=d3d11', '--enable-gpu', '--ignore-gpu-blocklist'] : ['--enable-gpu'] },
+  launchOptions: { args: process.platform === 'win32' ? ['--use-angle=d3d11', '--enable-gpu', '--ignore-gpu-blocklist'] : [] },
 });
 
 /** Saltea el test si el navegador no tiene WebGL2 acelerado. */
