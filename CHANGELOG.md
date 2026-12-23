@@ -7,6 +7,7 @@ Lo más nuevo arriba. Cada tarea cerrada suma su línea.
 ### Publicación
 - Esta versión reemplaza a la anterior en https://arivillani.github.io/rljmdp/. El historial del repositorio original se conserva completo.
 - Backup previo del repositorio y de la página en línea, con restauración probada.
+- Los tests en GitHub corren sobre Ubuntu 24.04, la última versión que admite nuestro Playwright.
 
 ### Solo los textos de la página de Ariel
 - Se quitaron todos los textos redactados por nosotros: «Qué es la masonería», «Esoterismo y símbolo», «Masonería y vida pública», el lema, la virtud y el deber, la cronología de Pueyrredón y cuatro fuentes.
