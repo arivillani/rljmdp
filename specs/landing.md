@@ -206,6 +206,7 @@ Criterios:
 
 Los textos son los de `specs/contenido.md`, literales. Estructura fija de cada sección:
 `section.bloque#id > div.bloque__cabeza (p.leyenda + h2) + div.bloque__cuerpo (resto)`. Los motivos de S14 van aparte, como primer hijo `div.cosmos` de la sección.
+En `principios`, cada `###` con su párrafo también es un `article.hito`, sin leyenda.
 Los grupos `~` + `###` + párrafos son `article.hito`. Los `?` son `details.pliegue > summary`, y su contenido sigue hasta el próximo `?`, `~` o sección.
 
 Criterios:
