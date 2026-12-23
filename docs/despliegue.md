@@ -1,6 +1,6 @@
 # Despliegue
 
-Producción prevista: GitHub Pages, con `.github/workflows/pages.yml`. **Todavía no hay repositorio remoto**: nada se publica.
+Producción: https://arivillani.github.io/rljmdp/, en GitHub Pages, desde `main` de `arivillani/rljmdp` (repositorio público) con `.github/workflows/pages.yml`.
 
 Cuidado: con ese workflow, un push a `main` corre los tests y, si pasan, publica. Por eso un push a `main` cuenta como despliegue.
 
@@ -10,9 +10,10 @@ Cuidado: con ese workflow, un push a `main` corre los tests y, si pasan, publica
 2. Preguntar al usuario, una sola vez y todo junto: ¿desplegamos?, ¿con backup?, ¿hay que guardar alguna credencial?
 3. Si quiere backup, lo hace el agente, sin pasos manuales:
    - etiqueta `prod-AAAAMMDD-HHMM` en el commit que se publica;
-   - copia comprimida de `_site/` con su SHA-256, fuera del repositorio;
+   - copia del repositorio completo (`git bundle`) y de la página en línea, con su SHA-256, en `../landing RLJMDP - backups/`;
    - comprobar que la copia se puede descomprimir y que coincide.
-4. Después de publicar, abrir el sitio y confirmar que es la versión nueva.
+4. Si falla un test en GitHub, no se publica y queda la versión anterior.
+5. Después de publicar, abrir el sitio y confirmar que es la versión nueva.
 
 ## Volver atrás
 
@@ -20,7 +21,8 @@ Publicar otra vez la última etiqueta `prod-*` buena. Si la etiqueta no alcanza,
 
 ## Credenciales
 
-GitHub Pages no necesita ninguna: el workflow usa el permiso temporal de GitHub. Si más adelante hace falta una, va a los
+GitHub Pages no necesita ninguna: el workflow usa el permiso temporal de GitHub. Para subir, el usuario inicia sesión en la ventana
+de GitHub que abre git. Los commits llevan el correo privado de GitHub (`…@users.noreply.github.com`), porque el repositorio es público. Si más adelante hace falta una, va a los
 Secrets de GitHub o al administrador de credenciales de Windows, nunca a un archivo del repositorio.
 
 ## Después del MVP (DevSecOps)

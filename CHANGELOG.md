@@ -4,6 +4,10 @@ Lo más nuevo arriba. Cada tarea cerrada suma su línea.
 
 ## 23/12/2026
 
+### Publicación
+- Esta versión reemplaza a la anterior en https://arivillani.github.io/rljmdp/. El historial del repositorio original se conserva completo.
+- Backup previo del repositorio y de la página en línea, con restauración probada.
+
 ### Solo los textos de la página de Ariel
 - Se quitaron todos los textos redactados por nosotros: «Qué es la masonería», «Esoterismo y símbolo», «Masonería y vida pública», el lema, la virtud y el deber, la cronología de Pueyrredón y cuatro fuentes.
 - Se sumaron textos de su página que faltaban: «El progreso comienza en uno mismo», los dos lemas y el nombre completo del taller y de la Gran Logia.
