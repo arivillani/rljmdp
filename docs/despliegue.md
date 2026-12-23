@@ -13,6 +13,7 @@ Cuidado: con ese workflow, un push a `main` corre los tests y, si pasan, publica
    - copia del repositorio completo (`git bundle`) y de la página en línea, con su SHA-256, en `../landing RLJMDP - backups/`;
    - comprobar que la copia se puede descomprimir y que coincide.
 4. Si falla un test en GitHub, no se publica y queda la versión anterior.
+   Si los tests pasan pero falla `deploy-pages` con «No artifacts named "github-pages"» y el paquete figura en la corrida, es un tropiezo de GitHub: se reintenta.
 5. Después de publicar, abrir el sitio y confirmar que es la versión nueva.
 
 ## Volver atrás
