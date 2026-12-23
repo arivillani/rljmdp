@@ -1,5 +1,5 @@
-// Lámina propia para «yrurtia»: catorce figuras arrastran una piedra colosal hacia la luz. Evoca la escena de «Canto al
-// trabajo»; no reproduce la obra. node scripts/laminas/piedra.cjs [salida.webp] [prueba.png]
+// Lámina propia para «yrurtia»: una piedra colosal, apenas desbastada, frente a la luz. Sin figuras (pedido de Ariel).
+// node scripts/laminas/piedra.cjs [salida.webp] [prueba.png]
 const { chromium } = require('playwright');
 const fs = require('fs'), path = require('path');
 const M = path.resolve(__dirname, '../..');
@@ -9,7 +9,7 @@ const M = path.resolve(__dirname, '../..');
   const r = await p.evaluate(async ({ q, niveles }) => {
     const { desenfocar, muestra, trazar, entintar } = Buril;
     const w = 1600, h = 1000, N = w * h;
-    const X0 = w * 0.36, Y0 = h * 0.80, f = 1500, OJO = 1.7, ZG = 60;          // horizonte, foco, altura del ojo, distancia de la gente
+    const X0 = w * 0.36, Y0 = h * 0.80, f = 1500, OJO = 1.7, ZG = 60;          // horizonte, foco, altura del ojo, distancia de referencia
     const LUZ = -11;                                                          // la claridad, en metros a la izquierda del centro
     const norma = (v) => { const l = Math.hypot(...v); return v.map((c) => c / l); }, punto = (a, c) => a[0] * c[0] + a[1] * c[1] + a[2] * c[2];
     const cruz = (a, c) => [a[1] * c[2] - a[2] * c[1], a[2] * c[0] - a[0] * c[2], a[0] * c[1] - a[1] * c[0]];
@@ -51,7 +51,7 @@ const M = path.resolve(__dirname, '../..');
         const t = OJO / -dy, x = dx * t, a = i - (X0 + LUZ * f / ZG), baja = j - Y0;
         const haz = Math.exp(-Math.pow(Math.abs(a) / (430 + 1.5 * baja), 2));
         tono = (0.86 * haz + 0.05 * Math.exp(-Math.max(0, a) / 500)) * Math.min(1, Math.pow(Math.max(0, (t - 12) / 40), 0.9)) * (0.62 + 0.7 * fbm(x * 0.35, t * 0.10));
-        if (x > 6) tono *= 0.10 + 0.90 * Math.exp(-(x - 6) / 3.5);  // sombra de la piedra
+        if (x > 6 && (t < 92 || i > 900)) tono *= 0.10 + 0.90 * Math.exp(-(x - 6) / 3.5);  // sombra de la piedra
         zona = 1;
       } else { tono = cielo(i, Y0 - j) * (0.70 + 0.55 * fbm(i * 0.004 + 3, j * 0.03)); zona = 2; }
       T[o] = Math.min(1, Math.max(0, tono)); D[o] = ang; Z[o] = zona;
@@ -65,28 +65,6 @@ const M = path.resolve(__dirname, '../..');
     }
     const k = 2, big = new OffscreenCanvas(w * k, h * k), z = big.getContext('2d'); z.strokeStyle = '#f0ebe3'; z.lineCap = 'round';
     entintar(z, trazos, { tono: (x, y) => Math.pow(tono(x, y), 0.85), ancho: (x, y) => { const c = Z[(y | 0) * w + (x | 0)]; return c === 1 ? 2.3 + 3 * Math.min(1, Math.max(0, (y - Y0) / 170)) : c === 2 ? 3.3 : 3.6; }, escala: k, corte: 0.02, pulso: 0.05 });
-    /* La gente: catorce siluetas a contraluz, inclinadas por el esfuerzo, y dos sogas. */
-    const m = f / ZG * k, pie = Y0 * k + OJO * m, px = (x) => X0 * k + x * m; z.lineJoin = 'round';
-    const figura = (x, alto, inc, paso, frente) => {
-      const E = m * alto, cad = [px(x), pie - E * 0.50], dir = -1, s = Math.sin(inc), c = Math.cos(inc);
-      const hombro = [cad[0] + dir * E * 0.33 * s, cad[1] - E * 0.33 * c], cab = [hombro[0] + dir * E * 0.13 * Math.sin(inc + 0.25), hombro[1] - E * 0.13 * Math.cos(inc + 0.25)];
-      const linea = (ancho, ...pts) => { z.lineWidth = ancho * E; z.beginPath(); z.moveTo(...pts[0]); for (const q of pts.slice(1)) z.lineTo(...q); z.stroke(); };
-      linea(0.135, cad, [(cad[0] + hombro[0]) / 2 - dir * 0.012 * E, (cad[1] + hombro[1]) / 2], hombro);                    // torso
-      linea(0.095, cad, [cad[0] + dir * E * (0.10 + 0.10 * paso), pie - E * 0.27], [cad[0] + dir * E * (0.06 + 0.12 * paso), pie - E * 0.02]); // pierna que avanza
-      linea(0.090, cad, [cad[0] - dir * E * (0.05 + 0.08 * paso), pie - E * 0.26], [cad[0] - dir * E * (0.20 + 0.14 * paso), pie - E * 0.015]); // pierna que empuja
-      z.beginPath(); z.ellipse(cab[0], cab[1], E * 0.058, E * 0.070, 0, 0, 7); z.fill();
-      const mano = frente ? [hombro[0] + dir * E * 0.16, hombro[1] + E * 0.17] : [hombro[0] - dir * E * 0.02, hombro[1] + E * 0.05];
-      linea(0.055, hombro, [hombro[0] + dir * E * 0.05, hombro[1] + E * 0.14], mano);
-      return hombro;
-    };
-    z.globalCompositeOperation = 'destination-out'; z.strokeStyle = z.fillStyle = '#000';
-    const filas = [[], []];
-    for (let i = 0; i < 14; i++) { const fila = i % 2, x = -19.5 + i * 1.72 + (az() - 0.5) * 0.5; filas[fila].push(figura(x, 1.72 + 0.16 * az() - (i === 5 ? 0.25 : 0), 0.50 + 0.22 * az() + (i > 9 ? 0.08 : 0), az(), az() > 0.45)); }
-    const nudo = [[px(9.4), pie - 3.0 * m], [px(9.8), pie - 2.2 * m]];
-    filas.forEach((fila, i) => { z.lineWidth = 0.075 * m; z.beginPath(); z.moveTo(...fila[0]); for (const q of fila.slice(1)) z.lineTo(...q); const u = fila[fila.length - 1]; z.quadraticCurveTo((u[0] + nudo[i][0]) / 2, (u[1] + nudo[i][1]) / 2 + 0.12 * m, ...nudo[i]); z.stroke(); });
-    /* sombras largas hacia quien mira */
-    filas.flat().forEach(([x]) => { const g = z.createLinearGradient(0, pie, 0, pie + 5 * m); g.addColorStop(0, 'rgba(0,0,0,.85)'); g.addColorStop(1, 'rgba(0,0,0,0)'); z.fillStyle = g; const cx = px(LUZ), a = (x - cx) * 0.55; z.beginPath(); z.moveTo(x + 0.1 * m, pie - 2); z.lineTo(x + 0.75 * m, pie - 2); z.lineTo(x + 1.0 * m + a, pie + 5 * m); z.lineTo(x - 0.1 * m + a, pie + 5 * m); z.fill(); });
-    z.globalCompositeOperation = 'source-over';
     const fin = document.createElement('canvas'); fin.width = w; fin.height = h; const y = fin.getContext('2d'); y.imageSmoothingQuality = 'high'; y.drawImage(big, 14 * k, 9 * k, (w - 28) * k, (h - 18) * k, 0, 0, w, h);
     const im = y.getImageData(0, 0, w, h), e = im.data; for (let i = 0; i < e.length; i += 4) { const v = Math.round(e[i + 3] / 255 * niveles) / niveles; e[i] = 240; e[i + 1] = 235; e[i + 2] = 227; e[i + 3] = Math.round(v * 255); } y.putImageData(im, 0, 0);
     const web = fin.toDataURL('image/webp', q), mm = document.createElement('canvas'); mm.width = w; mm.height = h; const mg = mm.getContext('2d'); mg.fillStyle = '#1b0303'; mg.fillRect(0, 0, w, h); mg.drawImage(fin, 0, 0);

@@ -40,7 +40,7 @@ Vértigo y silencio, no espectáculo. Ante la duda, más vacío y menos luz.
 
 - `pueyrredon-buril.webp`: grabado hecho por código a partir de `pueyrredon.jpg` (`retrato.cjs`).
 - `templo-buril.webp`: obra propia, dibujada por código (`templo.cjs`). La figura humana, mínima, da la escala.
-- `piedra-buril.webp`: obra propia (`piedra.cjs`). Catorce figuras a contraluz arrastran una piedra colosal: evoca «Canto al trabajo», no la reproduce.
+- `piedra-buril.webp`: obra propia (`piedra.cjs`). Una piedra colosal, apenas desbastada, sola frente a la luz. Sin figuras humanas.
 - Dos trazados SVG de un píxel: triángulo con arcos de compás y Cruz del Sur (posiciones reales). Opacidad ≤ 0,34.
 
 ## Tipografía y espacios

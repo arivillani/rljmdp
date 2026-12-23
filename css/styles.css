@@ -657,7 +657,7 @@ body {
   margin-top: clamp(64px, 11vh, 110px);
 }
 
-/* 9 · La piedra: catorce figuras la arrastran hacia la luz */
+/* 9 · La piedra frente a la luz */
 #yrurtia {
   padding-top: 0;
 }
@@ -668,7 +668,7 @@ body {
   height: 100vh;
   margin-bottom: clamp(56px, 10vh, 110px);
   object-fit: cover;
-  object-position: 30% 100%;
+  object-position: 58% 100%;
 }
 
 #yrurtia h2 {
