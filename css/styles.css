@@ -5,6 +5,10 @@
   --rojo-950: #1b0303; /* fondo del documento, de la intro, de las secciones sólidas y del pie, theme-color, banda superior del velo y sombra del título */
   --rojo-800: #8a0b12; /* lacre: tinte del velo inferior, texto de la selección, favicon */
   --rojo-600: #b0262c; /* filetes del pie */
+  /* Margen lateral de todo el sitio. En un celular con muesca, de costado, el fondo llega al borde y el texto la esquiva (S15.d). */
+  --margen: clamp(24px, 4.5vw, 64px);
+  --margen-izq: max(var(--margen), env(safe-area-inset-left, 0px) + 12px);
+  --margen-der: max(var(--margen), env(safe-area-inset-right, 0px) + 12px);
 }
 
 html,
@@ -103,14 +107,14 @@ body {
 .hero {
   --phi: 1.6180339887;
   --mayus: 0.66; /* altura de mayúsculas de Times New Roman / Liberation Serif, en em */
-  --t-nombre: clamp(16px, min(4.2vw, 3vh), 24px);
+  --t-nombre: clamp(min(16px, 4.6vw), min(4.2vw, 3vh), 24px); /* por debajo de 348 px de ancho sigue achicándose (S15.a) */
   --t-ante: calc(var(--t-nombre) / var(--phi));
   --tr-nombre: calc(var(--t-nombre) * 0.14); /* = 0.14em del h1 */
   /* Borde superior de la cabeza (caja de S2: y 150 de 1424 px en el panorama de 2869×1424) con object-fit: cover y
      object-position 47% 15% del .hero__retrato: 150/1424 = 10,534 % del alto si la imagen escala por alto (hasta
      2,015:1); 15 % del alto − 2,217 % del ancho si escala por ancho. DEPENDE de esos tres datos (object-position,
      caja de la cabeza y geometría del panorama): si cambia alguno, hay que recalcular --cabeza (S4.f lo verifica). */
-  --cabeza: min(10.534svh, 15svh - 2.217vw);
+  --cabeza: min(10.534vh, 15vh - 2.217vw); /* en svh donde existe: ver @supports más abajo */
   --alto-bloque: calc(var(--t-ante) * var(--mayus) + var(--t-ante) / var(--phi) + var(--t-nombre) * var(--mayus));
   --titulo-top: clamp(12px, (var(--cabeza) - var(--alto-bloque)) / (1 + var(--phi)), 48px);
   position: relative;
@@ -118,9 +122,24 @@ body {
   height: 100vh;
   height: 100svh;
   padding-top: var(--titulo-top);
-  overflow: clip;
+  overflow: hidden; /* clip, en el @supports de abajo */
   isolation: isolate;
   background: var(--rojo-950);
+}
+
+/* Respaldos para navegadores de 2021 (S15.e). Sin clip, los elementos sticky no acompañan al scroll, pero nada desborda; va
+   en @supports porque Lightning CSS descarta un `overflow: hidden` seguido de `overflow: clip`. Y una variable no tiene
+   respaldo por cascada: con svh sin soporte, el valor entero se pierde. */
+@supports (overflow: clip) {
+  .hero {
+    overflow: clip;
+  }
+}
+
+@supports (height: 1svh) {
+  .hero {
+    --cabeza: min(10.534svh, 15svh - 2.217vw);
+  }
 }
 
 /* Panorama (assets/img/pueyrredon-panorama.jpg, 2869×1424) a sangre completa (S2).
@@ -241,14 +260,13 @@ body {
 /* Pie con la estructura de la referencia (L12): bloques de ancho completo separados por filetes finos,
    alineados a la izquierda, todo en Lorem ipsum y con los colores de la paleta. */
 .pie {
-  --pie-margen: clamp(24px, 4.5vw, 64px);
   margin: 0;
   background: var(--rojo-950);
 }
 
 .pie__bloque {
   margin: 0;
-  padding: 32px var(--pie-margen);
+  padding: 32px var(--margen-der) 32px var(--margen-izq);
   text-align: left;
 }
 
@@ -269,7 +287,7 @@ body {
 .pie p {
   /* Medida de 60ch (≤ 64ch, S9): con Times a 14 px son ≈ 70 caracteres por renglón, bajo el tope de 75 (64ch daba 78).
      La caja (y su filete) sigue a ancho completo. */
-  padding-inline-end: max(var(--pie-margen), calc(100% - var(--pie-margen) - 60ch));
+  padding-inline-end: max(var(--margen-der), calc(100% - var(--margen-izq) - 60ch));
   color: var(--blanco);
   font-size: 14px;
   line-height: 1.7;
@@ -311,7 +329,7 @@ body {
 /* Ancho fijo de 260 px ≈ la medida de los párrafos (60ch de 14 px = 420 px) / φ; nunca más que el ancho disponible. */
 .pie__logo {
   display: block;
-  width: min(260px, 100vw - 2 * var(--pie-margen));
+  width: min(260px, 100vw - var(--margen-izq) - var(--margen-der));
   height: auto;
 }
 
@@ -358,19 +376,24 @@ body {
 }
 
 .bloque {
-  --margen: clamp(24px, 4.5vw, 64px); /* el mismo borde izquierdo que el pie */
   --aire: clamp(120px, 24vh, 260px);
   --filete: rgb(240 235 227 / 0.22);
   position: relative;
   isolation: isolate;
-  overflow: clip;
+  overflow: hidden; /* clip donde existe: ver @supports junto al hero */
   display: grid;
-  grid-template-columns: [todo-start] var(--margen) [texto-start] minmax(0, 0.382fr) [aurea] minmax(0, 0.618fr) [texto-end] var(--margen) [todo-end];
+  grid-template-columns: [todo-start] var(--margen-izq) [texto-start] minmax(0, 0.382fr) [aurea] minmax(0, 0.618fr) [texto-end] var(--margen-der) [todo-end];
   align-content: start;
   padding-block: var(--aire);
   color: var(--blanco);
   font-size: 17px;
   line-height: 1.7;
+}
+
+@supports (overflow: clip) {
+  .bloque {
+    overflow: clip;
+  }
 }
 
 /* Bruma: el mar se apaga detrás de los textos largos, sin borde. */
@@ -552,7 +575,11 @@ body {
   margin-bottom: 44px;
 }
 
-/* ---- Láminas a buril y trazados de escuadra y compás ---- */
+/* ---- Láminas a buril y trazados de escuadra y compás ----
+   Cada lámina tiene un motivo que no se corta en ninguna pantalla (S15.b). Las de templo y «Canto al trabajo» miden
+   1600×1000 y llenan su caja con object-fit: cover, así que la caja decide qué se ve: su ancho se limita según el alto de
+   la pantalla (para no cortar arriba) y su alto según el ancho (para no cortar a los lados). Van en svh: en el celular, la
+   parte que se ve con las barras del navegador puestas. */
 .lamina {
   display: block;
   z-index: -1;
@@ -604,11 +631,14 @@ body {
 
 #progreso .lamina {
   grid-column: todo;
-  width: 100%;
-  height: 100vh;
+  justify-self: end;
+  width: min(100%, 160vh);
+  width: min(100%, 160svh);
+  height: min(100vh, 138vw);
+  height: min(100svh, 138vw);
   margin-bottom: clamp(56px, 10vh, 110px);
   object-fit: cover;
-  object-position: 68% 100%;
+  object-position: 70.6% 100%;
 }
 
 #progreso h2 {
@@ -661,8 +691,10 @@ body {
 
 #yrurtia .lamina {
   grid-column: todo;
-  width: 100%;
-  height: 100vh;
+  width: min(100%, 220vh);
+  width: min(100%, 220svh);
+  height: min(100vh, 62.5vw);
+  height: min(100svh, 62.5vw);
   margin-bottom: clamp(56px, 10vh, 110px);
   object-fit: cover;
   object-position: 50% 100%;
@@ -729,7 +761,8 @@ body {
   max-width: 720px;
 }
 
-@media (min-width: 900px) {
+/* Pantallas apaisadas: computadora, tableta y celular de costado. Todo lo demás es una sola columna (más abajo). */
+@media (min-width: 560px) and (orientation: landscape) {
   .bloque__cuerpo {
     grid-column: aurea / texto-end;
   }
@@ -744,7 +777,7 @@ body {
 
   #taller .bloque__cuerpo {
     grid-column: texto;
-    max-width: 32vw;
+    max-width: max(32vw, 340px);
   }
 
   /* Los tres textos caen en los vértices de un triángulo; adentro queda el mar. */
@@ -752,7 +785,7 @@ body {
     grid-column: texto;
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    column-gap: 72px;
+    column-gap: clamp(24px, 5vw, 72px);
   }
 
   #principios .bloque__cabeza,
@@ -797,7 +830,9 @@ body {
     grid-column: 1 / -1;
     justify-self: end;
     width: min(74vw, 140vh);
+    width: min(74vw, 140svh);
     height: 100vh;
+    height: 100svh;
     margin-right: -11vw;
     object-fit: cover;
     object-position: 50% 9%;
@@ -817,7 +852,7 @@ body {
 
   #pueyrredon .bloque__cabeza,
   #pueyrredon .bloque__cuerpo {
-    max-width: 30vw;
+    max-width: max(30vw, 290px);
   }
 
   #historia .bloque__cabeza {
@@ -852,17 +887,153 @@ body {
   #acercarse .bloque__cabeza,
   #acercarse .bloque__cuerpo {
     grid-column: aurea / texto-end;
-    max-width: 32vw;
+    max-width: max(32vw, 340px);
   }
 }
 
-@media (max-width: 899px) {
-  .travesia {
-    height: 100vh;
+/* Celular de costado (S15.c): poco alto y mucho ancho. El título va a la izquierda y el texto a su derecha, y el aire se
+   mide con la pantalla. */
+@media (min-width: 560px) and (max-height: 500px) and (orientation: landscape) {
+  .bloque {
+    --aire: clamp(56px, 22vh, 110px);
+    line-height: 1.6;
+  }
+
+  .bloque h2,
+  #presentacion h2 {
+    font-size: clamp(23px, 3.4vw, 34px);
+    line-height: 1.18;
+  }
+
+  .bloque__cabeza,
+  #historia .bloque__cabeza {
+    margin-bottom: 34px;
+    padding-right: 20px;
+  }
+
+  #contacto .bloque__cabeza {
+    padding-right: 0;
+  }
+
+  .bloque .leyenda {
+    margin-bottom: 16px;
+    letter-spacing: 0.16em;
+  }
+
+  .bloque__cuerpo > p + :is(.hito, .pliegue),
+  #acercarse .hito {
+    margin-top: 48px;
+  }
+
+  #historia .hito + .hito,
+  #historia .hito + .pliegue {
+    margin-top: 52px;
+  }
+
+  :is(#presentacion, #taller, #yrurtia, #acercarse) .bloque__cabeza {
+    grid-column: texto-start / aurea;
+  }
+
+  :is(#presentacion, #taller, #yrurtia, #acercarse) .bloque__cuerpo {
+    grid-column: aurea / texto-end;
+    max-width: none;
+  }
+
+  :is(#presentacion, #taller) .bloque__cuerpo {
+    grid-row: 1;
+  }
+
+  :is(#presentacion, #taller, #historia, #yrurtia, #acercarse, #preguntas) .bloque__cuerpo {
+    padding-left: 20px;
+  }
+
+  #presentacion {
+    min-height: 100vh;
+  }
+
+  /* El templo a la derecha y el lema a su izquierda, en la misma pantalla. El templo empieza en el 40 % de la lámina,
+     que mide 160svh y va contra el borde derecho: 100vw − 96svh. */
+  #progreso {
+    align-content: stretch;
+    grid-template-rows: 1fr auto;
+    padding-bottom: 0;
   }
 
   #progreso .lamina {
-    height: 84vh;
+    grid-row: 1 / 3;
+    margin-bottom: 0;
+  }
+
+  #progreso :is(.bloque__cabeza, .bloque__cuerpo) {
+    max-width: calc(100vw - 96vh - var(--margen-izq) - 20px);
+    max-width: calc(100vw - 96svh - var(--margen-izq) - 20px);
+  }
+
+  #progreso .bloque__cabeza {
+    grid-row: 1;
+    align-self: end;
+    margin-bottom: 27px;
+    padding-right: 0;
+  }
+
+  #progreso .bloque__cuerpo {
+    grid-row: 2;
+    padding-bottom: 22vh;
+  }
+
+  #progreso .bloque__cuerpo p {
+    letter-spacing: 0.12em;
+  }
+
+  /* El triángulo al lado del título y, debajo, los tres ideales en fila. */
+  #principios .bloque__cabeza {
+    grid-column: texto-start / aurea;
+  }
+
+  #principios .trazado {
+    position: static;
+    grid-column: aurea / texto-end;
+    justify-self: center;
+    width: min(30vw, 74vh);
+    margin-bottom: 44px;
+    translate: none;
+  }
+
+  #principios .hito,
+  #principios .hito:nth-of-type(2) {
+    margin-top: 0;
+    text-align: left;
+  }
+
+  #principios .hito ~ p {
+    margin-top: 44px;
+  }
+
+  #pueyrredon :is(.bloque__cabeza, .bloque__cuerpo) {
+    max-width: 44vw;
+  }
+
+  #acercarse .trazado {
+    width: 104px;
+    margin: 0 0 16vh 12vw;
+  }
+
+  /* como en «Historia»: el título acompaña mientras pasa el texto */
+  #acercarse .bloque__cabeza {
+    position: sticky;
+    top: 22vh;
+    align-self: start;
+  }
+
+  #acercarse .lista {
+    margin-block: 48px;
+  }
+}
+
+/* Una sola columna: celular y tableta en vertical, y cualquier ventana más alta que ancha. */
+@media (max-width: 559.98px), (orientation: portrait) {
+  .travesia {
+    height: 100vh;
   }
 
   #principios .trazado {
@@ -892,19 +1063,14 @@ body {
 
   #pueyrredon .lamina {
     justify-self: center;
-    width: 138vw;
+    width: clamp(100vw, 88vh, 138vw);
+    width: clamp(100vw, 88svh, 138vw);
     margin-bottom: -6vw;
   }
 
   #historia .bloque__cuerpo,
   #preguntas .bloque__cuerpo {
     margin-top: 16px;
-  }
-
-  /* en el celular entra el grupo entero; la soga sale de cuadro */
-  #yrurtia .lamina {
-    height: 56vh;
-    object-position: 6% 100%;
   }
 
   #acercarse .trazado {
@@ -915,6 +1081,48 @@ body {
 
   #contacto {
     padding-top: 14vh;
+  }
+}
+
+/* En el celular vertical entra el grupo de «Canto al trabajo» entero; la soga sale de cuadro. */
+@media (max-width: 599.98px) and (orientation: portrait) {
+  #yrurtia .lamina {
+    height: min(100vh, 106vw);
+    height: min(100svh, 106vw);
+    object-position: 2% 100%;
+  }
+}
+
+/* Tableta grande en vertical, o celular con «versión de escritorio»: una columna con letra más grande. */
+@media (min-width: 900px) and (orientation: portrait) {
+  .bloque {
+    font-size: 21px;
+  }
+
+  .bloque .leyenda,
+  #progreso .bloque__cuerpo p,
+  .pie .pie__auspicio {
+    font-size: 15px;
+  }
+
+  .bloque h2 {
+    font-size: 4.6vw;
+  }
+
+  #presentacion h2 {
+    font-size: 6vw;
+  }
+
+  .bloque h3 {
+    font-size: 30px;
+  }
+
+  .pliegue summary {
+    font-size: 23px;
+  }
+
+  .pie p {
+    font-size: 17px;
   }
 }
 

@@ -4,6 +4,13 @@ Lo más nuevo arriba. Cada tarea cerrada suma su línea.
 
 ## 23/12/2026
 
+### Se adapta a cualquier pantalla
+- Celular de costado: el título queda a la izquierda y el texto a la derecha, el templo comparte pantalla con su lema y el retrato grabado entra al lado del texto. Antes el retrato ocupaba casi tres pantallas, a «Canto al trabajo» le faltaban las cabezas y del templo no se veía el arco.
+- Las tres láminas muestran su motivo entero en 18 tamaños, del celular más angosto a un monitor de 2560 px. En vertical ya no se cortan el arco ni las columnas del templo en los celulares altos.
+- Tabletas grandes en vertical y celulares con «versión de escritorio»: una sola columna y letra más grande.
+- En los celulares con muesca, de costado, el retrato y el mar llegan hasta los bordes y el texto no queda tapado.
+- Celulares con navegador viejo: el archivo publicado usaba una sintaxis que no entienden y perdían todas las adaptaciones. Corregido en el build.
+
 ### Símbolos revisados
 - La intro deja el rojo original: fondo borravino oscuro y la escuadra y el compás grabados a buril, más grandes y con una sola vuelta lenta. No se nota cuál está encima.
 - El templo pasa a tener dos columnas a los lados de la puerta, bajo un arco, como en la ilustración de la página base. Se quitó la figura humana.

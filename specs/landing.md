@@ -135,7 +135,7 @@ Criterios:
 
 ### S8 — Calidad base
 Criterios:
-- S8.a — `<meta name="viewport">` presente con `width=device-width, initial-scale=1` (se compara sin espacios, porque el HTML publicado los elimina, L41).
+- S8.a — `<meta name="viewport">` presente con `width=device-width, initial-scale=1, viewport-fit=cover` (se compara sin espacios, porque el HTML publicado los elimina, L41). `viewport-fit=cover` es por S15.d.
 - S8.b — Dos scripts y ninguno más: la guarda de atajos de S12.c, en línea y como último hijo de `body`, y `js/mar.js` (S14), propio, con `defer` y del mismo origen. La página se lee completa sin JavaScript.
 - S8.c — Sin errores de consola al cargar.
 - S8.d — Legibilidad (añadido en R1, ver L7; ajustado en L9): con el texto oculto (`visibility: hidden`), el color promedio del fondo detrás de la caja del `h1` y de la del antetítulo (L24) da un contraste WCAG ≥ 4.5:1 contra `--blanco` (L29), a 1440×900 y a 390×844. Los ojos, nariz y boca del retrato siguen visibles y sin texto encima.
@@ -241,3 +241,19 @@ Criterios:
 - S14.g — Sin destellos: ningún cambio brusco de luz. El brillo medio del mar varía menos de 10 % por segundo.
 - S14.h — Liviano: el mar se dibuja a 1280 px de ancho como máximo, a 30 cuadros por segundo como máximo, y se detiene con la pestaña oculta o cuando no se ve. Publicados: HTML + CSS ≤ 80 KB, `js/mar.js` ≤ 20 KB, imágenes nuevas ≤ 600 KB en total.
 - S14.i — Sin scroll horizontal en ningún viewport de S2.d, y sin pedidos fuera del propio origen (S6.b).
+
+### S15 — Cualquier pantalla
+> "No es responsiva"
+>
+> "Fíjate con el celular de costado tambien"
+
+Las láminas se cortaban cuando la pantalla no tenía la proporción de una computadora o de un celular corto. Cada lámina tiene un **motivo** que nunca se corta, en píxeles de la imagen: el templo (x 640–1320, y 20–1000), la cabeza de Pueyrredón (x 310–755, y 150–700) y el grupo de «Canto al trabajo» (x 50–880, y 300–840). La piedra y la soga pueden salir de cuadro solo en un celular vertical.
+
+Pantallas de prueba: 280×653, 320×568, 360×640, 390×664, 390×844, 412×915, 568×320, 667×331, 844×390, 932×380, 768×1024, 1024×768, 1024×1366, 980×2000 (celular con «versión de escritorio»), 1024×600, 1366×650, 1920×1080 y 2560×1300.
+
+Criterios:
+- S15.a — En todas: sin scroll horizontal, ningún texto a menos de 16 px de los bordes laterales y ningún texto pisa a otro.
+- S15.b — En todas: el motivo de cada lámina se ve entero a lo ancho, no lo recorta su propia caja y entra en una pantalla de alto.
+- S15.c — Con el celular de costado (667×331, 844×390 y 932×380) se usa el ancho: en `presentacion`, `taller`, `historia`, `yrurtia`, `acercarse` y `preguntas` el título queda a la izquierda y el texto a su derecha, a la misma altura, en una columna de al menos el 45 % del ancho. En `progreso`, el lema entra en la misma pantalla que el templo, sin pisarlo. En `contacto`, título y texto quedan centrados en la pantalla (±1 px).
+- S15.d — En celulares con muesca, de costado, el hero y el mar llegan a los dos bordes y ningún texto queda debajo de la muesca.
+- S15.e — Con un navegador de 2021, que ignora `svh`, `lvh`, `overflow: clip` y los rangos `(width <= …)` en `@media`, la página publicada se adapta igual: se cumplen S15.a y S15.b a 390×844 y 844×390.

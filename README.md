@@ -43,7 +43,7 @@ Landing con el retrato a pantalla completa y once secciones sobre la logia, con 
 ├── scripts/laminas/fuentes/         foto de «Canto al trabajo», años 30, dominio público (Museo Yrurtia, vía Wikimedia Commons)
 ├── scripts/build-site.mjs           `npm run build`: arma _site/ minificado (HTML con html-minifier-terser, CSS con Lightning CSS, js/mar.js con Terser)
 ├── _site/                           generado por el build y publicado en Pages (ignorado por git)
-├── tests/                           Playwright: landing (S1–S12), contenido (S13), inmensidad y mar (S14)
+├── tests/                           Playwright: landing (S1–S12), contenido (S13), inmensidad y mar (S14), pantallas (S15)
 ├── playwright.config.js             Chromium 1440×900, reducedMotion reduce; proyectos `fuente` (4173) y `sitio-publicado` (4174)
 ├── .github/workflows/pages.yml      tests en cada PR; en main, build y despliegue a GitHub Pages
 ├── specs/                           criterios, contenido, diseño, recibos e historial
@@ -81,7 +81,7 @@ Nada técnico impide copiar una página que el navegador tiene que descargar: el
 | Publicado minificado | `npm run build` arma `_site/` con el HTML (incluido el script) y el CSS sin comentarios ni espacios, y los mismos assets. Es lo que sirve GitHub Pages. | No oculta nada: cualquier formateador lo deja legible otra vez. La fuente sigue en el repositorio. |
 | Guarda de atajos | Un `<script>` en línea al final del `body` manda a `about:blank` (`location.replace`) ante Ctrl+U, F12, Ctrl+Shift+I/J/C y, en Mac, ⌘⌥U/I/J/C. Usa `event.code`, porque en Mac ⌥ cambia `event.key`. No toca el clic derecho, la selección ni otros atajos. | Es disuasión: `view-source:` en la barra de direcciones, el menú del navegador, `curl` y el repositorio público siguen mostrando el código. |
 
-El build usa Lightning CSS sin `targets` (no transpila la sintaxis moderna: `svh`, `translate`, `overflow: clip`, `mix-blend-mode`) y `html-minifier-terser` con Terser para el script. Cambios que introduce el build: en el CSS, los colores con alfa pasan a hexadecimal de 8 dígitos y `--phi` se acorta de `1.6180339887` a `1.61803` (diferencia relativa de 2·10⁻⁶); en el HTML, el meta viewport pierde el espacio tras la coma. La página se ve igual: capturas idénticas píxel a píxel en 6 viewports.
+El build usa Lightning CSS con `targets` de 2021, para no reescribir los `@media` ni borrar los respaldos en `vh` que necesitan los celulares viejos (S15.e), y `html-minifier-terser` con Terser para el script. Cambios que introduce el build: en el CSS, los colores con alfa pasan a hexadecimal de 8 dígitos y `--phi` se acorta de `1.6180339887` a `1.61803` (diferencia relativa de 2·10⁻⁶); en el HTML, el meta viewport pierde el espacio tras la coma. La página se ve igual: capturas idénticas píxel a píxel en 6 viewports.
 
 ## Cómo se desarrolla
 

@@ -49,6 +49,17 @@ Vértigo y silencio, no espectáculo. Ante la duda, más vacío y menos luz.
 - Times en 12 · 17 · 24 · 44 · 64 px. Texto de 54ch como máximo. Los hitos se separan con aire, no con líneas ni tarjetas.
 - Columnas 0,382 / 0,618. Margen izquierdo igual al del pie. Aire de sección: `clamp(120px, 24vh, 260px)`.
 
+## Pantallas (S15)
+
+| Pantalla | Diseño |
+| --- | --- |
+| Más ancha que alta, desde 560 px | El del recorrido: láminas a pantalla completa, columnas 0,382 / 0,618 |
+| Celular de costado (hasta 500 px de alto) | Título a la izquierda y texto a la derecha en cada sección; el lema al lado del templo; los tres ideales en fila; aire de `clamp(56px, 22vh, 110px)` |
+| Más alta que ancha, o de menos de 560 px | Una columna. Desde 900 px (tableta grande, «versión de escritorio» en el celular), con letra de 21 px |
+
+- La caja de cada lámina sale del ancho y del alto a la vez, para que su motivo nunca se corte. En vertical, por debajo de 600 px, «Canto al trabajo» muestra solo el grupo.
+- El fondo llega hasta el borde en los celulares con muesca y el texto la esquiva (`--margen-izq`, `--margen-der`).
+
 ## Movimiento
 
 - Se mueve el mar. Láminas y trazados solo aparecen con el scroll (`animation-timeline: view()`). El texto nunca se anima.

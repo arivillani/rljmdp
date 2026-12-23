@@ -7,8 +7,8 @@
 //   - los mismos assets (favicon e imágenes) y `.nojekyll`.
 // Tests, scripts, fuentes de los assets y documentos de trabajo no se publican.
 //
-// Lightning CSS se usa SIN `targets`: no transpila la sintaxis moderna (svh, translate, overflow: clip,
-// mix-blend-mode, :is()…), solo la minifica. Uso: `npm run build`.
+// Lightning CSS se usa CON `targets` de 2021 (S15.e). Sin ellos reescribe `(max-width: 579px)` como `(width<=579px)` y
+// borra los respaldos en vh por repetidos: un celular viejo ignoraba todas las adaptaciones. Uso: `npm run build`.
 import { cp, mkdir, readFile, rm, stat, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -44,6 +44,10 @@ const HTML_OPTIONS = {
   minifyJS: true,
 };
 
+/** Navegadores de 2021: Safari de iOS 14.5, Chrome y Samsung Internet sobre Chromium 90, Firefox 90. */
+const version = (mayor, menor = 0) => (mayor << 16) | (menor << 8);
+const CSS_TARGETS = { ios_saf: version(14, 5), safari: version(14, 1), chrome: version(90), android: version(90), firefox: version(90) };
+
 const kb = (bytes) => `${(bytes / 1024).toFixed(2)} KiB`;
 
 /** Escribe `contents` en `_site/<rel>` y devuelve el reporte de tamaños contra el fuente. */
@@ -76,7 +80,7 @@ await publish('index.html', html, minHtml);
 
 const css = await readFile(path.join(ROOT, 'css/styles.css'), 'utf8');
 const notice = leadingNotice(css);
-const { code, warnings } = minifyCss({ filename: 'styles.css', code: Buffer.from(css), minify: true });
+const { code, warnings } = minifyCss({ filename: 'styles.css', code: Buffer.from(css), minify: true, targets: CSS_TARGETS });
 if (warnings.length) throw new Error(`Lightning CSS: ${warnings.map((w) => w.message).join('; ')}`);
 const minCss = code.toString('utf8');
 if (!minCss.startsWith(notice)) throw new Error('el CSS minificado perdió el aviso /*! … */ (S12.a)');

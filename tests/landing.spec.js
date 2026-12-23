@@ -1104,7 +1104,7 @@ test.describe('S8 — Calidad base', () => {
   test('S8.a — meta viewport presente', async ({ page }) => {
     const content = await page.locator('meta[name="viewport"]').getAttribute('content');
     // El HTML publicado quita el espacio tras la coma (html-minifier-terser normaliza este meta siempre): mismo valor.
-    expect(content?.replace(/\s+/g, '')).toBe('width=device-width,initial-scale=1');
+    expect(content?.replace(/\s+/g, '')).toBe('width=device-width,initial-scale=1,viewport-fit=cover');
   });
 
   test('S8.b — dos scripts: la guarda en línea, último hijo de body (S12.c), y js/mar.js con defer (S14)', async ({ page }) => {
