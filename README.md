@@ -12,11 +12,11 @@ Landing con el retrato a pantalla completa y once secciones sobre la logia, con 
 | Token | Hex | Uso |
 |---|---|---|
 | `--blanco` | `#f0ebe3` | todo el texto, isologotipo, «P» del favicon, foco y fondo de la selección |
-| `--rojo-950` | `#1b0303` | fondo del documento, de las secciones sólidas y del pie, `theme-color`, banda superior del velo |
-| `--rojo-800` | `#8a0b12` | fondo de la intro, tinte del velo inferior, favicon, texto de la selección |
+| `--rojo-950` | `#1b0303` | fondo del documento, de la intro, de las secciones sólidas y del pie, `theme-color`, banda superior del velo |
+| `--rojo-800` | `#8a0b12` | tinte del velo inferior, favicon, texto de la selección |
 | `--rojo-600` | `#b0262c` | filetes de 1 px del pie |
 
-- Intro animada (S10, solo CSS): pantalla a sangre completa en `--rojo-800` con un emblema propio de escuadra y compás en blanco hueso (facetas con `fill-opacity` y un entrelazado enmascarado donde el compás cruza la escuadra) que gira sobre su eje vertical, con perspectiva: 2 vueltas en un solo gesto. Todos los tiempos son 3 s/φⁿ y el retrato queda a la vista a los 3 s exactos (L37). Decorativa (`aria-hidden`), no recibe clics al terminar y no se muestra con `prefers-reduced-motion: reduce`.
+- Intro animada (S10, solo CSS): pantalla a sangre completa en `--rojo-950` con un emblema propio de escuadra y compás, tallado a buril como las láminas (`scripts/laminas/emblema.cjs`), que da una vuelta lenta sobre su eje vertical, con perspectiva. Todos los tiempos son 3 s/φⁿ y el retrato queda a la vista a los 3 s exactos (L37). Decorativa (`aria-hidden`), no recibe clics al terminar y no se muestra con `prefers-reduced-motion: reduce`.
 - Times New Roman (con respaldos), sin fuentes web.
 - Once secciones (S13) con los textos de `specs/contenido.md`, copiados de la página que pasó Ariel. Un test falla si aparece un texto que no está en `specs/origen/pagina-original.txt`.
 - La inmensidad (S14): un mar de tormenta en WebGL (`js/mar.js`, propio, sin dependencias) fijo detrás de las secciones, con dos columnas en el horizonte. Entre secciones hay tramos de mar sin texto. Con `prefers-reduced-motion`, sin JavaScript o sin placa de video queda una imagen fija. Diseño en `specs/inmensidad.md`.
@@ -34,12 +34,13 @@ Landing con el retrato a pantalla completa y once secciones sobre la logia, con 
 ├── assets/img/pueyrredon-panorama.jpg  panorama del hero (generado, ≤ 700 KB)
 ├── assets/img/gran-logia-argentina.png isologotipo de la Gran Logia (PNG transparente en --blanco)
 ├── assets/img/mar.webp, mar-vertical.webp  el mar en imagen fija (generadas)
-├── assets/img/*-buril.webp          láminas de Pueyrredón y del templo (generadas)
+├── assets/img/*-buril.webp          láminas de Pueyrredón, del templo y de «Canto al trabajo» (generadas)
 ├── assets/src/pueyrredon-gemini.jpg extensión lateral hecha con Gemini (fuente)
 ├── assets/src/gran-logia-argentina-original.png  isologotipo original, blanco sobre negro (fuente)
 ├── scripts/build_panorama.py        genera el panorama (Python 3 + Pillow + numpy)
 ├── scripts/build_logo.py            genera el isologotipo en --blanco desde el original
-├── scripts/laminas/                 generan las imágenes del mar y las láminas (Node + Playwright)
+├── scripts/laminas/                 generan las imágenes del mar, las láminas y el emblema (Node + Playwright)
+├── scripts/laminas/fuentes/         foto de «Canto al trabajo», años 30, dominio público (Museo Yrurtia, vía Wikimedia Commons)
 ├── scripts/build-site.mjs           `npm run build`: arma _site/ minificado (HTML con html-minifier-terser, CSS con Lightning CSS, js/mar.js con Terser)
 ├── _site/                           generado por el build y publicado en Pages (ignorado por git)
 ├── tests/                           Playwright: landing (S1–S12), contenido (S13), inmensidad y mar (S14)

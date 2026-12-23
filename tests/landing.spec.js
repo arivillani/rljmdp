@@ -1318,13 +1318,14 @@ test.describe('S9 — Refinamiento visual (revisión de estilo, L21)', () => {
 });
 
 // S10 (L31): intro animada. Colores y tiempos de la spec.
-const INTRO_BG = 'rgb(138, 11, 18)'; // --rojo-800
+const INTRO_BG = 'rgb(27, 3, 3)'; // --rojo-950
 const INTRO_INK = 'rgb(240, 235, 227)'; // --blanco
 const INTRO_TOTAL_MS = 3000; // L37: todo revelado a los 3 s
-const INTRO_SPIN_MS = INTRO_TOTAL_MS / PHI; // ≈ 1854 ms: un solo gesto de 2 vueltas, el tramo mayor de T
+const INTRO_SPIN_MS = INTRO_TOTAL_MS / PHI; // ≈ 1854 ms: una vuelta, el tramo mayor de T
 const INTRO_TIME_TOLERANCE_MS = 10;
 const INTRO_ITERATIONS = 1;
-const INTRO_SPIN_DEG = 720; // 2 vueltas
+const INTRO_SPIN_DEG = 360; // una vuelta
+const INTRO_MIN_CUTS = 100; // cortes de buril del emblema
 const INTRO_GONE_AT_MS = 3200; // S10.c: 0,2 s después del final, medido desde que arranca la intro (L37)
 
 /** ¿El transform de un keyframe gira en Y? `rotateY(...)` o una matrix3d que no sea 2D. */
@@ -1343,7 +1344,7 @@ test.describe('S10 — Intro animada (L31)', () => {
     test.use({ contextOptions: { reducedMotion: 'no-preference' } });
 
     for (const [label, viewport] of VIEWPORTS) {
-      test(`S10.a — div.intro fija a sangre completa, en --rojo-800, aria-hidden, y al centro hay intro a ${label}`, async ({ page }) => {
+      test(`S10.a — div.intro fija a sangre completa, en --rojo-950, aria-hidden, y al centro hay intro a ${label}`, async ({ page }) => {
         await page.setViewportSize(viewport);
         const m = await page.evaluate(() => {
           const intro = document.querySelector('.intro');
@@ -1374,7 +1375,7 @@ test.describe('S10 — Intro animada (L31)', () => {
       });
     }
 
-    test('S10.b — un único svg en línea con rellenos y trazos en #f0ebe3, girando en Y: 2 vueltas en un giro de 3/φ s; duraciones 3/φⁿ, fin a los 3 s', async ({ page }) => {
+    test('S10.b — un único svg en línea con rellenos y trazos en #f0ebe3, a buril, girando en Y: una vuelta de 3/φ s; duraciones 3/φⁿ, fin a los 3 s', async ({ page }) => {
       const m = await page.evaluate(() => {
         const intro = document.querySelector('.intro');
         if (!intro) return null;
@@ -1402,6 +1403,9 @@ test.describe('S10 — Intro animada (L31)', () => {
           imgCount: intro.querySelectorAll('img').length,
           shapes,
           animations,
+          cuts: visible.reduce((sum, el) => sum + (el.getAttribute('d')?.match(/M/gi)?.length ?? 0), 0),
+          emblemWidth: parseFloat(getComputedStyle(/** @type {Element} */ (intro.querySelector('svg'))).width),
+          expectedWidth: Math.min(420, Math.max(190, 0.382 * Math.min(innerWidth, innerHeight))),
         };
       });
       expect(m, 'falta div.intro (S10)').not.toBeNull();
@@ -1409,6 +1413,9 @@ test.describe('S10 — Intro animada (L31)', () => {
       expect.soft(b.svgCount, 'svg en .intro').toBe(1);
       expect.soft(b.imgCount, 'img en .intro (el emblema es un svg en línea)').toBe(0);
       expect.soft(b.shapes.length, 'formas del svg').toBeGreaterThan(0);
+      expect.soft(await page.locator('.intro mask, .intro clipPath').count(), 'escuadra y compás se cruzan sin máscara').toBe(0);
+      expect.soft(b.cuts, 'cortes de buril del emblema').toBeGreaterThanOrEqual(INTRO_MIN_CUTS);
+      expect.soft(Math.abs(b.emblemWidth - b.expectedWidth), `ancho del emblema ${b.emblemWidth}`).toBeLessThanOrEqual(1);
       for (const s of b.shapes) {
         const painted = [s.fill, s.stroke].filter((v) => v !== 'none');
         expect.soft(painted.length, `${s.tag}: sin relleno ni trazo (fill ${s.fill}, stroke ${s.stroke})`).toBeGreaterThan(0);
@@ -1529,10 +1536,10 @@ test.describe('S12 — Protección del estilo (L40)', () => {
     expect(listFiles(SITE_DIR).sort()).toEqual([
       '.nojekyll',
       'assets/favicon.svg',
+      'assets/img/canto-buril.webp',
       'assets/img/gran-logia-argentina.png',
       'assets/img/mar-vertical.webp',
       'assets/img/mar.webp',
-      'assets/img/piedra-buril.webp',
       'assets/img/pueyrredon-buril.webp',
       'assets/img/pueyrredon-panorama.jpg',
       'assets/img/templo-buril.webp',

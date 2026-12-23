@@ -4,6 +4,13 @@ Lo más nuevo arriba. Cada tarea cerrada suma su línea.
 
 ## 23/12/2026
 
+### Símbolos revisados
+- La intro deja el rojo original: fondo borravino oscuro y la escuadra y el compás grabados a buril, más grandes y con una sola vuelta lenta. No se nota cuál está encima.
+- El templo pasa a tener dos columnas a los lados de la puerta, bajo un arco, como en la ilustración de la página base. Se quitó la figura humana.
+- «Rogelio Yrurtia» muestra «Canto al trabajo», grabado desde una foto de los años 30 en dominio público. Reemplaza a la piedra sola; a Ariel no le gustó la versión con la escuadra y el compás tallados.
+- El cielo de «Acercarse» conserva la Cruz del Sur sin las líneas de puntos, entre estrellas apenas visibles.
+- Nuevo agente `simbolismo`: revisa que las imágenes sean correctas para la masonería.
+
 ### El cierre de la página
 - «Fuentes» y el pie dejan el rojo y pasan al borravino oscuro de las otras secciones sólidas. Los filetes del pie siguen en rojo.
 

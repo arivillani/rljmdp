@@ -2,8 +2,8 @@
 :root {
   /* Paleta roja (L29): blanco hueso para todo el texto y el isologotipo; rojo lacre, más hondo que el #a60000 anterior. */
   --blanco: #f0ebe3; /* blanco hueso: apagado, sin tinte rosado (a* ≈ 0) */
-  --rojo-950: #1b0303; /* fondo del documento, de las secciones sólidas y del pie, theme-color, banda superior del velo y sombra del título */
-  --rojo-800: #8a0b12; /* lacre: fondo de la intro, tinte del velo inferior, texto de la selección, favicon */
+  --rojo-950: #1b0303; /* fondo del documento, de la intro, de las secciones sólidas y del pie, theme-color, banda superior del velo y sombra del título */
+  --rojo-800: #8a0b12; /* lacre: tinte del velo inferior, texto de la selección, favicon */
   --rojo-600: #b0262c; /* filetes del pie */
 }
 
@@ -26,11 +26,11 @@ body {
   color: var(--rojo-800);
 }
 
-/* Intro (L31, S10): pantalla de entrada a sangre completa en --rojo-800, con el emblema de escuadra y compás (svg en
-   línea, dibujo propio) girando sobre su eje vertical, con perspectiva proporcional al emblema (2,2 × su ancho, la misma
+/* Intro (L31, S10): pantalla de entrada a sangre completa en --rojo-950, con el emblema de escuadra y compás (svg en
+   línea, a buril, de scripts/laminas/emblema.cjs) girando sobre su eje vertical, con perspectiva proporcional al emblema (2,2 × su ancho, la misma
    relación que 600 px con 280 px). El emblema sube 2vh: centro óptico, algo por encima del geométrico.
    Tiempos áureos (L37): T = 3 s, φ = 1,618; cada duración es T/φⁿ y los cortes se anidan como secciones áureas.
-     giro      0     → 1,854  T/φ   2 vueltas en un gesto: arranca quieto, pico al 31 %, se asienta de frente
+     giro      0     → 1,854  T/φ   una vuelta: arranca quieto, toma peso y se asienta de frente
      pausa     1,854 → 2,021  T/φ⁶  de frente, quieto
      emblema   2,021 → 2,459  T/φ⁴  se apaga; en su punto áureo (2,292 = T − T/φ³) empieza a irse el fondo
      fondo     2,292 → 3      T/φ³  el retrato aparece despacio; el emblema ya no está al 1/φ³ del revelado (sin
@@ -46,8 +46,8 @@ body {
   z-index: 10;
   display: grid;
   place-items: center;
-  --emblema: clamp(84px, 16vmin, 144px);
-  background: var(--rojo-800);
+  --emblema: clamp(190px, 38.2vmin, 420px);
+  background: var(--rojo-950);
   perspective: calc(var(--emblema) * 2.2);
   animation: intro-salida 0.708s cubic-bezier(0.382, 0, 0.618, 1) 2.292s forwards;
 }
@@ -67,7 +67,7 @@ body {
     transform: rotateY(0deg);
   }
   to {
-    transform: rotateY(720deg);
+    transform: rotateY(360deg);
   }
 }
 
@@ -608,7 +608,7 @@ body {
   height: 100vh;
   margin-bottom: clamp(56px, 10vh, 110px);
   object-fit: cover;
-  object-position: 62% 100%;
+  object-position: 68% 100%;
 }
 
 #progreso h2 {
@@ -654,7 +654,7 @@ body {
   margin-top: clamp(64px, 11vh, 110px);
 }
 
-/* 9 · La piedra frente a la luz */
+/* 9 · «Canto al trabajo» */
 #yrurtia {
   padding-top: 0;
 }
@@ -665,7 +665,7 @@ body {
   height: 100vh;
   margin-bottom: clamp(56px, 10vh, 110px);
   object-fit: cover;
-  object-position: 58% 100%;
+  object-position: 50% 100%;
 }
 
 #yrurtia h2 {
@@ -862,7 +862,7 @@ body {
   }
 
   #progreso .lamina {
-    height: 86vh;
+    height: 84vh;
   }
 
   #principios .trazado {
@@ -901,8 +901,10 @@ body {
     margin-top: 16px;
   }
 
+  /* en el celular entra el grupo entero; la soga sale de cuadro */
   #yrurtia .lamina {
-    height: 76vh;
+    height: 56vh;
+    object-position: 6% 100%;
   }
 
   #acercarse .trazado {

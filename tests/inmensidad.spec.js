@@ -58,12 +58,18 @@ test.describe('S14 — La inmensidad', () => {
     });
   }
 
-  test('S14.c — sin motivos de estrellas y planetas; a lo sumo una constelación, con opacidad ≤ 0,35', async ({ page }) => {
+  test('S14.c — un solo cielo, tenue: la Cruz del Sur sin líneas y entre 15 y 20 estrellas menores', async ({ page }) => {
     await page.goto('/');
     await expect(page.locator('.cosmos')).toHaveCount(0);
     const opacities = await page.locator('.constelacion').evaluateAll((els) => els.map((el) => Number(getComputedStyle(el).opacity)));
     expect(opacities, 'la Cruz del Sur').toHaveLength(1);
     for (const o of opacities) expect(o).toBeLessThanOrEqual(0.35);
+    await expect(page.locator('.constelacion :is(path, line, polyline, polygon)'), 'sin líneas').toHaveCount(0);
+    const radii = await page.locator('.constelacion circle').evaluateAll((els) => els.map((el) => Number(el.getAttribute('r'))));
+    const [cross, rest] = [radii.slice(0, 5), radii.slice(5)];
+    expect(rest.length).toBeGreaterThanOrEqual(15);
+    expect(rest.length).toBeLessThanOrEqual(20);
+    expect(Math.max(...rest)).toBeLessThan(Math.min(...cross));
   });
 
   for (const [label, size] of MAIN_VIEWPORTS) {

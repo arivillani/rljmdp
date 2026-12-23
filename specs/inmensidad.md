@@ -19,8 +19,8 @@ Vértigo y silencio, no espectáculo. Ante la duda, más vacío y menos luz.
 | `principios` | mar | La ola más alta; los tres ideales en los vértices de un triángulo |
 | travesía + `pueyrredon` | mar con bruma | El retrato a buril llega solo y queda fijo a la derecha mientras entra el texto |
 | travesía + `historia` | bruma | Título fijo a la izquierda, hitos a la derecha |
-| `yrurtia` | borravino pleno | Lámina de la piedra a pantalla completa y, debajo, el texto |
-| travesía + `acercarse` | mar | Texto entre las columnas, la Cruz del Sur arriba |
+| `yrurtia` | borravino pleno | Lámina de «Canto al trabajo» a pantalla completa y, debajo, el texto |
+| travesía + `acercarse` | mar | Texto entre las columnas, el cielo con la Cruz del Sur arriba |
 | `preguntas` | bruma | Título a la izquierda, pliegues a la derecha |
 | travesía + `contacto` | mar quieto | Texto centrado en el umbral, sobre la línea de luz. WhatsApp y email, como texto hasta tener los datos |
 | `fuentes` | borravino pleno | Se une con el pie, del mismo color |
@@ -39,9 +39,10 @@ Vértigo y silencio, no espectáculo. Ante la duda, más vacío y menos luz.
 ## Láminas y trazados
 
 - `pueyrredon-buril.webp`: grabado hecho por código a partir de `pueyrredon.jpg` (`retrato.cjs`).
-- `templo-buril.webp`: obra propia, dibujada por código (`templo.cjs`). La figura humana, mínima, da la escala.
-- `piedra-buril.webp`: obra propia (`piedra.cjs`). Una piedra colosal, apenas desbastada, sola frente a la luz. Sin figuras humanas.
-- Dos trazados SVG de un píxel: triángulo con arcos de compás y Cruz del Sur (posiciones reales). Opacidad ≤ 0,34.
+- `templo-buril.webp`: obra propia, dibujada por código (`templo.cjs`). Retoma la ilustración de la página base: arco, dos columnas exentas y piso en perspectiva. Sin letras en las columnas, delta ni globos: dependen del rito, que la logia no confirmó.
+- `canto-buril.webp`: «Canto al trabajo», de Yrurtia, grabado por código (`canto.cjs`) desde una foto de los años 30 en dominio público (`fuentes/canto-al-trabajo.jpg`, Museo Yrurtia, autor desconocido, vía [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Foto_antigua_Monumento_al_Trabajo_de_Buenos_Aires.jpg)). La plaza y las personas se quitan; el cielo y el piso son dibujo propio.
+- `piedra.cjs` genera la lámina anterior de Yrurtia, la piedra sola. No se publica.
+- Dos trazados SVG: triángulo con arcos de compás, de un píxel, y un cielo con la Cruz del Sur (posiciones reales) entre estrellas apenas visibles, sin líneas. Opacidad ≤ 0,34.
 
 ## Tipografía y espacios
 

@@ -31,6 +31,7 @@ Sitio estático de una página (HTML + CSS, sin framework). Idioma de trabajo: e
 | `verificador` | haiku | correr la suite y reportar solo los fallos |
 | `implementador` | sonnet | una tarea con specs escritas, test primero |
 | `estilo` | opus | juzgar capturas contra la identidad visual |
+| `simbolismo` | opus | comprobar que las imágenes sean correctas para la masonería |
 | `revisor` | opus | solo cambios de riesgo alto |
 
 - Primero la spec, después delegar. El agente recibe la ruta y los IDs, no una paráfrasis.

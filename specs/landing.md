@@ -82,8 +82,8 @@ Paleta propuesta por `odd-style` (L29). Reemplaza los 12 tonos muestreados de la
 | Token | Hex | Uso | Contraste |
 |---|---|---|---|
 | `--blanco` | `#f0ebe3` | Todo el texto, isologotipo, «P» del favicon, contorno de foco, fondo de la selección | 16,68:1 sobre `--rojo-950` |
-| `--rojo-950` | `#1b0303` | Fondo del documento, de `progreso`, `yrurtia`, `fuentes` y del pie, `theme-color`, banda superior del velo, sombra del título | 16,68:1 con `--blanco` |
-| `--rojo-800` | `#8a0b12` | Lacre: fondo de la intro, tinte del velo inferior, texto de la selección, fondo del favicon | — |
+| `--rojo-950` | `#1b0303` | Fondo del documento, de la intro, de `progreso`, `yrurtia`, `fuentes` y del pie, `theme-color`, banda superior del velo, sombra del título | 16,68:1 con `--blanco` |
+| `--rojo-800` | `#8a0b12` | Lacre: tinte del velo inferior, texto de la selección, fondo del favicon | — |
 | `--rojo-600` | `#b0262c` | Filetes de 1 px del pie | 1,48:1 contra el pie (decorativo) |
 
 Blanco hueso: sin componente rosada y apenas cálido, para acompañar los ocres del cuadro. Se lee como blanco, no como crema, y no encandila como `#ffffff`.
@@ -164,16 +164,16 @@ Criterios:
 >
 > "Pásalo por el agente de identidad visual, que la imagen aparezca un poco más lento, hasta llegar a los 3 segundos que todo tenga el número aureo" · "El resto está todo bien, que mantenga número aureo y elegancia" (L37)
 
-- Pantalla de entrada a sangre completa (`div.intro`, primer hijo de `body`, fija) con fondo `--rojo-800` y, en el centro, un emblema de escuadra y compás sin la G, en `--blanco`.
-- El emblema es un dibujo propio (`svg` en línea), no una copia del GIF de referencia. Versión de calidad (L32): facetas en dos opacidades del mismo blanco, para dar volumen; bisagra con anillo; piernas del compás biseladas, más anchas arriba y en punta abajo; escuadra con marcas de medida; y un corte fino (máscara) donde el compás pasa sobre la escuadra.
-- Gira sobre su eje vertical (`rotateY`, con perspectiva proporcional al tamaño), como el GIF. Tiempos áureos (L37): todo se revela a los T = 3 s y cada tramo dura T/φⁿ (φ = 1,618), anidados como secciones áureas. Giro de 2 vueltas en un gesto de T/φ = 1,854 s (`cubic-bezier(0.382, 0, 0.236, 1)`: arranca quieto, acelera y se asienta de frente). Pausa de frente de T/φ⁶ = 0,167 s. El emblema se apaga en T/φ⁴ = 0,438 s desde 2,021 s. En su punto áureo (2,292 s = T − T/φ³) el fondo empieza a desvanecerse en T/φ³ = 0,708 s, hasta los 3 s. Los dos desvanecidos usan la misma curva `cubic-bezier(0.382, 0, 0.618, 1)`. El emblema ya no está cuando el fondo lleva 1/φ³ de su recorrido, así que no queda fantasma sobre la cara.
-- Tamaño (L35): `clamp(84px, 16vmin, 144px)`, en el registro de marca del título chico. Centrado horizontal exacto y subida óptica de 2 vh. Marcas de medida de la escuadra caladas en la máscara, porque en blanco sobre blanco no se veían.
+- Pantalla de entrada a sangre completa (`div.intro`, primer hijo de `body`, fija) con fondo `--rojo-950`, el de las secciones sólidas (pedido de Ariel), y, en el centro, un emblema de escuadra y compás sin la G, en `--blanco`.
+- El emblema es un dibujo propio (`svg` en línea), a buril como las láminas (pedido de Ariel: «No sé si tiene la misma estética que el resto de la página»): cortes que cruzan cada pieza, gruesos hacia la luz y finos en la sombra. Escuadra y compás se cruzan sin corte ni máscara: no se lee cuál va encima (pedido de Ariel). Sale de `scripts/laminas/emblema.cjs`.
+- Gira sobre su eje vertical (`rotateY`, con perspectiva proporcional al tamaño), como el GIF. Tiempos áureos (L37): todo se revela a los T = 3 s y cada tramo dura T/φⁿ (φ = 1,618), anidados como secciones áureas. Un solo giro lento, de T/φ = 1,854 s (`cubic-bezier(0.382, 0, 0.236, 1)`: arranca quieto, acelera y se asienta de frente). Pausa de frente de T/φ⁶ = 0,167 s. El emblema se apaga en T/φ⁴ = 0,438 s desde 2,021 s. En su punto áureo (2,292 s = T − T/φ³) el fondo empieza a desvanecerse en T/φ³ = 0,708 s, hasta los 3 s. Los dos desvanecidos usan la misma curva `cubic-bezier(0.382, 0, 0.618, 1)`. El emblema ya no está cuando el fondo lleva 1/φ³ de su recorrido, así que no queda fantasma sobre la cara.
+- Tamaño: `clamp(190px, 38.2vmin, 420px)`, 1/φ² del lado menor. Centrado horizontal exacto y subida óptica de 2 vh.
 - Solo CSS, sin JavaScript (S8.b) y sin pedidos externos (S6.b).
 - Decorativa: `aria-hidden="true"`; al terminar no tapa ni recibe clics. Con `prefers-reduced-motion: reduce` no se muestra.
 
 Criterios:
-- S10.a — Al cargar (sin reducción de movimiento), a 1440×900 y 390×844: `div.intro` es el primer hijo de `body`, tiene `position: fixed` y cubre todo el viewport, su fondo es rgb(138, 11, 18) y tiene `aria-hidden="true"`; el elemento en el centro de la pantalla está dentro de `.intro`.
-- S10.b — `.intro` contiene un único `svg` en línea. Todas sus formas visibles, fuera de `<defs>`/`<mask>`, rellenan o trazan en `#f0ebe3`; las facetas usan `fill-opacity`, no otro color. Su elemento animado tiene una animación de giro de 1 iteración de T/φ ≈ 1,854 s (±0,01 s), cuyos keyframes van de `rotateY(0deg)` a `rotateY(720deg)` (2 vueltas en un gesto, L35). Cada animación de la intro dura 3 s/φⁿ (n ≥ 1, ±0,01 s) y la última termina a los 3 s (±0,01 s) (L37).
+- S10.a — Al cargar (sin reducción de movimiento), a 1440×900 y 390×844: `div.intro` es el primer hijo de `body`, tiene `position: fixed` y cubre todo el viewport, su fondo es rgb(27, 3, 3) y tiene `aria-hidden="true"`; el elemento en el centro de la pantalla está dentro de `.intro`.
+- S10.b — `.intro` contiene un único `svg` en línea. Todas sus formas visibles, fuera de `<defs>`/`<mask>`, rellenan o trazan en `#f0ebe3`; el emblema tiene al menos 100 cortes de buril y mide 38,2 % del lado menor de la pantalla, entre 190 y 420 px. Su elemento animado tiene una animación de giro de 1 iteración de T/φ ≈ 1,854 s (±0,01 s), cuyos keyframes van de `rotateY(0deg)` a `rotateY(360deg)` (una vuelta). Cada animación de la intro dura 3 s/φⁿ (n ≥ 1, ±0,01 s) y la última termina a los 3 s (±0,01 s) (L37).
 - S10.c — A los 3,2 s de arrancar la intro (0,2 s después de su final, L37), `.intro` tiene `opacity` 0 y `visibility: hidden`, y el elemento en el centro de la pantalla ya no está dentro de `.intro`.
 - S10.d — Con `reducedMotion: 'reduce'`, el `display` computado de `.intro` es `none` desde el inicio.
 
@@ -220,7 +220,7 @@ Criterios:
 - S13.f — Ningún renglón de párrafo supera 75 caracteres a 1440×900 y 1920×950. A 390×844 y 360×740 no hay scroll horizontal, y el texto queda a ≥ 24 px de los dos bordes.
 - S13.g — `contacto` muestra los dos canales de la página original, «Contactar por WhatsApp» y «Contactar por email», y debajo el aviso de que los datos llegan pronto. Mientras no haya datos reales son texto: sin enlaces `mailto:`, `tel:` ni a WhatsApp, sin subrayado ni cursor de enlace.
 - S13.h — Todo renglón de `specs/contenido.md` está en `specs/origen/pagina-original.txt`, el texto de la página que pasó Ariel. Lo que no está ahí no se publica.
-- S13.i — Hay tres láminas: el templo en `progreso`, Pueyrredón en `pueyrredon` y la piedra en `yrurtia`. `yrurtia` no lleva lacre pleno ni trazado geométrico (pedido de Ariel: «En rojo plano y con el Fibonacci no me gusta como quedó»).
+- S13.i — Hay tres láminas: en `progreso`, la entrada de un templo con dos columnas (pedido de Ariel: «2 columnas nada más»); en `pueyrredon`, Pueyrredón; en `yrurtia`, «Canto al trabajo», la escultura que nombra el texto (pedido de Ariel: «buscar en internet una imagen de lo mismo que está en la publicación y hacerlo de ilustración»). `yrurtia` no lleva lacre pleno ni trazado geométrico (pedido de Ariel: «En rojo plano y con el Fibonacci no me gusta como quedó»).
 
 ### S14 — La inmensidad
 > "yo queria que me haga sentir la inmensidad del universo o la sensacion de estar en un barco en el medio del oceano pero lo que hizo fue poner mucas cosas de estrellas y planetas"
@@ -234,7 +234,7 @@ No se ilustra un tema: se provoca una sensación. Detrás de las secciones hay u
 Criterios:
 - S14.a — `div.mar` queda fijo detrás de las secciones, con `aria-hidden="true"` y `pointer-events: none`. Nunca se ve sobre el hero, la intro ni el pie.
 - S14.b — Hay al menos tres `div.travesia`: tramos de mar sin texto, de al menos el 90 % del alto del viewport, con `aria-hidden="true"`.
-- S14.c — No hay estrellas ni planetas: se eliminan los motivos `.cosmos`. Queda una sola constelación (`.constelacion`, la Cruz del Sur), con opacidad ≤ 0,35.
+- S14.c — No hay planetas ni motivos `.cosmos`. En `acercarse` hay un solo cielo (`.constelacion`): la Cruz del Sur, sin líneas que unan sus estrellas, entre 15 y 20 estrellas más chicas que cualquiera de las suyas. Opacidad ≤ 0,35.
 - S14.d — El texto conserva contraste WCAG ≥ 7:1 contra el píxel más claro que tiene detrás, con la imagen fija y con el mar en movimiento.
 - S14.e — La tormenta baja con el recorrido: `.mar` expone `--tormenta`, que vale 1 al empezar `presentacion`, nunca sube al avanzar y es ≤ 0,15 en `contacto`.
 - S14.f — Con `prefers-reduced-motion: reduce`, sin JavaScript o sin WebGL, se ve una imagen fija del mismo mar y no corre ninguna animación en las secciones.

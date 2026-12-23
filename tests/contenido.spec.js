@@ -270,7 +270,7 @@ test.describe('S13 — Contenido de la logia', () => {
     await expect(page.locator('main img.lamina')).toHaveCount(3);
     await expect(page.locator('#yrurtia svg')).toHaveCount(0);
     await expect(page.locator('#yrurtia')).not.toHaveCSS('background-color', 'rgb(138, 11, 18)');
-    for (const [id, file] of [['progreso', 'templo-buril.webp'], ['pueyrredon', 'pueyrredon-buril.webp'], ['yrurtia', 'piedra-buril.webp']]) {
+    for (const [id, file] of [['progreso', 'templo-buril.webp'], ['pueyrredon', 'pueyrredon-buril.webp'], ['yrurtia', 'canto-buril.webp']]) {
       const plate = page.locator(`#${id} > img.lamina`);
       await expect(plate).toHaveAttribute('src', `assets/img/${file}`);
       await plate.scrollIntoViewIfNeeded();
