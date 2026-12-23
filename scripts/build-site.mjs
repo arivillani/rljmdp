@@ -3,6 +3,7 @@
 // Recrea `_site/` desde cero con solo los archivos públicos:
 //   - index.html       minificado (espacios colapsados, sin comentarios, script en línea minificado);
 //   - css/styles.css   minificado por Lightning CSS, conservando el aviso `/*! … */` de derechos (S12.a);
+//   - js/mar.js       minificado por Terser (S14);
 //   - los mismos assets (favicon e imágenes) y `.nojekyll`.
 // Tests, scripts, fuentes de los assets y documentos de trabajo no se publican.
 //
@@ -13,12 +14,22 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { minify as minifyHtml } from 'html-minifier-terser';
 import { transform as minifyCss } from 'lightningcss';
+import { minify as minifyJs } from 'terser';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = path.join(ROOT, '_site');
 
 /** Assets que usa la página y que se copian tal cual. */
-const ASSETS = ['assets/favicon.svg', 'assets/img/pueyrredon-panorama.jpg', 'assets/img/gran-logia-argentina.png'];
+const ASSETS = [
+  'assets/favicon.svg',
+  'assets/img/pueyrredon-panorama.jpg',
+  'assets/img/gran-logia-argentina.png',
+  // S14: imágenes fijas del mar y láminas a buril.
+  'assets/img/mar.webp',
+  'assets/img/mar-vertical.webp',
+  'assets/img/templo-buril.webp',
+  'assets/img/pueyrredon-buril.webp',
+];
 
 const HTML_OPTIONS = {
   collapseWhitespace: true,
@@ -69,6 +80,11 @@ if (warnings.length) throw new Error(`Lightning CSS: ${warnings.map((w) => w.mes
 const minCss = code.toString('utf8');
 if (!minCss.startsWith(notice)) throw new Error('el CSS minificado perdió el aviso /*! … */ (S12.a)');
 await publish('css/styles.css', css, minCss);
+
+// El mar (S14): el mismo js/mar.js, minificado por Terser.
+const js = await readFile(path.join(ROOT, 'js/mar.js'), 'utf8');
+const { code: minJs } = await minifyJs(js, { format: { comments: false } });
+await publish('js/mar.js', js, minJs);
 
 for (const asset of ASSETS) {
   await mkdir(path.dirname(path.join(OUT, asset)), { recursive: true });

@@ -320,3 +320,626 @@ body {
     transition: none;
   }
 }
+
+/* ==== La inmensidad (S13, S14). El diseño está en specs/inmensidad.md ====
+   Un solo mar de tormenta fijo detrás de todo. Las secciones flotan encima, sin fondo; dos van en lacre pleno, una en borravino y dos se
+   cierran en bruma. Mucho vacío, textos angostos. Escala: 12 · 17 · 24 · 44 · 64. */
+.mar {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: -1;
+  height: 100vh;
+  height: 100lvh;
+  pointer-events: none;
+  background: var(--rojo-950) url("../assets/img/mar.webp") 62% 50% / cover no-repeat;
+}
+
+@media (orientation: portrait) {
+  .mar {
+    background-image: url("../assets/img/mar-vertical.webp");
+  }
+}
+
+.mar canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 1.6s ease;
+}
+
+.travesia {
+  height: 118vh;
+}
+
+.hero + .mar + .travesia,
+.hero + .travesia {
+  height: 140vh;
+}
+
+.bloque {
+  --margen: clamp(24px, 4.5vw, 64px); /* el mismo borde izquierdo que el pie */
+  --aire: clamp(120px, 24vh, 260px);
+  --filete: rgb(240 235 227 / 0.22);
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  display: grid;
+  grid-template-columns: [todo-start] var(--margen) [texto-start] minmax(0, 0.382fr) [aurea] minmax(0, 0.618fr) [texto-end] var(--margen) [todo-end];
+  align-content: start;
+  padding-block: var(--aire);
+  color: var(--blanco);
+  font-size: 17px;
+  line-height: 1.7;
+}
+
+/* Lacre pleno: corte limpio, como el pie. */
+#yrurtia,
+#fuentes {
+  background: var(--rojo-800);
+}
+
+/* Bruma: el mar se apaga detrás de los textos largos, sin borde. */
+#historia,
+#preguntas {
+  background: linear-gradient(rgb(27 3 3 / 0), rgb(27 3 3 / 0.82) 32vh calc(100% - 32vh), rgb(27 3 3 / 0));
+}
+
+#progreso {
+  background: var(--rojo-950);
+}
+
+.bloque__cabeza,
+.bloque__cuerpo {
+  grid-column: texto;
+  min-width: 0;
+}
+
+.bloque__cabeza {
+  margin-bottom: 56px;
+}
+
+.bloque :is(p, h2, h3, ul) {
+  margin: 0;
+}
+
+.bloque__cuerpo :is(p, .lista) {
+  max-width: 54ch;
+  text-wrap: pretty;
+}
+
+.bloque p + p {
+  margin-top: 1.2em;
+}
+
+.bloque .leyenda {
+  margin-bottom: 27px;
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  line-height: 1.6;
+  text-transform: uppercase;
+}
+
+.bloque h2 {
+  max-width: 13em;
+  font-size: clamp(30px, 3.1vw, 44px);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  line-height: 1.16;
+  text-wrap: balance;
+}
+
+.bloque h3 {
+  margin-bottom: 13px;
+  font-size: 24px;
+  font-weight: 400;
+  line-height: 1.3;
+}
+
+.bloque .hito .leyenda {
+  margin-bottom: 8px;
+}
+
+.bloque__cuerpo > p + :is(.hito, .pliegue) {
+  margin-top: 72px;
+}
+
+.enlace {
+  display: block;
+  width: fit-content;
+  max-width: 54ch;
+  padding-block: 4px;
+  border-radius: 2px;
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: rgb(240 235 227 / 0.45);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.36em;
+  transition: text-decoration-color 0.3s ease;
+}
+
+.enlace:hover {
+  text-decoration-color: var(--blanco);
+}
+
+.enlace:focus-visible,
+.pliegue summary:focus-visible {
+  outline: 1px solid var(--blanco);
+  outline-offset: 6px;
+}
+
+.bloque .accion {
+  margin-top: 34px;
+}
+
+.accion .enlace + .enlace,
+.lista-enlaces li + li {
+  margin-top: 8px;
+}
+
+.lista-enlaces {
+  padding: 0;
+  list-style: none;
+}
+
+.bloque .lista-enlaces:not(:first-child),
+.bloque .lista-enlaces + p {
+  margin-top: 34px;
+}
+
+.bloque summary + .lista-enlaces {
+  margin-top: 4px;
+}
+
+.lista {
+  padding: 0;
+  list-style: none;
+}
+
+.lista li {
+  padding-block: 17px;
+  border-top: 1px solid var(--filete);
+}
+
+.lista li:last-child {
+  border-bottom: 1px solid var(--filete);
+}
+
+/* Pliegue: una plomada cruza el horizonte; al abrir queda solo el horizonte. */
+.pliegue {
+  border-top: 1px solid var(--filete);
+}
+
+.pliegue:last-child,
+.pliegue:has(+ :not(.pliegue)) {
+  border-bottom: 1px solid var(--filete);
+}
+
+.pliegue summary {
+  position: relative;
+  padding: 24px 44px 24px 0;
+  font-size: 19px;
+  line-height: 1.4;
+  list-style: none;
+  cursor: pointer;
+}
+
+.pliegue summary::-webkit-details-marker {
+  display: none;
+}
+
+.pliegue summary::after {
+  content: "";
+  position: absolute;
+  top: calc(24px + 0.7em - 7px);
+  right: 9px;
+  height: 14px;
+  border-left: 1px solid var(--blanco);
+  transition: scale 0.4s ease;
+}
+
+.pliegue summary::before {
+  content: "";
+  position: absolute;
+  top: calc(24px + 0.7em);
+  right: 2px;
+  width: 15px;
+  border-top: 1px solid var(--blanco);
+}
+
+.pliegue[open] summary::after {
+  scale: 1 0;
+}
+
+.pliegue[open] > :last-child {
+  margin-bottom: 44px;
+}
+
+/* ---- Láminas a buril y trazados de escuadra y compás ---- */
+.lamina {
+  display: block;
+  z-index: -1;
+  height: auto;
+  pointer-events: none;
+}
+
+.trazado {
+  z-index: -1;
+  display: block;
+  overflow: visible;
+  pointer-events: none;
+  fill: none;
+  stroke: var(--blanco);
+  opacity: 0.2;
+}
+
+.trazado path {
+  vector-effect: non-scaling-stroke;
+}
+
+.trazado circle {
+  fill: var(--blanco);
+  stroke: none;
+}
+
+/* 1 · En medio de la tormenta */
+#presentacion {
+  align-content: center;
+  box-sizing: border-box;
+  min-height: 130vh;
+}
+
+#presentacion h2 {
+  max-width: 7.6em;
+  font-size: clamp(36px, 4.5vw, 64px);
+  letter-spacing: -0.02em;
+  line-height: 1.12;
+}
+
+#presentacion p:not(.leyenda) {
+  max-width: 21em;
+}
+
+/* 2 · La sala inmensa */
+#progreso {
+  padding-top: 0;
+}
+
+#progreso .lamina {
+  grid-column: todo;
+  width: 100%;
+  height: 100vh;
+  margin-bottom: clamp(56px, 10vh, 110px);
+  object-fit: cover;
+  object-position: 62% 100%;
+}
+
+#progreso h2 {
+  max-width: 9em;
+}
+
+#progreso .bloque__cuerpo p {
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+/* 3 · El taller: quiénes somos, antes que nada */
+#taller .bloque__cuerpo > p:nth-child(2) {
+  margin: 0 0 44px;
+}
+
+/* 4 · Tres ideales, tres vértices */
+#principios .trazado {
+  grid-column: texto;
+}
+
+/* 6 · Pueyrredón sale de la bruma */
+#pueyrredon::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background: rgb(27 3 3 / 0.78);
+  -webkit-mask: linear-gradient(transparent, var(--rojo-950) 60vh calc(100% - 60vh), transparent);
+  mask: linear-gradient(transparent, var(--rojo-950) 60vh calc(100% - 60vh), transparent);
+}
+
+#pueyrredon .lamina {
+  grid-column: todo;
+  opacity: 0.9;
+  -webkit-mask: linear-gradient(var(--rojo-950) 62%, transparent 98%);
+  mask: linear-gradient(var(--rojo-950) 62%, transparent 98%);
+}
+
+#historia .hito + .hito,
+#historia .hito + .pliegue {
+  margin-top: clamp(64px, 11vh, 110px);
+}
+
+/* 9 · Rectángulo áureo */
+#yrurtia h2 {
+  max-width: 7.4em;
+  text-wrap: wrap;
+}
+
+#yrurtia .trazado {
+  position: absolute;
+  opacity: 0.3;
+}
+
+/* 10 · La Cruz del Sur, la de los navegantes */
+#acercarse .trazado {
+  opacity: 0.34;
+  rotate: 9deg;
+}
+
+#acercarse .lista {
+  margin-block: 72px;
+}
+
+#acercarse .hito {
+  margin-top: 72px;
+}
+
+/* 12 · Entre las columnas, el mar quieto */
+#contacto {
+  align-content: start;
+  box-sizing: border-box;
+  min-height: 150vh;
+  padding-top: 16vh;
+  text-align: center;
+}
+
+#contacto :is(h2, p) {
+  margin-inline: auto;
+}
+
+#contacto .bloque__cabeza {
+  margin-bottom: 34px;
+}
+
+#contacto .bloque__cuerpo {
+  justify-self: center;
+  max-width: 25em;
+}
+
+#contacto h3 {
+  margin-top: 56px;
+}
+
+#contacto h3 + p + p {
+  margin-block: 0 34px;
+}
+
+#fuentes {
+  padding-block: clamp(96px, 16vh, 160px);
+}
+
+#fuentes .pliegue {
+  max-width: 720px;
+}
+
+@media (min-width: 900px) {
+  .bloque__cuerpo {
+    grid-column: aurea / texto-end;
+  }
+
+  #presentacion .bloque__cuerpo,
+  #progreso .bloque__cuerpo,
+  #pueyrredon .bloque__cuerpo,
+  #contacto .bloque__cuerpo,
+  #fuentes .bloque__cuerpo {
+    grid-column: texto;
+  }
+
+  #taller .bloque__cuerpo {
+    grid-column: texto;
+    max-width: 32vw;
+  }
+
+  /* Los tres textos caen en los vértices de un triángulo; adentro queda el mar. */
+  #principios .bloque__cuerpo {
+    grid-column: texto;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: 72px;
+  }
+
+  #principios .bloque__cabeza,
+  #principios .trazado {
+    grid-row: 1;
+  }
+
+  #principios .bloque__cuerpo {
+    grid-row: 2;
+  }
+
+  #principios .trazado {
+    position: absolute;
+    top: calc(var(--aire) + 21vw);
+    left: 50%;
+    width: 38vw;
+    translate: -50% 0;
+  }
+
+  #principios .hito {
+    margin-top: 43vw;
+  }
+
+  #principios .hito:nth-of-type(2) {
+    margin-top: 0;
+    text-align: center;
+  }
+
+  #principios .hito ~ p {
+    grid-column: 1 / -1;
+    margin-top: 120px;
+  }
+
+  #principios .hito ~ .accion {
+    margin-top: 8px;
+  }
+
+  #pueyrredon .lamina {
+    position: sticky;
+    top: 0;
+    grid-row: 1 / 3;
+    grid-column: 1 / -1;
+    justify-self: end;
+    width: min(74vw, 140vh);
+    height: 100vh;
+    margin-right: -11vw;
+    object-fit: cover;
+    object-position: 50% 9%;
+    -webkit-mask: linear-gradient(var(--rojo-950) 60%, transparent 98%), linear-gradient(90deg, transparent 4%, var(--rojo-950) 34%);
+    -webkit-mask-composite: source-in;
+    mask: linear-gradient(var(--rojo-950) 60%, transparent 98%) intersect, linear-gradient(90deg, transparent 4%, var(--rojo-950) 34%);
+  }
+
+  #pueyrredon::before {
+    background: linear-gradient(90deg, rgb(27 3 3 / 0.2) 20%, rgb(27 3 3 / 0.9) 58%);
+  }
+
+  /* El retrato llega solo y se queda mientras entra el texto. */
+  #pueyrredon {
+    padding-bottom: 40vh;
+  }
+
+  #pueyrredon .bloque__cabeza,
+  #pueyrredon .bloque__cuerpo {
+    max-width: 30vw;
+  }
+
+  #historia .bloque__cabeza {
+    grid-column: texto-start / aurea;
+    position: sticky;
+    top: 22vh;
+    align-self: start;
+    padding-right: 44px;
+  }
+
+  #historia .bloque__cuerpo,
+  #preguntas .bloque__cuerpo {
+    grid-row: 1;
+    padding-left: clamp(24px, 6vw, 96px);
+  }
+
+  #historia .pliegue {
+    max-width: 54ch;
+  }
+
+  #preguntas .bloque__cabeza {
+    grid-column: texto-start / aurea;
+    padding-right: 44px;
+  }
+
+  #yrurtia .trazado {
+    top: 50%;
+    right: -9vw;
+    width: 62vw;
+    translate: 0 -50%;
+  }
+
+  #yrurtia .bloque__cuerpo {
+    grid-column: texto;
+    max-width: 34vw;
+  }
+
+  #acercarse .trazado {
+    grid-column: aurea / texto-end;
+    width: 150px;
+    margin: 0 0 26vh 12vw;
+  }
+
+  #acercarse .bloque__cabeza,
+  #acercarse .bloque__cuerpo {
+    grid-column: aurea / texto-end;
+    max-width: 32vw;
+  }
+}
+
+@media (max-width: 899px) {
+  .travesia {
+    height: 100vh;
+  }
+
+  #progreso .lamina {
+    height: 86vh;
+  }
+
+  #principios .trazado {
+    width: 62%;
+    margin: 0 auto 72px;
+  }
+
+  #principios .bloque__cabeza {
+    order: -1;
+  }
+
+  #principios .hito + .hito {
+    margin-top: 72px;
+  }
+
+  #principios .hito ~ .accion {
+    margin-top: 8px;
+  }
+
+  #principios .hito + p {
+    margin-top: 72px;
+  }
+
+  #pueyrredon {
+    padding-top: 0;
+  }
+
+  #pueyrredon .lamina {
+    justify-self: center;
+    width: 138vw;
+    margin-bottom: -6vw;
+  }
+
+  #historia .bloque__cuerpo,
+  #preguntas .bloque__cuerpo {
+    margin-top: 16px;
+  }
+
+  #yrurtia .trazado {
+    position: static;
+    order: 1;
+    grid-column: texto;
+    margin-top: 96px;
+  }
+
+  #acercarse .trazado {
+    grid-column: texto;
+    width: 104px;
+    margin: 0 0 96px 46%;
+  }
+
+  #contacto {
+    padding-top: 14vh;
+  }
+}
+
+/* Movimiento: el mar ya se mueve; lo demás apenas asoma. El texto nunca depende de esto. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .lamina,
+    .trazado {
+      animation: asoma linear both;
+      animation-timeline: view();
+      animation-range: entry 10% cover 45%;
+    }
+  }
+}
+
+@keyframes asoma {
+  from { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mar canvas { display: none; }
+  .enlace,
+  .pliegue summary::after { transition: none; }
+}

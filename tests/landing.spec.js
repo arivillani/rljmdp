@@ -1,5 +1,5 @@
 // @ts-check
-// Suite de aceptación de odd/tasks/landing-pueyrredon.md (S1–S12).
+// Suite de aceptación de specs/landing.md (S1–S12).
 // Cada test lleva el ID del criterio (S#.x) en su nombre. Corre en dos proyectos de Playwright (playwright.config.js):
 // `fuente` (la raíz del repo) y `sitio-publicado` (el _site/ minificado que arma `npm run build`).
 const fs = require('fs');
@@ -314,14 +314,14 @@ test.describe('S1 — Formato Tamburins', () => {
     });
   }
 
-  test('S1.b — sin elemento header; ni el texto visible ni la meta description contienen Buenos Aires, 1777 ni 1850', async ({ page }) => {
+  test('S1.b — sin elemento header; ni el texto del .hero ni la meta description contienen Buenos Aires, 1777 ni 1850', async ({ page }) => {
     await expect(page.locator('header')).toHaveCount(0);
     const { text, description } = await page.evaluate(() => ({
-      text: document.body.innerText,
+      text: /** @type {HTMLElement} */ (document.querySelector('.hero')).innerText,
       description: document.querySelector('meta[name="description"]')?.getAttribute('content') || '',
     }));
     for (const banned of ['Buenos Aires', '1777', '1850']) {
-      expect(text, `texto visible contiene "${banned}"`).not.toContain(banned);
+      expect(text, `texto del .hero contiene "${banned}"`).not.toContain(banned);
       expect(description, `meta description contiene "${banned}"`).not.toContain(banned);
     }
   });
@@ -835,8 +835,8 @@ test.describe('S6 — Tipografía', () => {
   });
 });
 
-test.describe('S7 — Pie con el formato de Tamburins, en la paleta, solo Lorem ipsum', () => {
-  test('S7.a — los hijos de body son solo div.intro, main y footer (más el script de la guarda, S8.b); main contiene únicamente la sección .hero', async ({ page }) => {
+test.describe('S7 — Pie con el formato de Tamburins, en la paleta', () => {
+  test('S7.a — los hijos de body son solo div.intro, main y footer (más el script de la guarda, S8.b); main contiene div.mar, la sección .hero y después las de S13.a', async ({ page }) => {
     // El script en línea de S12.c es el único hijo extra permitido; su posición (último) la verifica S8.b.
     const tags = await page.evaluate(() =>
       [...document.body.children].map((el) => el.tagName.toLowerCase()).filter((tag) => tag !== 'script'),
@@ -844,8 +844,16 @@ test.describe('S7 — Pie con el formato de Tamburins, en la paleta, solo Lorem 
     expect(tags).toEqual(['div', 'main', 'footer']);
     await expect(page.locator('body > div:first-child')).toHaveClass('intro');
     const main = page.locator('main');
-    await expect(main.locator('> *')).toHaveCount(1);
-    await expect(main.locator('> section.hero')).toHaveCount(1);
+    const sections = await main.evaluate((el) =>
+      [...el.children]
+        .filter((c) => !c.matches('div.travesia'))
+        .map((c) => `${c.tagName.toLowerCase()}${c.id ? `#${c.id}` : `.${c.className}`}`),
+    );
+    const ids = [
+      'presentacion', 'progreso', 'taller', 'principios', 'pueyrredon', 'historia',
+      'yrurtia', 'acercarse', 'preguntas', 'contacto', 'fuentes',
+    ];
+    expect(sections).toEqual(['div.mar', 'section.hero', ...ids.map((id) => `section#${id}`)]);
     // El footer queda debajo del hero.
     const footerBelowHero = await page.evaluate(
       () => document.querySelector('footer').getBoundingClientRect().top >= document.querySelector('.hero').getBoundingClientRect().bottom - 1,
@@ -871,15 +879,11 @@ test.describe('S7 — Pie con el formato de Tamburins, en la paleta, solo Lorem 
     expect(blocks[3].text.startsWith('©')).toBe(true);
   });
 
-  test('S7.c — Lorem ipsum en los bloques 1 y 2: primer p empieza por "Lorem ipsum"; solo letras, espacios, comas y puntos (≤ 120 palabras)', async ({ page }) => {
-    const firstParagraph = ((await page.locator('footer p').first().textContent()) || '').trim();
-    expect(firstParagraph.startsWith('Lorem ipsum'), `primer p: ${firstParagraph.slice(0, 30)}`).toBe(true);
-    // Los bloques 1 y 2 son relleno; el 3 es el auspicio (S7.g) y el 4 los derechos reservados (S7.i, L42).
-    const lorem = page.locator('footer > .pie__bloque:not(.pie__auspicio):not(.pie__copy)');
-    await expect(lorem, 'bloques 1 y 2 (todos menos el auspicio y el copyright)').toHaveCount(2);
-    const text = (await lorem.evaluateAll((els) => els.map((el) => /** @type {HTMLElement} */ (el).innerText).join('\n'))).trim();
-    expect(text, 'el texto de los bloques 1 y 2 tiene caracteres que no son letras, espacios, comas ni puntos').toMatch(/^[A-Za-zÀ-ÿ\s,.]+$/);
-    expect(text.split(/\s+/).length).toBeLessThanOrEqual(120);
+  test('S7.c — los bloques 1 y 2 tienen exactamente sus textos y no queda Lorem ipsum', async ({ page }) => {
+    await expect(page.locator('footer > ul.pie__secciones > li')).toHaveText(['Libertad', 'Igualdad', 'Fraternidad']);
+    const second = (await page.locator('footer > .pie__bloque').nth(1).textContent()) || '';
+    expect(second.replace(/[ \t\r\n]+/g, ' ').trim()).toBe('Respetable Logia · Valle de Vicente López. Ciencia, Justicia y Trabajo.');
+    expect(await page.content()).not.toMatch(/lorem ipsum/i);
   });
 
   test('S7.i — el pie muestra los derechos reservados (L42), igual que LICENSE y el meta copyright', async ({ page }) => {
@@ -1015,9 +1019,10 @@ test.describe('S7 — Pie con el formato de Tamburins, en la paleta, solo Lorem 
     expect(rel, `rel: ${rel.join(' ')}`).toContain('noopener');
     await expect(page.getByRole('link', { name: LOGO_LINK_NAME, exact: true }), 'enlace con ese nombre accesible').toHaveCount(1);
 
-    // Foco de teclado: Tab hasta llegar al enlace (es el único elemento enfocable de la página).
+    // Foco de teclado: Tab hasta llegar al enlace, el último enfocable (antes van los enlaces y pliegues de S13).
     let focused = false;
-    for (let i = 0; i < 5 && !focused; i++) {
+    const focusables = await page.locator('a[href], summary').count();
+    for (let i = 0; i < focusables && !focused; i++) {
       await page.keyboard.press('Tab');
       focused = await links.evaluate((el) => el === document.activeElement);
     }
@@ -1101,19 +1106,19 @@ test.describe('S8 — Calidad base', () => {
     expect(content?.replace(/\s+/g, '')).toBe('width=device-width,initial-scale=1');
   });
 
-  test('S8.b — exactamente un script, en línea (sin src) y último hijo de body: la guarda de atajos (S12.c)', async ({ page }) => {
+  test('S8.b — dos scripts: la guarda en línea, último hijo de body (S12.c), y js/mar.js con defer (S14)', async ({ page }) => {
     const scripts = await page.evaluate(() =>
       [...document.querySelectorAll('script')].map((el) => ({
-        hasSrc: el.hasAttribute('src'),
+        src: el.getAttribute('src'),
+        defer: el.defer,
         length: (el.textContent || '').trim().length,
         isLastBodyChild: el === document.body.lastElementChild,
       })),
     );
-    expect(scripts, 'scripts de la página').toHaveLength(1);
-    expect(scripts[0].hasSrc, 'el script no es externo').toBe(false);
-    expect(scripts[0].length, 'el script tiene código en línea').toBeGreaterThan(0);
-    expect(scripts[0].isLastBodyChild, 'el script es el último hijo de body').toBe(true);
-    // Sin scripts externos: S6.b sigue comprobando que la carga no pide nada fuera del propio origen.
+    expect(scripts, 'scripts de la página').toHaveLength(2);
+    expect(scripts[0], 'el mar').toMatchObject({ src: 'js/mar.js', defer: true, length: 0 });
+    expect(scripts[1], 'la guarda').toMatchObject({ src: null, isLastBodyChild: true });
+    expect(scripts[1].length, 'la guarda tiene código en línea').toBeGreaterThan(0);
   });
 
   test('S8.c — sin errores de consola al cargar', async ({ browser, baseURL }) => {
@@ -1524,9 +1529,14 @@ test.describe('S12 — Protección del estilo (L40)', () => {
       '.nojekyll',
       'assets/favicon.svg',
       'assets/img/gran-logia-argentina.png',
+      'assets/img/mar-vertical.webp',
+      'assets/img/mar.webp',
+      'assets/img/pueyrredon-buril.webp',
       'assets/img/pueyrredon-panorama.jpg',
+      'assets/img/templo-buril.webp',
       'css/styles.css',
       'index.html',
+      'js/mar.js',
     ]);
     for (const asset of ['assets/favicon.svg', 'assets/img/gran-logia-argentina.png', 'assets/img/pueyrredon-panorama.jpg']) {
       expect(fs.readFileSync(path.join(SITE_DIR, asset)).equals(fs.readFileSync(path.join(ROOT, asset))), `${asset} es idéntico al fuente`).toBe(true);

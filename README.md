@@ -1,6 +1,6 @@
-# Juan Martín De Pueyrredón
+# Respetable Logia Juan Martín De Pueyrredón Nº 251
 
-Landing de una sola pantalla con el formato minimalista de tamburins.com (solo el patrón de layout; sin marca, textos ni código de Tamburins).
+Landing con el retrato a pantalla completa y once secciones sobre la logia, con un mar de tormenta detrás que se calma al bajar. Sigue el formato minimalista de tamburins.com (solo el patrón de layout; sin marca, textos ni código de Tamburins).
 
 ## Qué hay
 
@@ -18,45 +18,55 @@ Landing de una sola pantalla con el formato minimalista de tamburins.com (solo e
 
 - Intro animada (S10, solo CSS): pantalla a sangre completa en `--rojo-800` con un emblema propio de escuadra y compás en blanco hueso (facetas con `fill-opacity` y un entrelazado enmascarado donde el compás cruza la escuadra) que gira sobre su eje vertical, con perspectiva: 2 vueltas en un solo gesto. Todos los tiempos son 3 s/φⁿ y el retrato queda a la vista a los 3 s exactos (L37). Decorativa (`aria-hidden`), no recibe clics al terminar y no se muestra con `prefers-reduced-motion: reduce`.
 - Times New Roman (con respaldos), sin fuentes web.
-- Pie: tres renglones, filetes finos, un párrafo y © en Lorem ipsum, más el bloque "BAJO LOS AUSPICIOS DE LA" (mayúsculas espaciadas) con el isologotipo de la Gran Logia Argentina (260 px), que enlaza a https://www.masoneria-argentina.org.ar/ en una pestaña nueva.
+- Once secciones (S13) con los textos de `specs/contenido.md`, copiados de la página que pasó Ariel. Un test falla si aparece un texto que no está en `specs/origen/pagina-original.txt`.
+- La inmensidad (S14): un mar de tormenta en WebGL (`js/mar.js`, propio, sin dependencias) fijo detrás de las secciones, con dos columnas en el horizonte. Entre secciones hay tramos de mar sin texto. Con `prefers-reduced-motion`, sin JavaScript o sin placa de video queda una imagen fija. Diseño en `specs/inmensidad.md`.
+- Pie: Libertad, Igualdad, Fraternidad; un renglón de la logia; "BAJO LOS AUSPICIOS DE LA" con el isologotipo de la Gran Logia Argentina, que enlaza a https://www.masoneria-argentina.org.ar/ en una pestaña nueva; y los derechos reservados.
 
 ## Estructura
 
 ```text
 .
-├── index.html                       página (intro + hero + pie)
+├── index.html                       página (intro + hero + once secciones + pie)
 ├── css/styles.css                   tokens, intro, layout y pie (abre con el aviso /*! … */ de derechos)
+├── js/mar.js                        el mar de tormenta (S14)
 ├── LICENSE                          todos los derechos reservados (S12.a)
 ├── assets/img/pueyrredon.jpg        retrato optimizado
 ├── assets/img/pueyrredon-panorama.jpg  panorama del hero (generado, ≤ 700 KB)
 ├── assets/img/gran-logia-argentina.png isologotipo de la Gran Logia (PNG transparente en --blanco)
+├── assets/img/mar.webp, mar-vertical.webp  el mar en imagen fija (generadas)
+├── assets/img/*-buril.webp          láminas de Pueyrredón y del templo (generadas)
 ├── assets/src/pueyrredon-gemini.jpg extensión lateral hecha con Gemini (fuente)
 ├── assets/src/gran-logia-argentina-original.png  isologotipo original, blanco sobre negro (fuente)
 ├── scripts/build_panorama.py        genera el panorama (Python 3 + Pillow + numpy)
 ├── scripts/build_logo.py            genera el isologotipo en --blanco desde el original
-├── scripts/build-site.mjs           `npm run build`: arma _site/ minificado (HTML con html-minifier-terser, CSS con Lightning CSS)
+├── scripts/laminas/                 generan las imágenes del mar y las láminas (Node + Playwright)
+├── scripts/build-site.mjs           `npm run build`: arma _site/ minificado (HTML con html-minifier-terser, CSS con Lightning CSS, js/mar.js con Terser)
 ├── _site/                           generado por el build y publicado en Pages (ignorado por git)
-├── tests/landing.spec.js            tests Playwright
+├── tests/                           Playwright: landing (S1–S12), contenido (S13), inmensidad y mar (S14)
 ├── playwright.config.js             Chromium 1440×900, reducedMotion reduce; proyectos `fuente` (4173) y `sitio-publicado` (4174)
 ├── .github/workflows/pages.yml      tests en cada PR; en main, build y despliegue a GitHub Pages
-├── odd/tasks/landing-pueyrredon.md  documento de feature (Specs, Tasks, Log)
-├── AGENTS.md                        protocolo ODD y ruteo de modelos
-└── .claude/agents/                  agentes odd-* (opus, sonnet, haiku)
+├── specs/                           criterios, contenido, diseño, recibos e historial
+├── docs/despliegue.md               publicación y backup
+├── CHANGELOG.md                     registro de cambios
+├── CLAUDE.md                        metodología y agentes
+└── .claude/agents/                  perfiles de agentes
 ```
 
 ## Uso
 
 ```bash
-npm install   # dependencias de desarrollo (Playwright, http-server, html-minifier-terser, lightningcss)
+npm install   # dependencias de desarrollo (Playwright, http-server, html-minifier-terser, lightningcss, terser)
 npm start     # sirve el sitio en http://127.0.0.1:4173
-npm run build # arma _site/ (HTML y CSS minificados + assets), lo que publica GitHub Pages
-npm test      # arma _site/ y corre la suite en Chromium contra la fuente y contra _site/: 97 tests por proyecto, 194 en total
+npm run build # arma _site/ (HTML, CSS y JS minificados + assets), lo que publica GitHub Pages
+npm test      # arma _site/ y corre la suite en Chromium contra la fuente y contra _site/: 144 tests por proyecto, 288 en total
 python3 -I scripts/build_panorama.py   # regenera assets/img/pueyrredon-panorama.jpg y verifica S2.e y S2.f (requiere Pillow y numpy)
 ```
 
 - Requiere Node 18 o superior.
 - En una máquina nueva, instalar Chromium para Playwright con `npx playwright install chromium`.
-- Los 97 tests cubren los criterios S1.a–S12.c salvo S2.f, que verifica `scripts/build_panorama.py` al generar el panorama; varios se repiten por viewport (S1.a, S2.c, S2.d, S4.b, S4.c, S4.e, S4.f, S4.g, S4.h, S7.g, S8.d, S9.a, S9.e, S9.f, S10.a).
+- Los tests cubren los criterios S1.a–S14.i, salvo S2.f, que verifica `scripts/build_panorama.py` al generar el panorama.
+- `tests/mar.spec.js` mira el mar en movimiento y necesita placa de video; sin ella, dos de sus tests se saltean y lo avisan.
+- Si cambia `js/mar.js`, regenerar las imágenes fijas con `node scripts/laminas/mar-fijo.cjs` (en Windows, con placa de video).
 - Dos proyectos de Playwright comparten los mismos tests: `fuente` (la raíz del repo, puerto 4173) y `sitio-publicado` (`_site/`, puerto 4174). `npm test` ejecuta antes `npm run build` (`pretest`); con `npx playwright test` suelto hay que correr `npm run build` primero.
 - La suite corre por defecto con `reducedMotion: 'reduce'` (vía `contextOptions` en `playwright.config.js`), que oculta la intro (S10.d); los tests de S10.a–S10.c piden `no-preference` y S10.b y S10.c miden la animación en tiempo real (hasta ≈ 3,2 s).
 
@@ -72,18 +82,6 @@ Nada técnico impide copiar una página que el navegador tiene que descargar: el
 
 El build usa Lightning CSS sin `targets` (no transpila la sintaxis moderna: `svh`, `translate`, `overflow: clip`, `mix-blend-mode`) y `html-minifier-terser` con Terser para el script. Cambios que introduce el build: en el CSS, los colores con alfa pasan a hexadecimal de 8 dígitos y `--phi` se acorta de `1.6180339887` a `1.61803` (diferencia relativa de 2·10⁻⁶); en el HTML, el meta viewport pierde el espacio tras la coma. La página se ve igual: capturas idénticas píxel a píxel en 6 viewports.
 
-## Cómo se desarrolló
+## Cómo se desarrolla
 
-Con ODD (Organic Driven Development) de gentle-ai:
-
-- **SDD**: el trabajo vive en `odd/tasks/landing-pueyrredon.md` (Specs, Tasks y Log con el pedido original, correcciones y evidencia).
-- **TDD**: test-first con Playwright (RED → GREEN → REFACTOR).
-- **RDD**: cada commit de unidad de trabajo se revisa según su riesgo.
-
-Ruteo de modelos (detalle en `AGENTS.md`):
-
-| Fase | Modelo | Agente |
-|---|---|---|
-| propose · design · orquestación · revisión RDD | opus | `odd-design`, `odd-review` |
-| spec · tasks · apply · verify | sonnet | `odd-apply`, `odd-verify` |
-| archive · tareas mecánicas | haiku | `odd-archive` |
+SDD + TDD + RDD: spec, test en rojo, implementación y recibo. El detalle y los agentes están en `CLAUDE.md`.
