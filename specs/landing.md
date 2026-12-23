@@ -136,7 +136,7 @@ Criterios:
 ### S8 — Calidad base
 Criterios:
 - S8.a — `<meta name="viewport">` presente con `width=device-width, initial-scale=1` (se compara sin espacios, porque el HTML publicado los elimina, L41).
-- S8.b — Sin JavaScript salvo un único `<script>` en línea, sin `src` y como último hijo de `body`: la guarda de atajos de S12.c (L40). No hay scripts externos.
+- S8.b — Dos scripts y ninguno más: la guarda de atajos de S12.c, en línea y como último hijo de `body`, y `js/mar.js` (S14), propio, con `defer` y del mismo origen. La página se lee completa sin JavaScript.
 - S8.c — Sin errores de consola al cargar.
 - S8.d — Legibilidad (añadido en R1, ver L7; ajustado en L9): con el texto oculto (`visibility: hidden`), el color promedio del fondo detrás de la caja del `h1` y de la del antetítulo (L24) da un contraste WCAG ≥ 4.5:1 contra `--blanco` (L29), a 1440×900 y a 390×844. Los ojos, nariz y boca del retrato siguen visibles y sin texto encima.
 
@@ -201,16 +201,18 @@ Criterios:
 - S12.b — `npm run build` genera `_site/` con `index.html`, `css/styles.css`, `assets/favicon.svg`, las dos imágenes y `.nojekyll`. El HTML y el CSS publicados son más chicos que los fuentes y no tienen comentarios, salvo el aviso. La suite completa (proyecto Playwright `sitio-publicado`, servido desde `_site/`) pasa igual que contra la fuente.
 - S12.c — Con la página cargada, cada uno de Control+U, F12, Control+Shift+I, Control+Shift+J, Control+Shift+C, Meta+Alt+U y Meta+Alt+I lleva a `about:blank`. Control+C, Control+A, Tab, una letra suelta y el clic derecho no cambian la URL, y el `contextmenu` no se cancela.
 
-### S13 — Contenido de la logia
+### S13 — Contenido
 > "le vamos a agregar la información de la pagina que te voy a pasar ahora"
+>
+> "que se refiera en lo general a la masoneria (esoterismo, historia, politica, valores y virtudes) y en lo particular a la logia, referido al contenido de la pagina que te pase"
 
-Los textos son los de `specs/contenido.md`, literales. Estructura fija de cada sección:
-`section.bloque#id > div.bloque__cabeza (p.leyenda + h2) + div.bloque__cuerpo (resto)`. Los motivos de S14 van aparte, como primer hijo `div.cosmos` de la sección.
-En `principios`, cada `###` con su párrafo también es un `article.hito`, sin leyenda.
-Los grupos `~` + `###` + párrafos son `article.hito`. Los `?` son `details.pliegue > summary`, y su contenido sigue hasta el próximo `?`, `~` o sección.
+La página va de lo general a lo particular: masonería → Pueyrredón → la logia → acercarse. Los textos son los de `specs/contenido.md`, literales. Estructura fija de cada sección:
+`section.bloque#id > div.bloque__cabeza (p.leyenda + h2) + div.bloque__cuerpo (resto)`.
+Los grupos `~` + `###` + párrafos son `article.hito`. Los `###` sueltos con su párrafo (`principios`, `simbolos`) también, sin leyenda; el de `contacto` no.
+Los `?` son `details.pliegue > summary`, y su contenido sigue hasta el próximo `?`, `~` o sección.
 
 Criterios:
-- S13.a — `main` contiene, en este orden, `.hero` y las secciones `presentacion`, `taller`, `principios`, `historia`, `yrurtia`, `acercarse`, `preguntas`, `contacto` y `fuentes`, todas con clase `bloque` y nombre accesible.
+- S13.a — `main` contiene, en este orden, `.hero` y las secciones `presentacion`, `masoneria`, `simbolos`, `principios`, `publica`, `pueyrredon`, `taller`, `historia`, `yrurtia`, `acercarse`, `preguntas`, `contacto` y `fuentes`, todas con clase `bloque` y nombre accesible. Entre ellas puede haber `div.travesia` (S14.b).
 - S13.b — Cada sección contiene todos los renglones de su apartado en `specs/contenido.md`, literales, en orden y con el elemento que indica su formato; no tiene otros textos.
 - S13.c — Los enlaces externos llevan `target="_blank"`, `rel` con `noopener` y un `aria-label` igual a su texto más ` (se abre en una pestaña nueva)`. Todo enlace interno apunta a un `id` que existe.
 - S13.d — Un solo `h1`; un `h2` por sección, salvo `fuentes`, que no lleva; los `h3` siempre dentro de una sección con `h2`.
@@ -218,15 +220,22 @@ Criterios:
 - S13.f — Ningún renglón de párrafo supera 75 caracteres a 1440×900 y 1920×950. A 390×844 y 360×740 no hay scroll horizontal, y el texto queda a ≥ 24 px de los dos bordes.
 - S13.g — Mientras no haya datos de contacto reales, no hay enlaces `mailto:`, `tel:` ni a WhatsApp, ni controles que parezcan activos.
 
-### S14 — Oda al universo
-> "quiero que mi pagina sea una oda al universo"
+### S14 — La inmensidad
+> "yo queria que me haga sentir la inmensidad del universo o la sensacion de estar en un barco en el medio del oceano pero lo que hizo fue poner mucas cosas de estrellas y planetas"
+>
+> "sustituí estrellas y planetas (un poco de constelacion sutil podes dejar) por inmensidad arquitectónica, historia argentina de J.M Pueyrredon y náutica: mucho espacio negativo, horizonte lejano, bruma oscura, grabados históricos, geometría sagrada sutil y sobria, sobre todo sutil"
+>
+> "me referia a la inmensidad de estar en una tormenta en el oceano como sensacion"
 
-El universo aparece dentro de la identidad que ya existe (S5, S6, proporción áurea), como un grabado astronómico antiguo en blanco hueso sobre lacre y borravino. El hero, el título y la intro no cambian (S1, S2, S4, S10). El detalle del diseño está en `specs/universo.md`.
+No se ilustra un tema: se provoca una sensación. Detrás de las secciones hay un solo mar de tormenta, vivo, en la paleta de S5. Arranca bravo después del retrato y se calma al avanzar, hasta un horizonte quieto en `contacto`. Lejos, en la bruma, dos columnas colosales. El hero, el título, la intro y el pie no cambian. El detalle está en `specs/inmensidad.md`.
 
 Criterios:
-- S14.a — Los motivos viven en `div.cosmos` con `aria-hidden="true"` y `pointer-events: none`, son SVG en línea o CSS, y solo usan colores de S5 (con opacidad).
-- S14.b — Al menos cinco secciones tienen motivo propio, y no hay dos iguales.
-- S14.c — Con todos los motivos dibujados, el texto de las secciones conserva contraste WCAG ≥ 7:1 contra el píxel más claro del fondo que tiene detrás.
-- S14.d — Con `prefers-reduced-motion: reduce` no corre ninguna animación. Sin esa preferencia, solo se animan `opacity`, `transform`, `rotate`, `translate` y `scale`.
-- S14.e — Sin JavaScript nuevo (S8.b) ni pedidos externos (S6.b). `index.html` y `css/styles.css` publicados suman ≤ 80 KB sin comprimir.
-- S14.f — Los motivos no producen scroll horizontal en ningún viewport de S2.d.
+- S14.a — `div.mar` queda fijo detrás de las secciones, con `aria-hidden="true"` y `pointer-events: none`. Nunca se ve sobre el hero, la intro ni el pie.
+- S14.b — Hay al menos tres `div.travesia`: tramos de mar sin texto, de al menos el 90 % del alto del viewport, con `aria-hidden="true"`.
+- S14.c — No hay estrellas ni planetas: se eliminan los motivos `.cosmos`. Se admite una sola constelación, con opacidad ≤ 0,35.
+- S14.d — El texto conserva contraste WCAG ≥ 7:1 contra el píxel más claro que tiene detrás, con la imagen fija y con el mar en movimiento.
+- S14.e — La tormenta baja con el recorrido: `.mar` expone `--tormenta`, que vale 1 al empezar `presentacion`, nunca sube al avanzar y es ≤ 0,15 en `contacto`.
+- S14.f — Con `prefers-reduced-motion: reduce`, sin JavaScript o sin WebGL, se ve una imagen fija del mismo mar y no corre ninguna animación en las secciones.
+- S14.g — Sin destellos: ningún cambio brusco de luz. El brillo medio del mar varía menos de 10 % por segundo.
+- S14.h — Liviano: el mar se dibuja a 1280 px de ancho como máximo, a 30 cuadros por segundo como máximo, y se detiene con la pestaña oculta o cuando no se ve. Publicados: HTML + CSS ≤ 80 KB, `js/mar.js` ≤ 20 KB, imágenes nuevas ≤ 600 KB en total.
+- S14.i — Sin scroll horizontal en ningún viewport de S2.d, y sin pedidos fuera del propio origen (S6.b).

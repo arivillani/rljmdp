@@ -3,7 +3,10 @@ const fs = require('fs');
 const path = require('path');
 const { test, expect } = require('@playwright/test');
 
-const SECTIONS = ['presentacion', 'taller', 'principios', 'historia', 'yrurtia', 'acercarse', 'preguntas', 'contacto', 'fuentes'];
+const SECTIONS = [
+  'presentacion', 'masoneria', 'simbolos', 'principios', 'publica', 'pueyrredon',
+  'taller', 'historia', 'yrurtia', 'acercarse', 'preguntas', 'contacto', 'fuentes',
+];
 const DESKTOPS = [{ width: 1440, height: 900 }, { width: 1920, height: 950 }];
 const PHONES = [{ width: 390, height: 844 }, { width: 360, height: 740 }];
 const MAX_CHARS_PER_LINE = 75;
@@ -38,6 +41,32 @@ function parseContent() {
 }
 
 const CONTENT = parseContent();
+const ITEMS = Object.values(CONTENT).flat();
+const countTag = (/** @type {string} */ tag) => ITEMS.filter((item) => item.tag === tag).length;
+// La primera leyenda de cada sección es la de la cabeza; las demás abren un hito del cuerpo (fuentes no tiene cabeza).
+const BODY_LEGENDS = countTag('p.leyenda') - Object.keys(CONTENT).filter((id) => id !== 'fuentes').length;
+// Cada h3 es un hito, salvo el de contacto.
+const MILESTONES = countTag('h3') - (CONTENT.contacto || []).filter((item) => item.tag === 'h3').length;
+const SUMMARIES = countTag('summary');
+
+/** Enlaces que van en ul.lista-enlaces: las tandas de dos o más seguidos dentro de un desplegable. */
+function listedLinks() {
+  let total = 0;
+  for (const items of Object.values(CONTENT)) {
+    let folded = false;
+    let run = 0;
+    for (const { tag } of [...items, { tag: 'fin' }]) {
+      if (tag === 'summary') folded = true;
+      else if (tag === 'p.leyenda') folded = false;
+      if (tag === 'a' && folded) run++;
+      else {
+        if (run > 1) total += run;
+        run = 0;
+      }
+    }
+  }
+  return total;
+}
 const openAll = (/** @type {import('@playwright/test').Page} */ page) =>
   page.evaluate(() => document.querySelectorAll('details').forEach((d) => (d.open = true)));
 
@@ -46,8 +75,10 @@ test.beforeEach(async ({ page }) => {
 });
 
 test.describe('S13 — Contenido de la logia', () => {
-  test('S13.a — .hero y las nueve secciones en orden, con clase bloque y nombre accesible', async ({ page }) => {
-    const children = await page.locator('main > *').evaluateAll((els) => els.map((el) => el.id || el.className));
+  test('S13.a — .hero y las secciones en orden (con travesías opcionales), con clase bloque y nombre accesible', async ({ page }) => {
+    const children = await page
+      .locator('main > *')
+      .evaluateAll((els) => els.filter((el) => !el.matches('div.travesia')).map((el) => el.id || el.className));
     expect(children).toEqual(['hero', ...SECTIONS]);
     for (const id of SECTIONS) {
       const section = page.locator(`main > section#${id}`);
@@ -91,20 +122,23 @@ test.describe('S13 — Contenido de la logia', () => {
     for (const id of SECTIONS) {
       const section = page.locator(`section#${id}`);
       await expect(section).toHaveCount(1);
-      const parts = await section.evaluate((el) => [...el.children].filter((c) => !c.matches('.cosmos')).map((c) => c.className));
+      const parts = await section.evaluate((el) => [...el.children].map((c) => c.className));
       expect(parts, id).toEqual(id === 'fuentes' ? ['bloque__cuerpo'] : ['bloque__cabeza', 'bloque__cuerpo']);
       if (id !== 'fuentes') {
         await expect(section.locator('.bloque__cabeza > p.leyenda + h2')).toHaveCount(1);
         await expect(section.locator('.bloque__cabeza > *')).toHaveCount(2);
       }
     }
-    // Cada leyenda del cuerpo abre un hito con su h3.
-    await expect(page.locator('.bloque__cuerpo p.leyenda')).toHaveCount(8);
-    await expect(page.locator('.bloque__cuerpo article.hito > p.leyenda:first-child + h3')).toHaveCount(8);
-    await expect(page.locator('details')).toHaveCount(7);
-    await expect(page.locator('details.pliegue > summary:first-child')).toHaveCount(7);
+    // Cada leyenda del cuerpo abre un hito con su h3; los h3 sueltos (salvo contacto) son hitos sin leyenda.
+    await expect(page.locator('.bloque__cuerpo p.leyenda')).toHaveCount(BODY_LEGENDS);
+    await expect(page.locator('.bloque__cuerpo article.hito > p.leyenda:first-child + h3')).toHaveCount(BODY_LEGENDS);
+    await expect(page.locator('.bloque__cuerpo article.hito')).toHaveCount(MILESTONES);
+    await expect(page.locator('.bloque__cuerpo article.hito > h3:first-child')).toHaveCount(MILESTONES - BODY_LEGENDS);
+    await expect(page.locator('#contacto article')).toHaveCount(0);
+    await expect(page.locator('details')).toHaveCount(SUMMARIES);
+    await expect(page.locator('details.pliegue > summary:first-child')).toHaveCount(SUMMARIES);
     await expect(page.locator('main li:not(ul.lista > li, ul.lista-enlaces > li)')).toHaveCount(0);
-    await expect(page.locator('main ul.lista-enlaces > li > a.enlace')).toHaveCount(9);
+    await expect(page.locator('main ul.lista-enlaces > li > a.enlace')).toHaveCount(listedLinks());
     await expect(page.locator('main a:not(.enlace)')).toHaveCount(0);
     await expect(page.locator('main a:not(ul.lista-enlaces > li > a, p.accion > a)')).toHaveCount(0);
     await expect(page.locator('#presentacion p.accion')).toHaveCount(1);
@@ -139,8 +173,7 @@ test.describe('S13 — Contenido de la logia', () => {
   test('S13.d — un h1, un h2 por sección salvo fuentes, h3 dentro de secciones con h2', async ({ page }) => {
     await expect(page.locator('h1')).toHaveCount(1);
     for (const id of SECTIONS) await expect(page.locator(`section#${id} h2`), id).toHaveCount(id === 'fuentes' ? 0 : 1);
-    const h3 = Object.values(CONTENT).flat().filter((item) => item.tag === 'h3');
-    await expect(page.locator('h3')).toHaveCount(h3.length);
+    await expect(page.locator('h3')).toHaveCount(countTag('h3'));
     const orphans = await page.locator('h3').evaluateAll((els) => els.filter((h) => !h.closest('section.bloque')?.querySelector('h2')).length);
     expect(orphans).toBe(0);
   });
@@ -148,7 +181,7 @@ test.describe('S13 — Contenido de la logia', () => {
   test('S13.e — details cerrados, se abren con Enter, foco visible en --blanco y sin button', async ({ page }) => {
     await expect(page.locator('button, [role="button"]')).toHaveCount(0);
     const summaries = page.locator('summary');
-    await expect(summaries).toHaveCount(7);
+    await expect(summaries).toHaveCount(SUMMARIES);
     await expect(page.locator('details[open]')).toHaveCount(0);
     for (const summary of await summaries.all()) {
       await summary.focus();
