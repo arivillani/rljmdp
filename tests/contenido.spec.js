@@ -78,7 +78,7 @@ test.describe('S13 — Contenido de la logia', () => {
   test('S13.a — .hero y las secciones en orden (con travesías opcionales), con clase bloque y nombre accesible', async ({ page }) => {
     const children = await page
       .locator('main > *')
-      .evaluateAll((els) => els.filter((el) => !el.matches('div.travesia')).map((el) => el.id || el.className));
+      .evaluateAll((els) => els.filter((el) => !el.matches('div.mar, div.travesia')).map((el) => el.id || el.className));
     expect(children).toEqual(['hero', ...SECTIONS]);
     for (const id of SECTIONS) {
       const section = page.locator(`main > section#${id}`);
@@ -122,7 +122,7 @@ test.describe('S13 — Contenido de la logia', () => {
     for (const id of SECTIONS) {
       const section = page.locator(`section#${id}`);
       await expect(section).toHaveCount(1);
-      const parts = await section.evaluate((el) => [...el.children].map((c) => c.className));
+      const parts = await section.evaluate((el) => [...el.children].filter((c) => !c.matches('img.lamina, svg.trazado')).map((c) => c.className));
       expect(parts, id).toEqual(id === 'fuentes' ? ['bloque__cuerpo'] : ['bloque__cabeza', 'bloque__cuerpo']);
       if (id !== 'fuentes') {
         await expect(section.locator('.bloque__cabeza > p.leyenda + h2')).toHaveCount(1);

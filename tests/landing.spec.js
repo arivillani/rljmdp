@@ -836,7 +836,7 @@ test.describe('S6 — Tipografía', () => {
 });
 
 test.describe('S7 — Pie con el formato de Tamburins, en la paleta', () => {
-  test('S7.a — los hijos de body son solo div.intro, main y footer (más el script de la guarda, S8.b); main contiene la sección .hero y después las de S13.a', async ({ page }) => {
+  test('S7.a — los hijos de body son solo div.intro, main y footer (más el script de la guarda, S8.b); main contiene div.mar, la sección .hero y después las de S13.a', async ({ page }) => {
     // El script en línea de S12.c es el único hijo extra permitido; su posición (último) la verifica S8.b.
     const tags = await page.evaluate(() =>
       [...document.body.children].map((el) => el.tagName.toLowerCase()).filter((tag) => tag !== 'script'),
@@ -853,7 +853,7 @@ test.describe('S7 — Pie con el formato de Tamburins, en la paleta', () => {
       'presentacion', 'masoneria', 'simbolos', 'principios', 'publica', 'pueyrredon',
       'taller', 'historia', 'yrurtia', 'acercarse', 'preguntas', 'contacto', 'fuentes',
     ];
-    expect(sections).toEqual(['section.hero', ...ids.map((id) => `section#${id}`)]);
+    expect(sections).toEqual(['div.mar', 'section.hero', ...ids.map((id) => `section#${id}`)]);
     // El footer queda debajo del hero.
     const footerBelowHero = await page.evaluate(
       () => document.querySelector('footer').getBoundingClientRect().top >= document.querySelector('.hero').getBoundingClientRect().bottom - 1,
@@ -1106,19 +1106,19 @@ test.describe('S8 — Calidad base', () => {
     expect(content?.replace(/\s+/g, '')).toBe('width=device-width,initial-scale=1');
   });
 
-  test('S8.b — exactamente un script, en línea (sin src) y último hijo de body: la guarda de atajos (S12.c)', async ({ page }) => {
+  test('S8.b — dos scripts: la guarda en línea, último hijo de body (S12.c), y js/mar.js con defer (S14)', async ({ page }) => {
     const scripts = await page.evaluate(() =>
       [...document.querySelectorAll('script')].map((el) => ({
-        hasSrc: el.hasAttribute('src'),
+        src: el.getAttribute('src'),
+        defer: el.defer,
         length: (el.textContent || '').trim().length,
         isLastBodyChild: el === document.body.lastElementChild,
       })),
     );
-    expect(scripts, 'scripts de la página').toHaveLength(1);
-    expect(scripts[0].hasSrc, 'el script no es externo').toBe(false);
-    expect(scripts[0].length, 'el script tiene código en línea').toBeGreaterThan(0);
-    expect(scripts[0].isLastBodyChild, 'el script es el último hijo de body').toBe(true);
-    // Sin scripts externos: S6.b sigue comprobando que la carga no pide nada fuera del propio origen.
+    expect(scripts, 'scripts de la página').toHaveLength(2);
+    expect(scripts[0], 'el mar').toMatchObject({ src: 'js/mar.js', defer: true, length: 0 });
+    expect(scripts[1], 'la guarda').toMatchObject({ src: null, isLastBodyChild: true });
+    expect(scripts[1].length, 'la guarda tiene código en línea').toBeGreaterThan(0);
   });
 
   test('S8.c — sin errores de consola al cargar', async ({ browser, baseURL }) => {
@@ -1529,9 +1529,14 @@ test.describe('S12 — Protección del estilo (L40)', () => {
       '.nojekyll',
       'assets/favicon.svg',
       'assets/img/gran-logia-argentina.png',
+      'assets/img/mar-vertical.webp',
+      'assets/img/mar.webp',
+      'assets/img/pueyrredon-buril.webp',
       'assets/img/pueyrredon-panorama.jpg',
+      'assets/img/templo-buril.webp',
       'css/styles.css',
       'index.html',
+      'js/mar.js',
     ]);
     for (const asset of ['assets/favicon.svg', 'assets/img/gran-logia-argentina.png', 'assets/img/pueyrredon-panorama.jpg']) {
       expect(fs.readFileSync(path.join(SITE_DIR, asset)).equals(fs.readFileSync(path.join(ROOT, asset))), `${asset} es idéntico al fuente`).toBe(true);

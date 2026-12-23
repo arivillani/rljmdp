@@ -123,7 +123,7 @@ Colores (L29): fondo `--rojo-800` (`#8a0b12`); todo el texto `--blanco` (contras
 Sin botones; el único contenido real es el bloque de auspicio (L24), y el único enlace es el isologotipo hacia `https://www.masoneria-argentina.org.ar/` (L25).
 
 Criterios:
-- S7.a — Los hijos de `body` son solo `div.intro` (S10, decorativo), `main`, `footer` y, al final, el `script` de la guarda (S12.c); `main` contiene la sección `.hero` y después las secciones de S13.a.
+- S7.a — Los hijos de `body` son solo `div.intro` (S10, decorativo), `main`, `footer` y, al final, el `script` de la guarda (S12.c); `main` contiene `div.mar` (S14, decorativo), la sección `.hero` y después las secciones de S13.a.
 - S7.b — Estructura: el `footer` tiene exactamente 4 hijos directos con clase `pie__bloque`, en este orden: un `ul.pie__secciones` con exactamente 3 `li`; un `p`; un `p.pie__auspicio`; un `p.pie__copy` cuyo texto empieza por `©`.
 - S7.c — Los bloques 1 y 2 tienen exactamente los textos de arriba, y en la página no queda `Lorem ipsum`.
 - S7.i — Derechos reservados visibles (L42): el texto de `p.pie__copy` es exactamente `© 2026 Respetable Logia Juan Martín De Pueyrredón Nº 251. Todos los derechos reservados.`, igual que el `<meta name="copyright">` y el `LICENSE` (S12.a).
@@ -198,7 +198,7 @@ Nada técnico impide copiar una página que el navegador tiene que descargar. Es
 
 Criterios:
 - S12.a — Existe `LICENSE` con «Todos los derechos reservados» y las exclusiones; `<meta name="copyright">` presente; el CSS publicado conserva el aviso `/*! … */`.
-- S12.b — `npm run build` genera `_site/` con `index.html`, `css/styles.css`, `assets/favicon.svg`, las dos imágenes y `.nojekyll`. El HTML y el CSS publicados son más chicos que los fuentes y no tienen comentarios, salvo el aviso. La suite completa (proyecto Playwright `sitio-publicado`, servido desde `_site/`) pasa igual que contra la fuente.
+- S12.b — `npm run build` genera `_site/` con `index.html`, `css/styles.css`, `js/mar.js`, `assets/favicon.svg`, las imágenes que usa la página y `.nojekyll`. El HTML y el CSS publicados son más chicos que los fuentes y no tienen comentarios, salvo el aviso. La suite completa (proyecto Playwright `sitio-publicado`, servido desde `_site/`) pasa igual que contra la fuente.
 - S12.c — Con la página cargada, cada uno de Control+U, F12, Control+Shift+I, Control+Shift+J, Control+Shift+C, Meta+Alt+U y Meta+Alt+I lleva a `about:blank`. Control+C, Control+A, Tab, una letra suelta y el clic derecho no cambian la URL, y el `contextmenu` no se cancela.
 
 ### S13 — Contenido
@@ -212,7 +212,7 @@ Los grupos `~` + `###` + párrafos son `article.hito`. Los `###` sueltos con su 
 Los `?` son `details.pliegue > summary`, y su contenido sigue hasta el próximo `?`, `~` o sección.
 
 Criterios:
-- S13.a — `main` contiene, en este orden, `.hero` y las secciones `presentacion`, `masoneria`, `simbolos`, `principios`, `publica`, `pueyrredon`, `taller`, `historia`, `yrurtia`, `acercarse`, `preguntas`, `contacto` y `fuentes`, todas con clase `bloque` y nombre accesible. Entre ellas puede haber `div.travesia` (S14.b).
+- S13.a — `main` contiene, en este orden, `.hero` y las secciones `presentacion`, `masoneria`, `simbolos`, `principios`, `publica`, `pueyrredon`, `taller`, `historia`, `yrurtia`, `acercarse`, `preguntas`, `contacto` y `fuentes`, todas con clase `bloque` y nombre accesible. Antes del hero va `div.mar` (S14.a), que es fijo, y entre las secciones puede haber `div.travesia` (S14.b).
 - S13.b — Cada sección contiene todos los renglones de su apartado en `specs/contenido.md`, literales, en orden y con el elemento que indica su formato; no tiene otros textos.
 - S13.c — Los enlaces externos llevan `target="_blank"`, `rel` con `noopener` y un `aria-label` igual a su texto más ` (se abre en una pestaña nueva)`. Todo enlace interno apunta a un `id` que existe.
 - S13.d — Un solo `h1`; un `h2` por sección, salvo `fuentes`, que no lleva; los `h3` siempre dentro de una sección con `h2`.
@@ -232,7 +232,7 @@ No se ilustra un tema: se provoca una sensación. Detrás de las secciones hay u
 Criterios:
 - S14.a — `div.mar` queda fijo detrás de las secciones, con `aria-hidden="true"` y `pointer-events: none`. Nunca se ve sobre el hero, la intro ni el pie.
 - S14.b — Hay al menos tres `div.travesia`: tramos de mar sin texto, de al menos el 90 % del alto del viewport, con `aria-hidden="true"`.
-- S14.c — No hay estrellas ni planetas: se eliminan los motivos `.cosmos`. Se admite una sola constelación, con opacidad ≤ 0,35.
+- S14.c — No hay estrellas ni planetas: se eliminan los motivos `.cosmos`. Queda una sola constelación (`.constelacion`, la Cruz del Sur), con opacidad ≤ 0,35.
 - S14.d — El texto conserva contraste WCAG ≥ 7:1 contra el píxel más claro que tiene detrás, con la imagen fija y con el mar en movimiento.
 - S14.e — La tormenta baja con el recorrido: `.mar` expone `--tormenta`, que vale 1 al empezar `presentacion`, nunca sube al avanzar y es ≤ 0,15 en `contacto`.
 - S14.f — Con `prefers-reduced-motion: reduce`, sin JavaScript o sin WebGL, se ve una imagen fija del mismo mar y no corre ninguna animación en las secciones.

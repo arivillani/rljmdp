@@ -4,6 +4,19 @@ Lo más nuevo arriba. Cada tarea cerrada suma su línea.
 
 ## 23/12/2026
 
+### La inmensidad (reemplaza a la oda al universo)
+- Se quitaron las estrellas y los planetas. Queda una sola constelación, la Cruz del Sur, muy tenue.
+- Un mar de tormenta en vivo, a ras del agua, detrás de toda la página. Al bajar, la tormenta amaina y se acercan dos columnas; en «Contacto» el mar está quieto y el texto queda entre ellas.
+- Seis tramos de mar vacío, sin texto, entre secciones.
+- Dos láminas a buril hechas por código: Pueyrredón, a partir del retrato original, y un templo inmenso con una figura mínima en la puerta. No se descargó ninguna imagen.
+- Si la persona pidió reducir animaciones, no tiene JavaScript o el equipo no alcanza, se ve una imagen fija del mismo mar.
+- Correcciones al integrar: la espuma cercana parecía una red y el templo tenía retazos de piso sueltos.
+- Diseño en `specs/inmensidad.md`; el anterior quedó en `specs/historial/universo.md`.
+
+### Más contenido: masonería y Pueyrredón
+- Secciones nuevas: qué es la masonería, esoterismo y símbolo, vida pública, y Pueyrredón con su cronología. «Principios» suma el lema, la virtud y el deber.
+- Son textos propios escritos a partir de fuentes citadas: la logia tiene que revisarlos.
+
 ### Oda al universo
 - Un motivo astronómico por sección, en blanco hueso sobre lacre y borravino. Diseño en `specs/universo.md`.
 - Movimiento muy lento, que se apaga si la persona pidió reducir animaciones.

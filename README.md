@@ -1,6 +1,6 @@
 # Respetable Logia Juan Martín De Pueyrredón Nº 251
 
-Landing con el retrato a pantalla completa y nueve secciones sobre la logia, pensadas como una oda al universo. Sigue el formato minimalista de tamburins.com (solo el patrón de layout; sin marca, textos ni código de Tamburins).
+Landing con el retrato a pantalla completa y trece secciones sobre la masonería y la logia, con un mar de tormenta detrás que se calma al bajar. Sigue el formato minimalista de tamburins.com (solo el patrón de layout; sin marca, textos ni código de Tamburins).
 
 ## Qué hay
 
@@ -18,26 +18,31 @@ Landing con el retrato a pantalla completa y nueve secciones sobre la logia, pen
 
 - Intro animada (S10, solo CSS): pantalla a sangre completa en `--rojo-800` con un emblema propio de escuadra y compás en blanco hueso (facetas con `fill-opacity` y un entrelazado enmascarado donde el compás cruza la escuadra) que gira sobre su eje vertical, con perspectiva: 2 vueltas en un solo gesto. Todos los tiempos son 3 s/φⁿ y el retrato queda a la vista a los 3 s exactos (L37). Decorativa (`aria-hidden`), no recibe clics al terminar y no se muestra con `prefers-reduced-motion: reduce`.
 - Times New Roman (con respaldos), sin fuentes web.
-- Nueve secciones (S13) con los textos de `specs/contenido.md` y un motivo astronómico cada una (S14): carta celeste austral, órbitas, Tres Marías, fases lunares, espiral áurea, Cruz del Sur, eclipse, Alfa Centauri y limbo graduado. SVG en línea y CSS, sin JavaScript. Diseño en `specs/universo.md`.
+- Trece secciones (S13) con los textos de `specs/contenido.md`.
+- La inmensidad (S14): un mar de tormenta en WebGL (`js/mar.js`, propio, sin dependencias) fijo detrás de las secciones, con dos columnas en el horizonte. Entre secciones hay tramos de mar sin texto. Con `prefers-reduced-motion`, sin JavaScript o sin placa de video queda una imagen fija. Diseño en `specs/inmensidad.md`.
 - Pie: Libertad, Igualdad, Fraternidad; un renglón de la logia; "BAJO LOS AUSPICIOS DE LA" con el isologotipo de la Gran Logia Argentina, que enlaza a https://www.masoneria-argentina.org.ar/ en una pestaña nueva; y los derechos reservados.
 
 ## Estructura
 
 ```text
 .
-├── index.html                       página (intro + hero + nueve secciones + pie)
+├── index.html                       página (intro + hero + trece secciones + pie)
 ├── css/styles.css                   tokens, intro, layout y pie (abre con el aviso /*! … */ de derechos)
+├── js/mar.js                        el mar de tormenta (S14)
 ├── LICENSE                          todos los derechos reservados (S12.a)
 ├── assets/img/pueyrredon.jpg        retrato optimizado
 ├── assets/img/pueyrredon-panorama.jpg  panorama del hero (generado, ≤ 700 KB)
 ├── assets/img/gran-logia-argentina.png isologotipo de la Gran Logia (PNG transparente en --blanco)
+├── assets/img/mar.webp, mar-vertical.webp  el mar en imagen fija (generadas)
+├── assets/img/*-buril.webp          láminas de Pueyrredón y del templo (generadas)
 ├── assets/src/pueyrredon-gemini.jpg extensión lateral hecha con Gemini (fuente)
 ├── assets/src/gran-logia-argentina-original.png  isologotipo original, blanco sobre negro (fuente)
 ├── scripts/build_panorama.py        genera el panorama (Python 3 + Pillow + numpy)
 ├── scripts/build_logo.py            genera el isologotipo en --blanco desde el original
-├── scripts/build-site.mjs           `npm run build`: arma _site/ minificado (HTML con html-minifier-terser, CSS con Lightning CSS)
+├── scripts/laminas/                 generan las imágenes del mar y las láminas (Node + Playwright)
+├── scripts/build-site.mjs           `npm run build`: arma _site/ minificado (HTML con html-minifier-terser, CSS con Lightning CSS, js/mar.js con Terser)
 ├── _site/                           generado por el build y publicado en Pages (ignorado por git)
-├── tests/                           Playwright: landing (S1–S12), contenido (S13) y universo (S14)
+├── tests/                           Playwright: landing (S1–S12), contenido (S13), inmensidad y mar (S14)
 ├── playwright.config.js             Chromium 1440×900, reducedMotion reduce; proyectos `fuente` (4173) y `sitio-publicado` (4174)
 ├── .github/workflows/pages.yml      tests en cada PR; en main, build y despliegue a GitHub Pages
 ├── specs/                           criterios, contenido, diseño, recibos e historial
@@ -50,16 +55,18 @@ Landing con el retrato a pantalla completa y nueve secciones sobre la logia, pen
 ## Uso
 
 ```bash
-npm install   # dependencias de desarrollo (Playwright, http-server, html-minifier-terser, lightningcss)
+npm install   # dependencias de desarrollo (Playwright, http-server, html-minifier-terser, lightningcss, terser)
 npm start     # sirve el sitio en http://127.0.0.1:4173
-npm run build # arma _site/ (HTML y CSS minificados + assets), lo que publica GitHub Pages
-npm test      # arma _site/ y corre la suite en Chromium contra la fuente y contra _site/: 134 tests por proyecto, 268 en total
+npm run build # arma _site/ (HTML, CSS y JS minificados + assets), lo que publica GitHub Pages
+npm test      # arma _site/ y corre la suite en Chromium contra la fuente y contra _site/: 144 tests por proyecto, 288 en total
 python3 -I scripts/build_panorama.py   # regenera assets/img/pueyrredon-panorama.jpg y verifica S2.e y S2.f (requiere Pillow y numpy)
 ```
 
 - Requiere Node 18 o superior.
 - En una máquina nueva, instalar Chromium para Playwright con `npx playwright install chromium`.
-- Los tests cubren los criterios S1.a–S14.f, salvo S2.f, que verifica `scripts/build_panorama.py` al generar el panorama.
+- Los tests cubren los criterios S1.a–S14.i, salvo S2.f, que verifica `scripts/build_panorama.py` al generar el panorama.
+- `tests/mar.spec.js` mira el mar en movimiento y necesita placa de video; sin ella, dos de sus tests se saltean y lo avisan.
+- Si cambia `js/mar.js`, regenerar las imágenes fijas con `node scripts/laminas/mar-fijo.cjs` (en Windows, con placa de video).
 - Dos proyectos de Playwright comparten los mismos tests: `fuente` (la raíz del repo, puerto 4173) y `sitio-publicado` (`_site/`, puerto 4174). `npm test` ejecuta antes `npm run build` (`pretest`); con `npx playwright test` suelto hay que correr `npm run build` primero.
 - La suite corre por defecto con `reducedMotion: 'reduce'` (vía `contextOptions` en `playwright.config.js`), que oculta la intro (S10.d); los tests de S10.a–S10.c piden `no-preference` y S10.b y S10.c miden la animación en tiempo real (hasta ≈ 3,2 s).
 

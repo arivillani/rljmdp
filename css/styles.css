@@ -321,15 +321,46 @@ body {
   }
 }
 
-/* ==== Oda al universo (S13, S14). El detalle del diseño está en specs/universo.md ====
-   Una noche mirada desde Olivos (34,5° S), grabada en blanco hueso. Cada sección es una grilla con márgenes; .cosmos es
-   su primer hijo y se ubica en la misma grilla, detrás del texto. Escala tipográfica 12 · 17 · 22 · 44 · 72 (17 × φⁿ).
-   Contraste: el blanco hueso da 8,3:1 sobre --rojo-800, así que el texto va siempre opaco y ningún trazo lo cruza. */
+/* ==== La inmensidad (S13, S14). El diseño está en specs/inmensidad.md ====
+   Un solo mar de tormenta fijo detrás de todo. Las secciones flotan encima, sin fondo; cuatro van en lacre pleno y dos se
+   cierran en bruma. Mucho vacío, textos angostos. Escala: 12 · 17 · 24 · 44 · 64. */
+.mar {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: -1;
+  height: 100vh;
+  height: 100lvh;
+  pointer-events: none;
+  background: var(--rojo-950) url("../assets/img/mar.webp") 62% 50% / cover no-repeat;
+}
+
+@media (orientation: portrait) {
+  .mar {
+    background-image: url("../assets/img/mar-vertical.webp");
+  }
+}
+
+.mar canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 1.6s ease;
+}
+
+.travesia {
+  height: 118vh;
+}
+
+.hero + .mar + .travesia,
+.hero + .travesia {
+  height: 140vh;
+}
+
 .bloque {
   --margen: clamp(24px, 4.5vw, 64px); /* el mismo borde izquierdo que el pie */
-  --aire: clamp(96px, 12vw, 178px);
-  --filete: rgb(240 235 227 / 0.24);
-  --fondo: var(--rojo-950);
+  --aire: clamp(120px, 24vh, 260px);
+  --filete: rgb(240 235 227 / 0.22);
   position: relative;
   isolation: isolate;
   overflow: clip;
@@ -337,18 +368,27 @@ body {
   grid-template-columns: [todo-start] var(--margen) [texto-start] minmax(0, 0.382fr) [aurea] minmax(0, 0.618fr) [texto-end] var(--margen) [todo-end];
   align-content: start;
   padding-block: var(--aire);
-  background: var(--fondo);
   color: var(--blanco);
   font-size: 17px;
   line-height: 1.7;
 }
 
-#presentacion,
-#principios,
+/* Lacre pleno: corte limpio, como el pie. */
+#masoneria,
+#publica,
 #yrurtia,
-#contacto,
 #fuentes {
-  --fondo: var(--rojo-800);
+  background: var(--rojo-800);
+}
+
+/* Bruma: el mar se apaga detrás de los textos largos, sin borde. */
+#historia,
+#preguntas {
+  background: linear-gradient(rgb(27 3 3 / 0), rgb(27 3 3 / 0.82) 32vh calc(100% - 32vh), rgb(27 3 3 / 0));
+}
+
+#simbolos {
+  background: var(--rojo-950);
 }
 
 .bloque__cabeza,
@@ -358,7 +398,7 @@ body {
 }
 
 .bloque__cabeza {
-  margin-bottom: 44px;
+  margin-bottom: 56px;
 }
 
 .bloque :is(p, h2, h3, ul) {
@@ -366,12 +406,12 @@ body {
 }
 
 .bloque__cuerpo :is(p, .lista) {
-  max-width: 56ch;
+  max-width: 54ch;
   text-wrap: pretty;
 }
 
 .bloque p + p {
-  margin-top: 1em;
+  margin-top: 1.2em;
 }
 
 .bloque .leyenda {
@@ -383,48 +423,58 @@ body {
 }
 
 .bloque h2 {
-  max-width: 15em;
+  max-width: 13em;
   font-size: clamp(30px, 3.1vw, 44px);
   font-weight: 400;
   letter-spacing: -0.01em;
-  line-height: 1.14;
+  line-height: 1.16;
   text-wrap: balance;
 }
 
 .bloque h3 {
-  margin-bottom: 12px;
-  font-size: 22px;
+  margin-bottom: 13px;
+  font-size: 24px;
   font-weight: 400;
   line-height: 1.3;
 }
 
-.hito .leyenda {
-  margin-bottom: 10px;
+.bloque .hito .leyenda {
+  margin-bottom: 8px;
 }
 
-.hito .leyenda + h3 {
-  margin-top: 0;
+.bloque__cuerpo > p + :is(.hito, .pliegue) {
+  margin-top: 72px;
 }
 
 .enlace {
   display: block;
   width: fit-content;
-  max-width: 56ch;
+  max-width: 54ch;
   padding-block: 4px;
   border-radius: 2px;
   color: inherit;
   text-decoration: underline;
-  text-decoration-color: rgb(240 235 227 / 0.5);
+  text-decoration-color: rgb(240 235 227 / 0.45);
   text-decoration-thickness: 1px;
   text-underline-offset: 0.36em;
   transition: text-decoration-color 0.3s ease;
 }
 
-.bloque .accion {
-  margin-top: 27px;
+.enlace:hover {
+  text-decoration-color: var(--blanco);
 }
 
-.bloque .accion + .accion,
+.enlace:focus-visible,
+.pliegue summary:focus-visible {
+  outline: 1px solid var(--blanco);
+  outline-offset: 6px;
+}
+
+.bloque .accion {
+  margin-top: 34px;
+}
+
+.accion .enlace + .enlace,
 .lista-enlaces li + li {
   margin-top: 8px;
 }
@@ -443,24 +493,13 @@ body {
   margin-top: 4px;
 }
 
-.enlace:hover {
-  text-decoration-color: var(--blanco);
-}
-
-.enlace:focus-visible,
-.pliegue summary:focus-visible {
-  outline: 1px solid var(--blanco);
-  outline-offset: 6px;
-}
-
-/* Lista: renglones entre filetes, sin viñetas. */
 .lista {
   padding: 0;
   list-style: none;
 }
 
 .lista li {
-  padding-block: 13px;
+  padding-block: 17px;
   border-top: 1px solid var(--filete);
 }
 
@@ -468,7 +507,7 @@ body {
   border-bottom: 1px solid var(--filete);
 }
 
-/* Pliegue: el signo es una luna, nueva si está cerrado y llena si está abierto. */
+/* Pliegue: una plomada cruza el horizonte; al abrir queda solo el horizonte. */
 .pliegue {
   border-top: 1px solid var(--filete);
 }
@@ -480,7 +519,7 @@ body {
 
 .pliegue summary {
   position: relative;
-  padding: 21px 44px 21px 0;
+  padding: 24px 44px 24px 0;
   font-size: 19px;
   line-height: 1.4;
   list-style: none;
@@ -494,276 +533,182 @@ body {
 .pliegue summary::after {
   content: "";
   position: absolute;
-  top: calc(21px + 0.7em - 6px);
+  top: calc(24px + 0.7em - 7px);
+  right: 9px;
+  height: 14px;
+  border-left: 1px solid var(--blanco);
+  transition: scale 0.4s ease;
+}
+
+.pliegue summary::before {
+  content: "";
+  position: absolute;
+  top: calc(24px + 0.7em);
   right: 2px;
-  box-sizing: border-box;
-  width: 12px;
-  height: 12px;
-  border: 1px solid var(--blanco);
-  border-radius: 50%;
+  width: 15px;
+  border-top: 1px solid var(--blanco);
 }
 
 .pliegue[open] summary::after {
-  background: var(--blanco);
+  scale: 1 0;
 }
 
 .pliegue[open] > :last-child {
-  margin-bottom: 34px;
+  margin-bottom: 44px;
 }
 
-/* ---- Cosmos: trazo de grabado ---- */
-.cosmos {
+/* ---- Láminas a buril y trazados de escuadra y compás ---- */
+.lamina {
+  display: block;
   z-index: -1;
-  grid-column: todo;
+  height: auto;
   pointer-events: none;
 }
 
-.cosmos svg {
+.trazado {
+  z-index: -1;
   display: block;
-  width: 100%;
-  height: auto;
   overflow: visible;
+  pointer-events: none;
   fill: none;
   stroke: var(--blanco);
-  stroke-width: var(--trazo, 0.8);
+  opacity: 0.2;
 }
 
-.cosmos .lleno {
+.trazado path {
+  vector-effect: non-scaling-stroke;
+}
+
+.trazado circle {
   fill: var(--blanco);
   stroke: none;
 }
 
-.cosmos .tapa {
-  fill: var(--fondo);
-  stroke: none;
-}
-
-.cosmos .trazo {
-  stroke: var(--blanco);
-}
-
-.cosmos .corte {
-  stroke: var(--fondo);
-}
-
-.cosmos .t0 { opacity: 0.62; }
-.cosmos .t1 { opacity: 0.45; }
-.cosmos .t2 { opacity: 0.3; }
-.cosmos .t3 { opacity: 0.16; }
-
-/* Puntos: trazos de largo cero con punta redonda. */
-.cosmos .punto { stroke-linecap: round; }
-.cosmos .p0 { stroke-width: 1.3; }
-.cosmos .p1 { stroke-width: 2.4; }
-.cosmos .p2 { stroke-width: 3.6; }
-.cosmos .p3 { stroke-width: 5.4; }
-
-/* Limbo graduado: una marca por grado (pathLength 360) o por hora (24). */
-.cosmos .limbo {
-  stroke-width: 8;
-  stroke-dasharray: 0.1 0.9;
-}
-
-.cosmos .limbo--hora {
-  stroke-width: 18;
-  stroke-dasharray: 0.012 0.988;
-}
-
-/* 1 · Carta celeste austral */
+/* 1 · En medio de la tormenta */
 #presentacion {
-  align-content: end;
+  align-content: center;
   box-sizing: border-box;
-  min-height: 100vh;
-}
-
-#presentacion .cosmos {
-  position: absolute;
-  top: 50%;
-  right: max(-14vw, -200px);
-  width: min(68vw, 980px);
-  translate: 0 -50%;
+  min-height: 130vh;
 }
 
 #presentacion h2 {
-  max-width: 8.6em;
-  font-size: clamp(38px, 5vw, 72px);
+  max-width: 7.6em;
+  font-size: clamp(36px, 4.5vw, 64px);
   letter-spacing: -0.02em;
-  line-height: 1.08;
+  line-height: 1.12;
 }
 
 #presentacion p:not(.leyenda) {
-  max-width: 22em;
+  max-width: 21em;
 }
 
-/* 2 · Órbitas */
-#taller .cosmos {
-  margin-bottom: clamp(56px, 7vw, 110px);
+/* 3 · La sala inmensa */
+#simbolos {
+  padding-top: 0;
 }
 
-#taller .cosmos svg {
-  width: 108%;
-  margin-inline: -4%;
+#simbolos .lamina {
+  grid-column: todo;
+  width: 100%;
+  height: 100vh;
+  margin-bottom: clamp(56px, 10vh, 110px);
+  object-fit: cover;
+  object-position: 62% 100%;
 }
 
-/* 3 · Las Tres Marías: cada columna cuelga de su estrella */
-#principios .bloque__cabeza {
-  margin-inline: auto;
-  text-align: center;
-}
-
-/* 4 · Fases de la Luna: la luz de cada hito es lo que está documentado */
-#historia {
-  padding-top: clamp(64px, 7vw, 110px);
-}
-
-#historia .cosmos {
-  margin-bottom: clamp(72px, 9vw, 144px);
-}
-
-#historia .cosmos svg {
-  width: max(100%, 1100px);
-  margin-left: min(0px, (100vw - 1100px) / 2);
-}
-
-#historia .hito {
-  position: relative;
-  padding: 0 0 56px 44px;
-}
-
-#historia .hito:first-of-type {
+#simbolos .hito {
   margin-top: 72px;
-  padding-left: 0;
 }
 
-#historia .hito:first-of-type h3 {
-  font-size: clamp(26px, 2.2vw, 32px);
+/* 4 · Tres ideales, tres vértices */
+#principios .trazado {
+  grid-column: texto;
 }
 
-#historia .hito:not(:first-of-type)::before {
+/* 6 · Pueyrredón sale de la bruma */
+#pueyrredon::before {
   content: "";
   position: absolute;
-  z-index: 1;
-  top: 1px;
-  left: 0;
-  box-sizing: border-box;
-  width: 17px;
-  height: 17px;
-  border: 1px solid var(--blanco);
-  border-radius: 50%;
-  background: var(--fondo);
+  inset: 0;
+  z-index: -2;
+  background: rgb(27 3 3 / 0.78);
+  -webkit-mask: linear-gradient(transparent, var(--rojo-950) 60vh calc(100% - 60vh), transparent);
+  mask: linear-gradient(transparent, var(--rojo-950) 60vh calc(100% - 60vh), transparent);
 }
 
-#historia .hito:nth-of-type(3)::before {
-  background: linear-gradient(90deg, var(--blanco) 50%, var(--fondo) 50%);
+#pueyrredon .lamina {
+  grid-column: todo;
+  opacity: 0.9;
+  -webkit-mask: linear-gradient(var(--rojo-950) 62%, transparent 98%);
+  mask: linear-gradient(var(--rojo-950) 62%, transparent 98%);
 }
 
-#historia .hito:nth-of-type(4)::before {
-  box-shadow: inset -4px 0 0 var(--blanco);
+#pueyrredon .hito {
+  margin-top: clamp(72px, 15vh, 144px);
 }
 
-#historia .hito:nth-of-type(5)::before {
-  background: var(--blanco);
+#historia .hito + .hito,
+#historia .hito + .pliegue {
+  margin-top: clamp(64px, 11vh, 110px);
 }
 
-#historia .hito:nth-of-type(n + 2):nth-of-type(-n + 4)::after {
-  content: "";
-  position: absolute;
-  top: 26px;
-  bottom: 8px;
-  left: 8px;
-  border-left: 1px solid var(--filete);
-}
-
-/* 5 · Espiral áurea: el nombre del escultor, solo en su renglón */
+/* 9 · Rectángulo áureo */
 #yrurtia h2 {
   max-width: 7.4em;
   text-wrap: wrap;
 }
 
-/* 6 · La Cruz del Sur y la plomada */
-#acercarse {
-  padding-bottom: 0;
+#yrurtia .trazado {
+  position: absolute;
+  opacity: 0.3;
+}
+
+/* 10 · La Cruz del Sur, la de los navegantes */
+#acercarse .trazado {
+  opacity: 0.34;
+  rotate: 9deg;
 }
 
 #acercarse .lista {
-  margin-block: 56px;
+  margin-block: 72px;
 }
 
 #acercarse .hito {
-  margin-top: 44px;
+  margin-top: 72px;
 }
 
-#acercarse .accion + .hito {
-  margin-top: 89px;
-}
-
-/* 7 · Eclipse: el título está dentro del disco */
-#preguntas {
-  --disco: min(100vw - 48px, 600px);
-  grid-template-rows: auto auto;
-}
-
-#preguntas .cosmos,
-#preguntas .bloque__cabeza {
-  grid-row: 1;
-  place-self: center;
-}
-
-#preguntas .cosmos {
-  width: calc(var(--disco) * 1.6);
-  margin-inline: -50vw;
-}
-
-#preguntas .bloque__cabeza {
+/* 12 · Entre las columnas, el mar quieto */
+#contacto {
+  align-content: start;
   box-sizing: border-box;
-  width: var(--disco);
-  margin: 0;
-  padding-inline: 12%;
+  min-height: 150vh;
+  padding-top: 16vh;
   text-align: center;
 }
 
-#preguntas .bloque__cuerpo {
-  width: 100%;
-  max-width: 620px;
-  margin: clamp(77px, 9vw, 128px) auto 0; /* la corona, al girar, no llega al texto */
-}
-
-#preguntas .bloque__cuerpo > p {
-  margin: 0 auto 56px;
-  text-align: center;
-}
-
-.cosmos .aro {
-  stroke-width: 1.6;
-}
-
-/* 8 · Alfa Centauri */
-#contacto .cosmos svg {
-  max-width: 400px;
+#contacto :is(h2, p) {
   margin-inline: auto;
 }
 
+#contacto .bloque__cabeza {
+  margin-bottom: 34px;
+}
+
+#contacto .bloque__cuerpo {
+  justify-self: center;
+  max-width: 25em;
+}
+
 #contacto h3 {
-  margin-top: 44px;
+  margin-top: 56px;
 }
 
 #contacto h3 + p + p {
-  margin: 0 0 27px;
+  margin-block: 0 34px;
 }
 
-/* 9 · Limbo graduado */
 #fuentes {
-  padding-block: 0 var(--aire);
-}
-
-.regla {
-  display: block;
-  height: 21px;
-  margin-bottom: 72px;
-  border-top: 1px solid var(--filete);
-  background:
-    repeating-linear-gradient(90deg, rgb(240 235 227 / 0.6) 0 1px, transparent 1px 90px),
-    repeating-linear-gradient(90deg, rgb(240 235 227 / 0.4) 0 1px, transparent 1px 9px) 0 0 / 100% 8px no-repeat;
+  padding-block: clamp(96px, 16vh, 160px);
 }
 
 #fuentes .pliegue {
@@ -771,201 +716,246 @@ body {
 }
 
 @media (min-width: 900px) {
-  #taller .bloque__cabeza,
+  .bloque__cuerpo {
+    grid-column: aurea / texto-end;
+  }
+
+  #presentacion .bloque__cuerpo,
+  #pueyrredon .bloque__cuerpo,
+  #contacto .bloque__cuerpo,
+  #fuentes .bloque__cuerpo {
+    grid-column: texto;
+  }
+
+  #masoneria .bloque__cabeza,
+  #publica .bloque__cabeza {
+    margin-bottom: clamp(96px, 18vh, 170px);
+  }
+
+  #taller .bloque__cuerpo {
+    grid-column: texto;
+    max-width: 32vw;
+  }
+
+  #simbolos .bloque__cuerpo {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: clamp(44px, 6vw, 96px);
+  }
+
+  #simbolos .bloque__cuerpo > p {
+    grid-column: 1 / -1;
+  }
+
+  #simbolos .hito:nth-of-type(even) {
+    translate: 0 72px;
+  }
+
+  #simbolos .bloque__cuerpo > .accion {
+    margin-top: 170px;
+  }
+
+  /* Los tres textos caen en los vértices de un triángulo; adentro queda el mar. */
+  #principios .bloque__cuerpo {
+    grid-column: texto;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: 72px;
+  }
+
+  #principios .bloque__cabeza,
+  #principios .trazado {
+    grid-row: 1;
+  }
+
+  #principios .bloque__cuerpo {
+    grid-row: 2;
+  }
+
+  #principios .trazado {
+    position: absolute;
+    top: calc(var(--aire) + 21vw);
+    left: 50%;
+    width: 38vw;
+    translate: -50% 0;
+  }
+
+  #principios .hito:nth-of-type(-n + 3) {
+    margin-top: 43vw;
+  }
+
+  #principios .hito:nth-of-type(2) {
+    margin-top: 0;
+    text-align: center;
+  }
+
+  #principios .hito:nth-of-type(n + 4) {
+    margin-top: clamp(120px, 22vh, 220px);
+  }
+
+  #principios .hito ~ p {
+    grid-column: 1 / -1;
+    margin-top: 120px;
+  }
+
+  #principios .hito ~ .accion {
+    margin-top: 8px;
+  }
+
+  #pueyrredon .lamina {
+    position: sticky;
+    top: 0;
+    grid-row: 1 / 3;
+    grid-column: 1 / -1;
+    justify-self: end;
+    width: min(74vw, 140vh);
+    height: 100vh;
+    margin-right: -11vw;
+    object-fit: cover;
+    object-position: 50% 9%;
+    -webkit-mask: linear-gradient(var(--rojo-950) 60%, transparent 98%), linear-gradient(90deg, transparent 4%, var(--rojo-950) 34%);
+    -webkit-mask-composite: source-in;
+    mask: linear-gradient(var(--rojo-950) 60%, transparent 98%) intersect, linear-gradient(90deg, transparent 4%, var(--rojo-950) 34%);
+  }
+
+  #pueyrredon::before {
+    background: linear-gradient(90deg, rgb(27 3 3 / 0.2) 20%, rgb(27 3 3 / 0.9) 58%);
+  }
+
+  #pueyrredon .bloque__cabeza,
+  #pueyrredon .bloque__cuerpo {
+    max-width: 30vw;
+  }
+
   #historia .bloque__cabeza {
+    grid-column: texto-start / aurea;
+    position: sticky;
+    top: 22vh;
+    align-self: start;
+    padding-right: 44px;
+  }
+
+  #historia .bloque__cuerpo,
+  #preguntas .bloque__cuerpo {
+    grid-row: 1;
+    padding-left: clamp(24px, 6vw, 96px);
+  }
+
+  #historia .pliegue {
+    max-width: 54ch;
+  }
+
+  #preguntas .bloque__cabeza {
     grid-column: texto-start / aurea;
     padding-right: 44px;
   }
 
-  #taller .bloque__cuerpo,
-  #historia .bloque__cuerpo {
-    grid-column: aurea / texto-end;
-    padding-left: clamp(24px, 6vw, 96px);
+  #yrurtia .trazado {
+    top: 50%;
+    right: -9vw;
+    width: 62vw;
+    translate: 0 -50%;
   }
 
-  #taller .bloque__cuerpo {
-    padding-top: 46px;
-  }
-
-  #historia .bloque__cabeza {
-    position: sticky;
-    top: 96px;
-    align-self: start;
-  }
-
-  #historia .bloque__cuerpo {
-    padding-top: 46px;
-  }
-
-  #historia .pliegue {
-    max-width: 56ch;
-  }
-
-  /* Tres columnas iguales; el svg las cubre, cada estrella cae sobre la suya y el texto baja lo mismo que ella. */
-  #principios .cosmos,
-  #principios .bloque__cuerpo {
-    grid-row: 2;
-    grid-column: texto;
-  }
-
-  #principios .bloque__cuerpo {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    padding-top: 11.4vw;
-  }
-
-  #principios .hito {
-    padding-right: 72px;
-  }
-
-  #principios .hito:nth-of-type(1) { margin-top: 7.4vw; }
-  #principios .hito:nth-of-type(2) { margin-top: 1.8vw; }
-
-  #principios .bloque__cuerpo > :not(.hito) {
-    grid-column: 1 / -1;
-  }
-
-  #principios .hito + p {
-    margin-top: 89px;
-  }
-
-  #principios .bloque__cuerpo > .accion {
-    margin-top: 8px;
-  }
-
-  #yrurtia {
-    grid-template-columns: [todo-start] 0 [texto-start] minmax(0, 0.618fr) [aurea] minmax(0, 0.382fr) [texto-end] var(--margen) [todo-end];
-    grid-template-rows: 1fr auto auto 1fr;
-  }
-
-  #yrurtia .cosmos {
-    grid-row: 1 / -1;
-    grid-column: texto-start / aurea;
-    align-self: center;
-    margin-left: -6vw;
-  }
-
-  #yrurtia .bloque__cabeza,
   #yrurtia .bloque__cuerpo {
-    grid-column: aurea / texto-end;
-    padding-left: clamp(24px, 6vw, 96px);
+    grid-column: texto;
+    max-width: 34vw;
   }
 
-  #yrurtia .bloque__cabeza { grid-row: 2; }
-  #yrurtia .bloque__cuerpo { grid-row: 3; }
-
-  #acercarse .cosmos {
-    position: absolute;
-    right: 0;
-    bottom: 0;
-    width: min(47vw, 800px);
+  #acercarse .trazado {
+    grid-column: aurea / texto-end;
+    width: 150px;
+    margin: 0 0 26vh 12vw;
   }
 
   #acercarse .bloque__cabeza,
   #acercarse .bloque__cuerpo {
-    max-width: 46vw;
+    grid-column: aurea / texto-end;
+    max-width: 32vw;
   }
-
-  #acercarse .bloque__cuerpo {
-    padding-bottom: var(--aire);
-  }
-
-  #contacto {
-    grid-template-columns: [todo-start] var(--margen) [texto-start] minmax(0, 1fr) [orbita] minmax(0, 0.9fr) [datos] minmax(0, 1fr) [texto-end] var(--margen) [todo-end];
-  }
-
-  #contacto > * {
-    grid-row: 1;
-    align-self: center;
-    margin: 0;
-  }
-
-  #contacto .cosmos { grid-column: orbita / datos; }
-  #contacto .bloque__cabeza { grid-column: texto-start / orbita; }
-  #contacto .bloque__cuerpo { grid-column: datos / texto-end; padding-left: 44px; }
 }
 
 @media (max-width: 899px) {
-  #presentacion .cosmos {
+  .travesia {
+    height: 100vh;
+  }
+
+  #simbolos .lamina {
+    height: 86vh;
+  }
+
+  #principios .trazado {
+    width: 62%;
+    margin: 0 auto 72px;
+  }
+
+  #principios .bloque__cabeza {
+    order: -1;
+  }
+
+  #principios .hito + .hito {
+    margin-top: 72px;
+  }
+
+  #principios .hito ~ .accion {
+    margin-top: 8px;
+  }
+
+  #principios .hito + p {
+    margin-top: 72px;
+  }
+
+  #pueyrredon {
+    padding-top: 0;
+  }
+
+  #pueyrredon .lamina {
+    justify-self: center;
+    width: 138vw;
+    margin-bottom: -6vw;
+  }
+
+  #historia .bloque__cuerpo,
+  #preguntas .bloque__cuerpo {
+    margin-top: 16px;
+  }
+
+  #yrurtia .trazado {
     position: static;
-    width: 136vw;
-    margin: -8vw 0 56px -4vw;
-    translate: none;
-  }
-
-  #taller .cosmos svg {
-    width: 170%;
-    margin-inline: -35%;
-  }
-
-  #principios .cosmos {
-    --trazo: 2.4;
-    grid-column: texto;
-    width: 122%;
-    margin-bottom: 27px;
-  }
-
-  #principios .cosmos g > * {
-    scale: 1.7;
-  }
-
-  #presentacion .cosmos,
-  #taller .cosmos,
-  #acercarse .cosmos {
-    --trazo: 1.5;
-  }
-
-  #acercarse .cosmos .p2 {
-    stroke-width: 6;
-  }
-
-  #principios .hito {
-    margin-bottom: 44px;
-  }
-
-  #yrurtia .cosmos {
-    width: 150%;
-    margin: 0 0 56px -50%;
-  }
-
-  #acercarse .cosmos {
     order: 1;
     grid-column: texto;
-    width: min(100%, 440px);
-    margin: 72px auto 0;
+    margin-top: 96px;
   }
 
-  #contacto .cosmos {
-    width: 78%;
-    margin: 0 auto 56px;
+  #acercarse .trazado {
+    grid-column: texto;
+    width: 104px;
+    margin: 0 0 96px 46%;
+  }
+
+  #contacto {
+    padding-top: 14vh;
   }
 }
 
-/* Movimiento: lento como el cielo. Todo giro es horario, como se ve el cielo mirando al sur. */
+/* Movimiento: el mar ya se mueve; lo demás apenas asoma. El texto nunca depende de esto. */
 @media (prefers-reduced-motion: no-preference) {
-  .cosmos .gira { animation: cielo 610s linear infinite; }
-  .cosmos .gira--lenta { animation-duration: 987s; }
-  .cosmos .orbita { animation: cielo var(--t) linear infinite reverse; }
-  .cosmos .orbita--contra { animation-direction: normal; }
-  .cosmos .titila { animation: titila 8s ease-in-out infinite alternate; }
-  .cosmos g:nth-of-type(2) > .titila { animation-delay: -3s; }
-  .cosmos g:nth-of-type(3) > .titila { animation-delay: -5s; }
-  .cosmos .alfa-a { animation: alfa-a 80s linear -24s infinite; }
-  .cosmos .alfa-b { animation: alfa-b 80s linear -24s infinite; }
+  @supports (animation-timeline: view()) {
+    .lamina,
+    .trazado {
+      animation: asoma linear both;
+      animation-timeline: view();
+      animation-range: entry 10% cover 45%;
+    }
+  }
+}
+
+@keyframes asoma {
+  from { opacity: 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .enlace { transition: none; }
+  .mar canvas { display: none; }
+  .enlace,
+  .pliegue summary::after { transition: none; }
 }
-
-@keyframes cielo {
-  to { transform: rotate(360deg); }
-}
-
-@keyframes titila {
-  to { opacity: 0.62; }
-}
-
-/* Órbitas reales de Alfa Centauri A y B (e = 0,52; 80 años en 80 s), por la ecuación de Kepler. */
-@keyframes alfa-a{0%{transform:translate(0px,-77px)}5%{transform:translate(79px,-48px)}10%{transform:translate(122px,9px)}15%{transform:translate(137px,66px)}20%{transform:translate(135px,115px)}25%{transform:translate(123px,156px)}30%{transform:translate(104px,188px)}35%{transform:translate(81px,213px)}40%{transform:translate(56px,231px)}45%{transform:translate(28px,241px)}50%{transform:translate(0px,245px)}55%{transform:translate(-28px,241px)}60%{transform:translate(-56px,231px)}65%{transform:translate(-81px,213px)}70%{transform:translate(-104px,188px)}75%{transform:translate(-123px,156px)}80%{transform:translate(-135px,115px)}85%{transform:translate(-137px,66px)}90%{transform:translate(-122px,9px)}95%{transform:translate(-79px,-48px)}100%{transform:translate(0px,-77px)}}
-@keyframes alfa-b{0%{transform:translate(0px,92px)}5%{transform:translate(-94px,57px)}10%{transform:translate(-145px,-11px)}15%{transform:translate(-162px,-78px)}20%{transform:translate(-160px,-137px)}25%{transform:translate(-146px,-185px)}30%{transform:translate(-124px,-224px)}35%{transform:translate(-97px,-253px)}40%{transform:translate(-66px,-274px)}45%{transform:translate(-34px,-286px)}50%{transform:translate(0px,-290px)}55%{transform:translate(34px,-286px)}60%{transform:translate(66px,-274px)}65%{transform:translate(97px,-253px)}70%{transform:translate(124px,-224px)}75%{transform:translate(146px,-185px)}80%{transform:translate(160px,-137px)}85%{transform:translate(162px,-78px)}90%{transform:translate(145px,-11px)}95%{transform:translate(94px,57px)}100%{transform:translate(0px,92px)}}
