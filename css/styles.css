@@ -320,3 +320,33 @@ body {
     transition: none;
   }
 }
+
+/* BLOQUES: inicio */
+.bloque {
+  padding: 64px clamp(24px, 4.5vw, 64px);
+  color: var(--blanco);
+  font-size: 18px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.bloque__cabeza,
+.bloque__cuerpo {
+  max-width: 56ch;
+  margin-inline: auto;
+}
+
+.enlace {
+  color: var(--blanco);
+}
+
+.pliegue > summary {
+  cursor: pointer;
+}
+
+.pliegue > summary:focus-visible,
+.enlace:focus-visible {
+  outline: 1px solid var(--blanco);
+  outline-offset: 4px;
+}
+/* BLOQUES: fin */
