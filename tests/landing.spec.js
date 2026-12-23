@@ -1074,7 +1074,7 @@ test.describe('S7 — Pie con el formato de Tamburins, en la paleta', () => {
     });
   });
 
-  test('S7.f — fondo del pie lacre (--rojo-800), filetes --rojo-600 y contraste ≥ 7:1', async ({ page }) => {
+  test('S7.f — el pie y fuentes en --rojo-950, como las otras secciones sólidas; filetes --rojo-600 y contraste ≥ 7:1', async ({ page }) => {
     const info = await page.evaluate(() => {
       const footer = document.querySelector('footer');
       return {
@@ -1085,7 +1085,8 @@ test.describe('S7 — Pie con el formato de Tamburins, en la paleta', () => {
         }),
       };
     });
-    expect(info.footerBackground, 'fondo del footer').toBe('rgb(138, 11, 18)');
+    expect(info.footerBackground, 'fondo del footer').toBe('rgb(27, 3, 3)');
+    for (const id of ['progreso', 'yrurtia', 'fuentes']) await expect(page.locator(`#${id}`)).toHaveCSS('background-color', 'rgb(27, 3, 3)');
     expect(info.blocks).toHaveLength(4);
     info.blocks.slice(1).forEach((b, i) => {
       expect(b.borderTopColor, `bloque ${i + 2}: filete`).toBe('rgb(176, 38, 44)');

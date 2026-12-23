@@ -2,9 +2,9 @@
 :root {
   /* Paleta roja (L29): blanco hueso para todo el texto y el isologotipo; rojo lacre, más hondo que el #a60000 anterior. */
   --blanco: #f0ebe3; /* blanco hueso: apagado, sin tinte rosado (a* ≈ 0) */
-  --rojo-950: #1b0303; /* fondo del documento, theme-color, banda superior del velo y sombra del título */
-  --rojo-800: #8a0b12; /* lacre: fondo del pie, tinte del velo inferior, texto de la selección, favicon */
-  --rojo-600: #b0262c; /* filetes del pie: visibles pero quietos sobre --rojo-800 (1,48:1) */
+  --rojo-950: #1b0303; /* fondo del documento, de las secciones sólidas y del pie, theme-color, banda superior del velo y sombra del título */
+  --rojo-800: #8a0b12; /* lacre: fondo de la intro, tinte del velo inferior, texto de la selección, favicon */
+  --rojo-600: #b0262c; /* filetes del pie */
 }
 
 html,
@@ -136,9 +136,9 @@ body {
   object-position: 47% 15%;
 }
 
-/* Velo de la paleta (L22, "sombra + corte"): banda superior para el título y, abajo, el rojo del pie (--rojo-800)
+/* Velo de la paleta (L22, "sombra + corte"): banda superior para el título y, abajo, el lacre (--rojo-800)
    *multiplicado* con el cuadro (no superpuesto con alfa, que daba un lila): la base se hunde en una sombra lacre casi
-   negra, del mismo tono que el pie, y pasa a él con un corte limpio. El rostro (14–68 %) queda sin velo. */
+   negra. El rostro (14–68 %) queda sin velo. */
 .hero::after {
   content: "";
   position: absolute;
@@ -243,7 +243,7 @@ body {
 .pie {
   --pie-margen: clamp(24px, 4.5vw, 64px);
   margin: 0;
-  background: var(--rojo-800);
+  background: var(--rojo-950);
 }
 
 .pie__bloque {
@@ -373,19 +373,16 @@ body {
   line-height: 1.7;
 }
 
-/* Lacre pleno: corte limpio, como el pie. */
-#fuentes {
-  background: var(--rojo-800);
-}
-
 /* Bruma: el mar se apaga detrás de los textos largos, sin borde. */
 #historia,
 #preguntas {
   background: linear-gradient(rgb(27 3 3 / 0), rgb(27 3 3 / 0.82) 32vh calc(100% - 32vh), rgb(27 3 3 / 0));
 }
 
+/* Borravino pleno, como el pie. */
 #progreso,
-#yrurtia {
+#yrurtia,
+#fuentes {
   background: var(--rojo-950);
 }
 

@@ -4,6 +4,9 @@ Lo más nuevo arriba. Cada tarea cerrada suma su línea.
 
 ## 23/12/2026
 
+### El cierre de la página
+- «Fuentes» y el pie dejan el rojo y pasan al borravino oscuro de las otras secciones sólidas. Los filetes del pie siguen en rojo.
+
 ### Yrurtia y contacto
 - «Rogelio Yrurtia» deja el fondo rojo plano y el rectángulo áureo. Tiene su propia lámina a buril: una piedra colosal, sola frente a la luz. La primera versión tenía figuras diminutas que la arrastraban; se quitaron porque a Ariel no le gustaron.
 - «Contacto» muestra «Contactar por WhatsApp» y «Contactar por email», como en la página de Ariel. Son texto, sin enlace, hasta tener los datos.

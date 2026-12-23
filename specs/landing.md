@@ -81,9 +81,9 @@ Paleta propuesta por `odd-style` (L29). Reemplaza los 12 tonos muestreados de la
 
 | Token | Hex | Uso | Contraste |
 |---|---|---|---|
-| `--blanco` | `#f0ebe3` | Todo el texto, isologotipo, «P» del favicon, contorno de foco, fondo de la selección | 8,28:1 sobre `--rojo-800` |
-| `--rojo-950` | `#1b0303` | Fondo del documento, `theme-color`, banda superior del velo, sombra del título | 16,68:1 con `--blanco` |
-| `--rojo-800` | `#8a0b12` | Fondo del pie (lacre), tinte del velo inferior, texto de la selección, fondo del favicon | — |
+| `--blanco` | `#f0ebe3` | Todo el texto, isologotipo, «P» del favicon, contorno de foco, fondo de la selección | 16,68:1 sobre `--rojo-950` |
+| `--rojo-950` | `#1b0303` | Fondo del documento, de `progreso`, `yrurtia`, `fuentes` y del pie, `theme-color`, banda superior del velo, sombra del título | 16,68:1 con `--blanco` |
+| `--rojo-800` | `#8a0b12` | Lacre: fondo de la intro, tinte del velo inferior, texto de la selección, fondo del favicon | — |
 | `--rojo-600` | `#b0262c` | Filetes de 1 px del pie | 1,48:1 contra el pie (decorativo) |
 
 Blanco hueso: sin componente rosada y apenas cálido, para acompañar los ocres del cuadro. Se lee como blanco, no como crema, y no encandila como `#ffffff`.
@@ -119,7 +119,7 @@ bloques de ancho completo separados por filetes finos, todo alineado a la izquie
 3. `p.pie__auspicio` (L24): el texto `Bajo los auspicios de la` en mayúsculas espaciadas (L27: 12 px, `letter-spacing` 0,2 em, rima con el antetítulo) y, debajo, el isologotipo de la Gran Logia Argentina (260 px de ancho, ≈ medida de los párrafos ÷ φ) como `img` en línea (`alt="Gran Logia Argentina de Libres y Aceptados Masones"`), de modo que la oración se lee completa con lector de pantalla. El logo es un PNG con transparencia en `--blanco` (L29) (`assets/img/gran-logia-argentina.png`), generado desde el original blanco sobre negro (`assets/src/gran-logia-argentina-original.png`).
 4. `p.pie__copy` chico: `© 2026 Respetable Logia Juan Martín De Pueyrredón Nº 251. Todos los derechos reservados.` (L42)
 
-Colores (L29): fondo `--rojo-800` (`#8a0b12`); todo el texto `--blanco` (contraste 8,28:1); filetes 1 px `--rojo-600`.
+Colores: fondo `--rojo-950` (`#1b0303`), el mismo de las secciones sólidas; todo el texto `--blanco` (contraste 16,68:1); filetes 1 px `--rojo-600`.
 Sin botones; el único contenido real es el bloque de auspicio (L24), y el único enlace es el isologotipo hacia `https://www.masoneria-argentina.org.ar/` (L25).
 
 Criterios:
@@ -131,7 +131,7 @@ Criterios:
 - S7.g — Auspicio (L24): el texto de `p.pie__auspicio` (trim) es exactamente `Bajo los auspicios de la`; contiene un único `img` con `src` terminado en `assets/img/gran-logia-argentina.png`, `alt` `Gran Logia Argentina de Libres y Aceptados Masones`, que cargó (`naturalWidth` > 0), con píxel de esquina transparente (alfa 0) y renderizado debajo del texto, con ancho entre 200 y 320 px a 1440×900 y ≤ el ancho disponible a 360 px.
 - S7.d — El `footer` no contiene `button`, `form`, `svg` ni `h1`–`h6`; su único `img` es el isologotipo de S7.g y su único `a` es el enlace de S7.h.
 - S7.e — Formato: `text-align` de los bloques es `left` o `start`; los bloques 2, 3 y 4 tienen `border-top` de 1 px y el bloque 1 no; el color de esos filetes, el fondo del `footer` y el color del texto de cada bloque pertenecen a los tokens de S5.
-- S7.f — Fondo rojo (L15, L29): el `background-color` del `footer` es `--rojo-800` (`#8a0b12`), los filetes son `--rojo-600`, y el color de texto de cada bloque da contraste WCAG ≥ 7:1 contra ese fondo.
+- S7.f — El `background-color` del `footer` y de `fuentes` es `--rojo-950` (`#1b0303`), el mismo de `progreso` y `yrurtia` (pedido de Ariel: «el color sólido de las otras secciones»), los filetes son `--rojo-600`, y el color de texto de cada bloque da contraste WCAG ≥ 7:1 contra ese fondo.
 
 ### S8 — Calidad base
 Criterios:
@@ -147,7 +147,7 @@ Propuestas de `odd-style` aceptadas (ver L21). Velo inferior: el usuario eligió
 - Pie: columna de texto de 60ch en los párrafos (L22) (los filetes siguen a ancho completo), `text-wrap: pretty`, margen lateral `clamp(24px, 4.5vw, 64px)` común a todos los bloques y escala de espaciado de 8 px.
 - Título como logotipo: `letter-spacing: .14em` con compensación óptica (`padding-left` igual al tracking). Tamaño desde L24/L27: `clamp(16px, min(4.2vw, 3vh), 24px)`.
 - Suavizado tipográfico, selección de texto con la paleta, `theme-color` y `color-scheme`, favicon SVG propio.
-- Velo inferior (L22): `.hero::after` en `mix-blend-mode: multiply` con degradé `rgb(27 3 3 / .55) 0` → `rgb(27 3 3 / 0) 14%` → `rgb(138 11 18 / 0) 68%` → `rgb(138 11 18 / .7) 100%` (L29: el tinte es el mismo `--rojo-800` del pie). La base del cuadro se hunde en una sombra borravino casi negra y pasa al rojo del pie con un corte limpio, sin el tono lila.
+- Velo inferior (L22): `.hero::after` en `mix-blend-mode: multiply` con degradé `rgb(27 3 3 / .55) 0` → `rgb(27 3 3 / 0) 14%` → `rgb(138 11 18 / 0) 68%` → `rgb(138 11 18 / .7) 100%` (L29: el tinte es `--rojo-800`). La base del cuadro se hunde en una sombra borravino casi negra y pasa al rojo del pie con un corte limpio, sin el tono lila.
 
 Criterios:
 - S9.a — Ningún renglón de los párrafos del pie supera 75 caracteres, a 1440×900 y a 1920×950; a 390×844 los bloques empiezan a ≥ 24 px del borde izquierdo y todos comparten el mismo borde izquierdo de texto (±1 px).

@@ -7,13 +7,13 @@ Landing con el retrato a pantalla completa y once secciones sobre la logia, con 
 - Panorama a sangre completa (`object-fit: cover`): el retrato original pegado píxel a píxel entre dos costados de nubes; sin fondo desenfocado y con la cabeza entera en los viewports probados (S2.d).
 - Título pequeño arriba, centrado, en mayúsculas: "Respetable Logia" sobre el nombre, en proporción áurea (tamaño ×φ, separación ÷φ, tracking ×φ), con renglones a la altura de mayúsculas y el bloque colocado entre el borde del hero y la cabeza en 1 : φ; sin menú.
 - Título que acompaña la imagen (S4.g): el bloque es `position: sticky` dentro del hero (que usa `overflow: clip`, porque `hidden` anularía el sticky); al scrollear conserva su distancia áurea al borde superior del viewport mientras se ve el retrato y se va con el borde inferior del hero, sin pisar el pie. Una sombra radial suave (`.titulo::before`) viaja con él: contraste ≥ 4,5:1 con el hero scrolleado 0, 25, 50 y 75 %.
-- Paleta roja con blanco hueso: 4 tokens declarados en `:root`. Todo el texto y el isologotipo van en un blanco apagado, sin tinte rosado, y el pie en un rojo lacre profundo (contraste del texto del pie 8,28:1).
+- Paleta roja con blanco hueso: 4 tokens declarados en `:root`. Todo el texto y el isologotipo van en un blanco apagado, sin tinte rosado, y el pie en el mismo borravino oscuro que las secciones sólidas (contraste del texto del pie 16,68:1).
 
 | Token | Hex | Uso |
 |---|---|---|
 | `--blanco` | `#f0ebe3` | todo el texto, isologotipo, «P» del favicon, foco y fondo de la selección |
-| `--rojo-950` | `#1b0303` | fondo del documento, `theme-color`, banda superior del velo |
-| `--rojo-800` | `#8a0b12` | fondo del pie, tinte del velo inferior, favicon, texto de la selección |
+| `--rojo-950` | `#1b0303` | fondo del documento, de las secciones sólidas y del pie, `theme-color`, banda superior del velo |
+| `--rojo-800` | `#8a0b12` | fondo de la intro, tinte del velo inferior, favicon, texto de la selección |
 | `--rojo-600` | `#b0262c` | filetes de 1 px del pie |
 
 - Intro animada (S10, solo CSS): pantalla a sangre completa en `--rojo-800` con un emblema propio de escuadra y compás en blanco hueso (facetas con `fill-opacity` y un entrelazado enmascarado donde el compás cruza la escuadra) que gira sobre su eje vertical, con perspectiva: 2 vueltas en un solo gesto. Todos los tiempos son 3 s/φⁿ y el retrato queda a la vista a los 3 s exactos (L37). Decorativa (`aria-hidden`), no recibe clics al terminar y no se muestra con `prefers-reduced-motion: reduce`.

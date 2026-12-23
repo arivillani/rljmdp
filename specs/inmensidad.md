@@ -23,7 +23,7 @@ Vértigo y silencio, no espectáculo. Ante la duda, más vacío y menos luz.
 | travesía + `acercarse` | mar | Texto entre las columnas, la Cruz del Sur arriba |
 | `preguntas` | bruma | Título a la izquierda, pliegues a la derecha |
 | travesía + `contacto` | mar quieto | Texto centrado en el umbral, sobre la línea de luz. WhatsApp y email, como texto hasta tener los datos |
-| `fuentes` | lacre pleno | Se une con el pie |
+| `fuentes` | borravino pleno | Se une con el pie, del mismo color |
 
 ## Mar (`js/mar.js`)
 
