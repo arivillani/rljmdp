@@ -1,6 +1,6 @@
 # Respetable Logia Juan Martín De Pueyrredón Nº 251
 
-Landing con el retrato a pantalla completa y trece secciones sobre la masonería y la logia, con un mar de tormenta detrás que se calma al bajar. Sigue el formato minimalista de tamburins.com (solo el patrón de layout; sin marca, textos ni código de Tamburins).
+Landing con el retrato a pantalla completa y once secciones sobre la logia, con un mar de tormenta detrás que se calma al bajar. Sigue el formato minimalista de tamburins.com (solo el patrón de layout; sin marca, textos ni código de Tamburins).
 
 ## Qué hay
 
@@ -18,7 +18,7 @@ Landing con el retrato a pantalla completa y trece secciones sobre la masonería
 
 - Intro animada (S10, solo CSS): pantalla a sangre completa en `--rojo-800` con un emblema propio de escuadra y compás en blanco hueso (facetas con `fill-opacity` y un entrelazado enmascarado donde el compás cruza la escuadra) que gira sobre su eje vertical, con perspectiva: 2 vueltas en un solo gesto. Todos los tiempos son 3 s/φⁿ y el retrato queda a la vista a los 3 s exactos (L37). Decorativa (`aria-hidden`), no recibe clics al terminar y no se muestra con `prefers-reduced-motion: reduce`.
 - Times New Roman (con respaldos), sin fuentes web.
-- Trece secciones (S13) con los textos de `specs/contenido.md`.
+- Once secciones (S13) con los textos de `specs/contenido.md`, copiados de la página que pasó Ariel. Un test falla si aparece un texto que no está en `specs/origen/pagina-original.txt`.
 - La inmensidad (S14): un mar de tormenta en WebGL (`js/mar.js`, propio, sin dependencias) fijo detrás de las secciones, con dos columnas en el horizonte. Entre secciones hay tramos de mar sin texto. Con `prefers-reduced-motion`, sin JavaScript o sin placa de video queda una imagen fija. Diseño en `specs/inmensidad.md`.
 - Pie: Libertad, Igualdad, Fraternidad; un renglón de la logia; "BAJO LOS AUSPICIOS DE LA" con el isologotipo de la Gran Logia Argentina, que enlaza a https://www.masoneria-argentina.org.ar/ en una pestaña nueva; y los derechos reservados.
 
@@ -26,7 +26,7 @@ Landing con el retrato a pantalla completa y trece secciones sobre la masonería
 
 ```text
 .
-├── index.html                       página (intro + hero + trece secciones + pie)
+├── index.html                       página (intro + hero + once secciones + pie)
 ├── css/styles.css                   tokens, intro, layout y pie (abre con el aviso /*! … */ de derechos)
 ├── js/mar.js                        el mar de tormenta (S14)
 ├── LICENSE                          todos los derechos reservados (S12.a)

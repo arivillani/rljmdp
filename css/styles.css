@@ -322,7 +322,7 @@ body {
 }
 
 /* ==== La inmensidad (S13, S14). El diseño está en specs/inmensidad.md ====
-   Un solo mar de tormenta fijo detrás de todo. Las secciones flotan encima, sin fondo; cuatro van en lacre pleno y dos se
+   Un solo mar de tormenta fijo detrás de todo. Las secciones flotan encima, sin fondo; dos van en lacre pleno, una en borravino y dos se
    cierran en bruma. Mucho vacío, textos angostos. Escala: 12 · 17 · 24 · 44 · 64. */
 .mar {
   position: fixed;
@@ -374,8 +374,6 @@ body {
 }
 
 /* Lacre pleno: corte limpio, como el pie. */
-#masoneria,
-#publica,
 #yrurtia,
 #fuentes {
   background: var(--rojo-800);
@@ -387,7 +385,7 @@ body {
   background: linear-gradient(rgb(27 3 3 / 0), rgb(27 3 3 / 0.82) 32vh calc(100% - 32vh), rgb(27 3 3 / 0));
 }
 
-#simbolos {
+#progreso {
   background: var(--rojo-950);
 }
 
@@ -602,12 +600,12 @@ body {
   max-width: 21em;
 }
 
-/* 3 · La sala inmensa */
-#simbolos {
+/* 2 · La sala inmensa */
+#progreso {
   padding-top: 0;
 }
 
-#simbolos .lamina {
+#progreso .lamina {
   grid-column: todo;
   width: 100%;
   height: 100vh;
@@ -616,8 +614,19 @@ body {
   object-position: 62% 100%;
 }
 
-#simbolos .hito {
-  margin-top: 72px;
+#progreso h2 {
+  max-width: 9em;
+}
+
+#progreso .bloque__cuerpo p {
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+/* 3 · El taller: quiénes somos, antes que nada */
+#taller .bloque__cuerpo > p:nth-child(2) {
+  margin: 0 0 44px;
 }
 
 /* 4 · Tres ideales, tres vértices */
@@ -641,10 +650,6 @@ body {
   opacity: 0.9;
   -webkit-mask: linear-gradient(var(--rojo-950) 62%, transparent 98%);
   mask: linear-gradient(var(--rojo-950) 62%, transparent 98%);
-}
-
-#pueyrredon .hito {
-  margin-top: clamp(72px, 15vh, 144px);
 }
 
 #historia .hito + .hito,
@@ -721,38 +726,16 @@ body {
   }
 
   #presentacion .bloque__cuerpo,
+  #progreso .bloque__cuerpo,
   #pueyrredon .bloque__cuerpo,
   #contacto .bloque__cuerpo,
   #fuentes .bloque__cuerpo {
     grid-column: texto;
   }
 
-  #masoneria .bloque__cabeza,
-  #publica .bloque__cabeza {
-    margin-bottom: clamp(96px, 18vh, 170px);
-  }
-
   #taller .bloque__cuerpo {
     grid-column: texto;
     max-width: 32vw;
-  }
-
-  #simbolos .bloque__cuerpo {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: clamp(44px, 6vw, 96px);
-  }
-
-  #simbolos .bloque__cuerpo > p {
-    grid-column: 1 / -1;
-  }
-
-  #simbolos .hito:nth-of-type(even) {
-    translate: 0 72px;
-  }
-
-  #simbolos .bloque__cuerpo > .accion {
-    margin-top: 170px;
   }
 
   /* Los tres textos caen en los vértices de un triángulo; adentro queda el mar. */
@@ -780,17 +763,13 @@ body {
     translate: -50% 0;
   }
 
-  #principios .hito:nth-of-type(-n + 3) {
+  #principios .hito {
     margin-top: 43vw;
   }
 
   #principios .hito:nth-of-type(2) {
     margin-top: 0;
     text-align: center;
-  }
-
-  #principios .hito:nth-of-type(n + 4) {
-    margin-top: clamp(120px, 22vh, 220px);
   }
 
   #principios .hito ~ p {
@@ -820,6 +799,11 @@ body {
 
   #pueyrredon::before {
     background: linear-gradient(90deg, rgb(27 3 3 / 0.2) 20%, rgb(27 3 3 / 0.9) 58%);
+  }
+
+  /* El retrato llega solo y se queda mientras entra el texto. */
+  #pueyrredon {
+    padding-bottom: 40vh;
   }
 
   #pueyrredon .bloque__cabeza,
@@ -880,7 +864,7 @@ body {
     height: 100vh;
   }
 
-  #simbolos .lamina {
+  #progreso .lamina {
     height: 86vh;
   }
 

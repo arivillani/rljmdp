@@ -14,13 +14,11 @@ Vértigo y silencio, no espectáculo. Ante la duda, más vacío y menos luz.
 | --- | --- | --- |
 | travesía (140vh) | mar | Corte limpio después del hero: la tormenta, sin texto |
 | `presentacion` | mar | Título grande a la izquierda, columnas remotas a la derecha |
-| `masoneria` | lacre pleno | Título arriba a la izquierda, texto en la línea áurea |
-| `simbolos` | borravino pleno | Lámina del templo a pantalla completa; hitos desfasados en dos columnas |
-| travesía + `principios` | mar | La ola más alta; los tres ideales en los vértices de un triángulo |
-| `publica` | lacre pleno | Igual que `masoneria` |
-| travesía + `pueyrredon` | mar con bruma | El retrato a buril queda fijo a la derecha mientras pasan los hitos |
-| travesía + `taller` | mar | Columnas ya cercanas |
-| `historia` | bruma | Título fijo a la izquierda, hitos a la derecha |
+| `progreso` | borravino pleno | Lámina del templo a pantalla completa y, debajo, el lema |
+| travesía + `taller` | mar | Texto a la izquierda, columnas remotas |
+| `principios` | mar | La ola más alta; los tres ideales en los vértices de un triángulo |
+| travesía + `pueyrredon` | mar con bruma | El retrato a buril llega solo y queda fijo a la derecha mientras entra el texto |
+| travesía + `historia` | bruma | Título fijo a la izquierda, hitos a la derecha |
 | `yrurtia` | lacre pleno | Rectángulo áureo que se sale por el borde |
 | travesía + `acercarse` | mar | Texto entre las columnas, la Cruz del Sur arriba |
 | `preguntas` | bruma | Título a la izquierda, pliegues a la derecha |
@@ -56,5 +54,5 @@ Vértigo y silencio, no espectáculo. Ante la duda, más vacío y menos luz.
 
 ## Marcado que se suma a S13
 
-- `div.mar`, primer hijo de `main`. `div.travesia` antes de `presentacion`, `principios`, `pueyrredon`, `taller`, `acercarse` y `contacto`.
-- Primer hijo de su sección: `img.lamina` (`alt=""`) en `simbolos` y `pueyrredon`; `svg.trazado` en `principios`, `yrurtia` y `acercarse`.
+- `div.mar`, primer hijo de `main`. `div.travesia` antes de `presentacion`, `taller`, `pueyrredon`, `historia`, `acercarse` y `contacto`.
+- Primer hijo de su sección: `img.lamina` (`alt=""`) en `progreso` y `pueyrredon`; `svg.trazado` en `principios`, `yrurtia` y `acercarse`.

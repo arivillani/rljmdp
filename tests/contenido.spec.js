@@ -4,8 +4,8 @@ const path = require('path');
 const { test, expect } = require('@playwright/test');
 
 const SECTIONS = [
-  'presentacion', 'masoneria', 'simbolos', 'principios', 'publica', 'pueyrredon',
-  'taller', 'historia', 'yrurtia', 'acercarse', 'preguntas', 'contacto', 'fuentes',
+  'presentacion', 'progreso', 'taller', 'principios', 'pueyrredon', 'historia',
+  'yrurtia', 'acercarse', 'preguntas', 'contacto', 'fuentes',
 ];
 const DESKTOPS = [{ width: 1440, height: 900 }, { width: 1920, height: 950 }];
 const PHONES = [{ width: 390, height: 844 }, { width: 360, height: 740 }];
@@ -89,6 +89,14 @@ test.describe('S13 — Contenido de la logia', () => {
 
   test('S13.b — contenido.md tiene un apartado por sección', () => {
     expect(Object.keys(CONTENT)).toEqual(SECTIONS);
+  });
+
+  test('S13.h — ningún texto propio: todo renglón de contenido.md está en la página original', () => {
+    // Se comparan solo letras y números: el original junta o separa sus rótulos con flechas, puntos y saltos.
+    const bare = (/** @type {string} */ s) => s.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '');
+    const original = bare(fs.readFileSync(path.join(__dirname, '..', 'specs', 'origen', 'pagina-original.txt'), 'utf8'));
+    expect(original.length).toBeGreaterThan(5000);
+    expect(ITEMS.filter((item) => !original.includes(bare(item.text))).map((item) => item.text)).toEqual([]);
   });
 
   for (const id of SECTIONS) {
@@ -257,6 +265,16 @@ test.describe('S13 — Contenido de la logia', () => {
       expect(m.right).toBeLessThanOrEqual(m.clientWidth - MIN_GUTTER);
     });
   }
+
+  test('S13.i — las dos láminas: el templo en progreso y Pueyrredón en pueyrredon', async ({ page }) => {
+    await expect(page.locator('main img.lamina')).toHaveCount(2);
+    for (const [id, file] of [['progreso', 'templo-buril.webp'], ['pueyrredon', 'pueyrredon-buril.webp']]) {
+      const plate = page.locator(`#${id} > img.lamina`);
+      await expect(plate).toHaveAttribute('src', `assets/img/${file}`);
+      await plate.scrollIntoViewIfNeeded();
+      await expect.poll(() => plate.evaluate((/** @type {HTMLImageElement} */ img) => img.naturalWidth)).toBeGreaterThan(0);
+    }
+  });
 
   test('S13.g — sin mailto, tel ni WhatsApp, ni controles que parezcan activos', async ({ page }) => {
     await expect(page.locator('section#contacto')).toHaveCount(1);

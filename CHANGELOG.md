@@ -4,6 +4,12 @@ Lo más nuevo arriba. Cada tarea cerrada suma su línea.
 
 ## 23/12/2026
 
+### Solo los textos de la página de Ariel
+- Se quitaron todos los textos redactados por nosotros: «Qué es la masonería», «Esoterismo y símbolo», «Masonería y vida pública», el lema, la virtud y el deber, la cronología de Pueyrredón y cuatro fuentes.
+- Se sumaron textos de su página que faltaban: «El progreso comienza en uno mismo», los dos lemas y el nombre completo del taller y de la Gran Logia.
+- Un test nuevo compara cada renglón con el texto original y falla si aparece algo que no está ahí.
+- Quedan todas las imágenes. El templo acompaña ahora a «El progreso comienza en uno mismo».
+
 ### La inmensidad (reemplaza a la oda al universo)
 - Se quitaron las estrellas y los planetas. Queda una sola constelación, la Cruz del Sur, muy tenue.
 - Un mar de tormenta en vivo, a ras del agua, detrás de toda la página. Al bajar, la tormenta amaina y se acercan dos columnas; en «Contacto» el mar está quieto y el texto queda entre ellas.

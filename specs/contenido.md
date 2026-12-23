@@ -4,40 +4,34 @@ Textos literales, en el orden de la página. Los tests leen este archivo desde e
 con ese `id`; `### ` = título `h3`; `# ` = título `h2`; `~ ` = leyenda en mayúsculas espaciadas (mayúsculas solo por CSS);
 `? ` = pregunta desplegable (`summary`); `- ` = ítem de lista; `[texto](url)` = enlace, en su propia línea; el resto son párrafos.
 
-De dónde sale cada texto (revisado el 23/12/2026):
-- De la página que pasó Ariel (https://logia-pueyrredon-251.espacio-de-t-5626.chatgpt.site/): `presentacion`, `taller`, `historia`, `yrurtia`, `acercarse`, `preguntas`, `contacto`, `fuentes`, los tres ideales y los tres primeros párrafos de `pueyrredon`.
-- Redacción propia sobre fuentes, **para que la logia la revise**: `masoneria`, `simbolos`, `publica`, el lema, la virtud y el deber en `principios`, y la cronología de `pueyrredon`.
-- Fuentes de lo propio: Gran Logia de la Argentina (qué es la masonería, fundación, biografía de Pueyrredón y nota de La Nación reproducida en su sitio), Gran Logia Unida de Inglaterra (1717) y Bartolomé Mitre (Logia Lautaro, sitio del Instituto Nacional Sanmartiniano).
+**Todo sale de la página que pasó Ariel** (https://logia-pueyrredon-251.espacio-de-t-5626.chatgpt.site/), copiado palabra por palabra.
+Su texto completo, al 23/12/2026, está en `origen/pagina-original.txt`, y un test (S13.h) comprueba que acá no haya nada de más. No se redactan textos propios.
+
+Lo que la página tiene y acá no va: el menú y «Volver al inicio», los números de sección, los botones de WhatsApp y email
+(no tienen datos) y los epígrafes de sus dos fotos, que no se usan. «El nombre que llevamos» pasa a ser una sección, antes de Historia.
 
 ## #presentacion
 ~ Valle de Vicente López · Buenos Aires
 # Pensamiento libre. Carácter íntegro. Espíritu fraternal.
-Un espacio para cultivar el conocimiento, trabajar sobre uno mismo y contribuir a una sociedad mejor.
+Respetable Logia Juan Martín de Pueyrredón Nº 251. Un espacio para cultivar el conocimiento, trabajar sobre uno mismo y contribuir a una sociedad mejor.
 [Conocer nuestro camino](#acercarse)
 [Explorar la historia](#historia)
 
-## #masoneria
-~ Qué es la masonería
-# Primero levantaron catedrales. Después, preguntas.
-La tradición masónica reconoce su origen en los constructores medievales. Cuando el oficio dejó de levantar muros, conservó las herramientas y empezó a usarlas para pensar.
-El 24 de junio de 1717 cuatro logias de Londres formaron la primera Gran Logia. La Gran Logia de la Argentina nació el 11 de diciembre de 1857.
-Se define como una institución filosófica, filantrópica y progresista. Busca la verdad sin otro límite que la razón, y la busca en compañía.
-[Qué es la masonería, según la Gran Logia](https://www.masoneria-argentina.org.ar/que-es-la-masoneria/)
+## #progreso
+~ Un compromiso con el conocimiento y la humanidad
+# El progreso comienza en uno mismo.
+Libertad · Igualdad · Fraternidad
+Ciencia · Justicia · Trabajo
 
-## #simbolos
-~ Esoterismo y símbolo
-# Lo que se ve es apenas la puerta.
-La masonería es una sociedad iniciática. Enseña con símbolos, alegorías y ritos, y cada persona los interpreta en libertad.
-Su reserva no esconde una doctrina. Protege un método de perfeccionamiento que solo se comprende al recorrerlo.
-### La escuadra
-La rectitud, en la conducta y en lo íntimo de cada uno.
-### El compás
-La distancia justa entre las personas y entre las ideas.
-### El templo
-El de Salomón es el modelo simbólico. La obra en construcción es uno mismo.
-### El Gran Arquitecto del Universo
-Un nombre para aquello que buscamos sin agotarlo: el origen y el sentido de todas las cosas. Cada conciencia lo entiende a su manera.
-[Los símbolos, en palabras de un Gran Maestre](https://www.masoneria-argentina.org.ar/la-masoneria-argentina-repleta-de-jovenes-la-nacion/)
+## #taller
+~ El taller
+# Un encuentro entre ideas, valores y personas.
+R∴ L∴ Juan Martín de Pueyrredón Nº 251
+Gran Logia de la Argentina de Libres y Aceptados Masones
+La masonería propone un camino de perfeccionamiento moral e intelectual, sostenido por el estudio, la reflexión y la fraternidad.
+Una logia —también llamada taller— reúne a quienes desean cultivar ese camino en compañía de otros. El diálogo respetuoso y la libertad de conciencia permiten aprender de diferentes experiencias y puntos de vista.
+Juan Martín de Pueyrredón Nº 251 figura entre las logias de la obediencia de la Gran Logia de la Argentina, en Olivos, partido de Vicente López.
+[Consultar el registro institucional](https://www.masoneria-argentina.org.ar/sobre-la-gla/logias-de-la-obediencia/)
 
 ## #principios
 ~ Principios que nos orientan
@@ -48,25 +42,8 @@ Cultivar el juicio propio, investigar y pensar con autonomía. Ejercer la libert
 Reconocer la dignidad de cada persona. Encontrarnos desde el respeto, más allá de las diferencias de origen, profesión o condición social.
 ### Fraternidad
 Construir vínculos de solidaridad y comprensión. Llevar el compromiso humano a la vida cotidiana y al servicio de la comunidad.
-~ El lema
-### Ciencia, Justicia y Trabajo
-La ciencia aclara el pensamiento y enseña modestia. La justicia equilibra la vida en común. El trabajo dignifica, sin categorías.
-~ La virtud
-### Hacer el bien sin vanidad
-No es un estado que se alcanza, sino un esfuerzo que se sostiene. Siempre se puede ser mejor.
-~ El deber
-### Cumplir la palabra
-Hacer lo que corresponde por decisión propia, aunque nadie lo exija y aunque cueste.
 Presentación de los principios generales de la masonería argentina.
 [Fuente: Gran Logia de la Argentina](https://www.masoneria-argentina.org.ar/)
-
-## #publica
-~ Masonería y vida pública
-# Un masón no deja de ser ciudadano.
-La masonería no es una asociación política ni responde a ningún partido. En una logia conviven ideas distintas, siempre que haya respeto y vocación democrática.
-Eso no es indiferencia. Sus principios rechazan la intolerancia, el fanatismo y los regímenes de fuerza, y cada integrante conserva afuera toda su libertad.
-La Gran Logia de la Argentina reivindica el trabajo de sus miembros durante la fiebre amarilla y en las leyes de registro civil y de matrimonio civil.
-[La masonería y la política, según la Gran Logia](https://www.masoneria-argentina.org.ar/que-es-la-masoneria/)
 
 ## #pueyrredon
 ~ El nombre que llevamos
@@ -74,36 +51,7 @@ La Gran Logia de la Argentina reivindica el trabajo de sus miembros durante la f
 Militar y político, participó en la Reconquista de Buenos Aires y fue Director Supremo de las Provincias Unidas del Río de la Plata. Desde el gobierno acompañó el proyecto de emancipación de San Martín.
 La Gran Logia de la Argentina recuerda su actuación en la reorganización de la Logia Lautaro y su vinculación con San Isidro. Su figura ofrece un marco histórico para el nombre de nuestro taller.
 El prócer que inspira la denominación y la institución Nº 251 pertenecen a momentos diferentes de la historia.
-~ 1777
-### Buenos Aires
-Nació el 18 de diciembre, en una ciudad que miraba al río.
-~ 1806
-### La Reconquista
-Ante la primera invasión inglesa reunió una fuerza de voluntarios. Lo derrotaron en Perdriel, se sumó a las tropas de Liniers y participó en la Reconquista del 12 de agosto.
-~ 1811
-### La plata de Potosí
-Tras la derrota de Huaqui tomó el mando del Ejército y sacó de Potosí los caudales del gobierno, para que no se perdieran.
-~ 1816
-### Director Supremo
-El Congreso de Tucumán lo eligió para gobernar las Provincias Unidas. En Córdoba acordó con San Martín el plan de la campaña a Chile.
-~ Un debate abierto
-### La Logia Lautaro
-Pueyrredón la reorganizó en Buenos Aires. Bartolomé Mitre describió en ella ritos masónicos en los primeros grados y, detrás, un núcleo político dedicado a la independencia. Los historiadores todavía discuten cuánto tuvo de una cosa y de la otra.
-~ 1819
-### La renuncia
-Juró la Constitución y dejó el cargo. Después vinieron los exilios: Montevideo, Burdeos, Río de Janeiro, París.
-~ 1849–1850
-### El regreso
-Volvió al país en 1849 y murió en marzo del año siguiente.
 [Leer su biografía en la Gran Logia](https://www.masoneria-argentina.org.ar/juan-martin-de-pueyrredon/)
-
-## #taller
-~ El taller
-# Un encuentro entre ideas, valores y personas.
-La masonería propone un camino de perfeccionamiento moral e intelectual, sostenido por el estudio, la reflexión y la fraternidad.
-Una logia —también llamada taller— reúne a quienes desean cultivar ese camino en compañía de otros. El diálogo respetuoso y la libertad de conciencia permiten aprender de diferentes experiencias y puntos de vista.
-Juan Martín de Pueyrredón Nº 251 figura entre las logias de la obediencia de la Gran Logia de la Argentina, en Olivos, partido de Vicente López.
-[Consultar el registro institucional](https://www.masoneria-argentina.org.ar/sobre-la-gla/logias-de-la-obediencia/)
 
 ## #historia
 ~ Historia e identidad
@@ -191,9 +139,5 @@ Datos de contacto disponibles próximamente. Coordiná cualquier visita con anti
 [Gran Logia — biografía de Juan Martín de Pueyrredón.](https://www.masoneria-argentina.org.ar/juan-martin-de-pueyrredon/)
 [Facultad de Derecho, UBA — Cinceles y martillos, p. 59 (referencia atribuida sobre Yrurtia).](https://www.derecho.uba.ar/investigacion/pdf/cinceles-y-martillos.pdf)
 [Argentina.gob.ar — Rogelio Yrurtia y Canto al trabajo.](https://www.argentina.gob.ar/pais/patrimonio/yrurtia)
-[Gran Logia — qué es la masonería: principios, virtud, deber y política.](https://www.masoneria-argentina.org.ar/que-es-la-masoneria/)
-[Gran Logia — fundación, 11 de diciembre de 1857.](https://www.masoneria-argentina.org.ar/que-es-la-masoneria/fundacion-de-la-gran-logia/)
-[Gran Logia Unida de Inglaterra — historia de la masonería (en inglés).](https://www.ugle.org.uk/discover-freemasonry/history-freemasonry)
-[Instituto Nacional Sanmartiniano — La Logia Lautaro, por Bartolomé Mitre (PDF).](https://sanmartiniano.cultura.gob.ar/media/uploads/site-31/multimedia/articulos/082_la_logia_lautaro_bartolome_mitre.pdf)
 [Gran Logia — requisitos generales de ingreso.](https://www.masoneria-argentina.org.ar/sobre-la-gla/preguntas-frecuentes/)
-Las fuentes secundarias sobre Lascano y la iniciación de Yrurtia se identifican en la nota documental de la sección Historia. El año fundacional y los hitos de columnas permanecen sujetos a confirmación en el archivo del taller. Las ilustraciones son recursos simbólicos, no fotografías del templo ni reproducciones de un escudo oficial.
+Las fuentes secundarias sobre Lascano y la iniciación de Yrurtia se identifican en la nota documental de la sección Historia. El año fundacional y los hitos de columnas permanecen sujetos a confirmación en el archivo del taller. Las ilustraciones geométricas son recursos simbólicos, no fotografías del templo ni reproducciones de un escudo oficial.

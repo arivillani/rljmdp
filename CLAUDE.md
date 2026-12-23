@@ -17,7 +17,7 @@ Sitio estático de una página (HTML + CSS, sin framework). Idioma de trabajo: e
 ### Dónde está cada cosa
 
 - `specs/landing.md`: criterios vigentes. Es la fuente de verdad.
-- `specs/contenido.md`: textos publicados, literales. Los tests comparan la página contra este archivo.
+- `specs/contenido.md`: textos publicados, literales, copiados de `specs/origen/pagina-original.txt`. Los tests comparan la página contra este archivo. No se redactan textos propios sin que Ariel lo pida.
 - `specs/recibos.md`: una fila por tarea cerrada.
 - `specs/historial/landing-odd.md`: registro del proyecto anterior. **No leerlo entero** (60 KB): buscar con grep la referencia `L#` que aparezca en un comentario.
 - `docs/despliegue.md`: publicación y backup.

@@ -204,21 +204,23 @@ Criterios:
 ### S13 — Contenido
 > "le vamos a agregar la información de la pagina que te voy a pasar ahora"
 >
-> "que se refiera en lo general a la masoneria (esoterismo, historia, politica, valores y virtudes) y en lo particular a la logia, referido al contenido de la pagina que te pase"
+> "lo que queria era que copie las cosas de la pagina que te pase [...] las imagenes me encantaron todas"
 
-La página va de lo general a lo particular: masonería → Pueyrredón → la logia → acercarse. Los textos son los de `specs/contenido.md`, literales. Estructura fija de cada sección:
+Los textos son los de la página que pasó Ariel, copiados en `specs/contenido.md`. No se redacta nada propio. Estructura fija de cada sección:
 `section.bloque#id > div.bloque__cabeza (p.leyenda + h2) + div.bloque__cuerpo (resto)`.
-Los grupos `~` + `###` + párrafos son `article.hito`. Los `###` sueltos con su párrafo (`principios`, `simbolos`) también, sin leyenda; el de `contacto` no.
+Los grupos `~` + `###` + párrafos son `article.hito`. Los `###` sueltos con su párrafo (`principios`) también, sin leyenda; el de `contacto` no.
 Los `?` son `details.pliegue > summary`, y su contenido sigue hasta el próximo `?`, `~` o sección.
 
 Criterios:
-- S13.a — `main` contiene, en este orden, `.hero` y las secciones `presentacion`, `masoneria`, `simbolos`, `principios`, `publica`, `pueyrredon`, `taller`, `historia`, `yrurtia`, `acercarse`, `preguntas`, `contacto` y `fuentes`, todas con clase `bloque` y nombre accesible. Antes del hero va `div.mar` (S14.a), que es fijo, y entre las secciones puede haber `div.travesia` (S14.b).
+- S13.a — `main` contiene, en este orden, `.hero` y las secciones `presentacion`, `progreso`, `taller`, `principios`, `pueyrredon`, `historia`, `yrurtia`, `acercarse`, `preguntas`, `contacto` y `fuentes`, todas con clase `bloque` y nombre accesible. Antes del hero va `div.mar` (S14.a), que es fijo, y entre las secciones puede haber `div.travesia` (S14.b).
 - S13.b — Cada sección contiene todos los renglones de su apartado en `specs/contenido.md`, literales, en orden y con el elemento que indica su formato; no tiene otros textos.
 - S13.c — Los enlaces externos llevan `target="_blank"`, `rel` con `noopener` y un `aria-label` igual a su texto más ` (se abre en una pestaña nueva)`. Todo enlace interno apunta a un `id` que existe.
 - S13.d — Un solo `h1`; un `h2` por sección, salvo `fuentes`, que no lleva; los `h3` siempre dentro de una sección con `h2`.
 - S13.e — Los `details` arrancan cerrados y se abren con teclado (Enter). El `summary` muestra foco visible en `--blanco`. No hay `button` (S3.b).
 - S13.f — Ningún renglón de párrafo supera 75 caracteres a 1440×900 y 1920×950. A 390×844 y 360×740 no hay scroll horizontal, y el texto queda a ≥ 24 px de los dos bordes.
 - S13.g — Mientras no haya datos de contacto reales, no hay enlaces `mailto:`, `tel:` ni a WhatsApp, ni controles que parezcan activos.
+- S13.h — Todo renglón de `specs/contenido.md` está en `specs/origen/pagina-original.txt`, el texto de la página que pasó Ariel. Lo que no está ahí no se publica.
+- S13.i — Las dos láminas siguen en la página: el templo en `progreso` y Pueyrredón en `pueyrredon`.
 
 ### S14 — La inmensidad
 > "yo queria que me haga sentir la inmensidad del universo o la sensacion de estar en un barco en el medio del oceano pero lo que hizo fue poner mucas cosas de estrellas y planetas"

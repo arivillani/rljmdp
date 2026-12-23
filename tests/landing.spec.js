@@ -850,8 +850,8 @@ test.describe('S7 — Pie con el formato de Tamburins, en la paleta', () => {
         .map((c) => `${c.tagName.toLowerCase()}${c.id ? `#${c.id}` : `.${c.className}`}`),
     );
     const ids = [
-      'presentacion', 'masoneria', 'simbolos', 'principios', 'publica', 'pueyrredon',
-      'taller', 'historia', 'yrurtia', 'acercarse', 'preguntas', 'contacto', 'fuentes',
+      'presentacion', 'progreso', 'taller', 'principios', 'pueyrredon', 'historia',
+      'yrurtia', 'acercarse', 'preguntas', 'contacto', 'fuentes',
     ];
     expect(sections).toEqual(['div.mar', 'section.hero', ...ids.map((id) => `section#${id}`)]);
     // El footer queda debajo del hero.
