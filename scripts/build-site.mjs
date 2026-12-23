@@ -28,6 +28,7 @@ const ASSETS = [
   'assets/img/mar.webp',
   'assets/img/mar-vertical.webp',
   'assets/img/templo-buril.webp',
+  'assets/img/piedra-buril.webp',
   'assets/img/pueyrredon-buril.webp',
 ];
 

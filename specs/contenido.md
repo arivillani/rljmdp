@@ -7,8 +7,7 @@ con ese `id`; `### ` = título `h3`; `# ` = título `h2`; `~ ` = leyenda en may�
 **Todo sale de la página que pasó Ariel** (https://logia-pueyrredon-251.espacio-de-t-5626.chatgpt.site/), copiado palabra por palabra.
 Su texto completo, al 23/12/2026, está en `origen/pagina-original.txt`, y un test (S13.h) comprueba que acá no haya nada de más. No se redactan textos propios.
 
-Lo que la página tiene y acá no va: el menú y «Volver al inicio», los números de sección, los botones de WhatsApp y email
-(no tienen datos) y los epígrafes de sus dos fotos, que no se usan. «El nombre que llevamos» pasa a ser una sección, antes de Historia.
+Lo que la página tiene y acá no va: el menú y «Volver al inicio», los números de sección y los epígrafes de sus dos fotos, que no se usan. «El nombre que llevamos» pasa a ser una sección, antes de Historia.
 
 ## #presentacion
 ~ Valle de Vicente López · Buenos Aires
@@ -130,6 +129,8 @@ Una inquietud, una pregunta, el deseo de aprender. Te invitamos a presentarte y 
 ### R∴ L∴ Pueyrredón Nº 251
 Valle de Vicente López
 Olivos · Buenos Aires · Argentina
+- Contactar por WhatsApp
+- Contactar por email
 Datos de contacto disponibles próximamente. Coordiná cualquier visita con anticipación.
 
 ## #fuentes

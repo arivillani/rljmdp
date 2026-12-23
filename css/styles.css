@@ -374,7 +374,6 @@ body {
 }
 
 /* Lacre pleno: corte limpio, como el pie. */
-#yrurtia,
 #fuentes {
   background: var(--rojo-800);
 }
@@ -385,7 +384,8 @@ body {
   background: linear-gradient(rgb(27 3 3 / 0), rgb(27 3 3 / 0.82) 32vh calc(100% - 32vh), rgb(27 3 3 / 0));
 }
 
-#progreso {
+#progreso,
+#yrurtia {
   background: var(--rojo-950);
 }
 
@@ -657,15 +657,23 @@ body {
   margin-top: clamp(64px, 11vh, 110px);
 }
 
-/* 9 · Rectángulo áureo */
+/* 9 · La piedra: catorce figuras la arrastran hacia la luz */
+#yrurtia {
+  padding-top: 0;
+}
+
+#yrurtia .lamina {
+  grid-column: todo;
+  width: 100%;
+  height: 100vh;
+  margin-bottom: clamp(56px, 10vh, 110px);
+  object-fit: cover;
+  object-position: 30% 100%;
+}
+
 #yrurtia h2 {
   max-width: 7.4em;
   text-wrap: wrap;
-}
-
-#yrurtia .trazado {
-  position: absolute;
-  opacity: 0.3;
 }
 
 /* 10 · La Cruz del Sur, la de los navegantes */
@@ -709,7 +717,11 @@ body {
 }
 
 #contacto h3 + p + p {
-  margin-block: 0 34px;
+  margin-block: 0;
+}
+
+#contacto .lista {
+  margin-block: 34px;
 }
 
 #fuentes {
@@ -834,18 +846,6 @@ body {
     padding-right: 44px;
   }
 
-  #yrurtia .trazado {
-    top: 50%;
-    right: -9vw;
-    width: 62vw;
-    translate: 0 -50%;
-  }
-
-  #yrurtia .bloque__cuerpo {
-    grid-column: texto;
-    max-width: 34vw;
-  }
-
   #acercarse .trazado {
     grid-column: aurea / texto-end;
     width: 150px;
@@ -904,11 +904,8 @@ body {
     margin-top: 16px;
   }
 
-  #yrurtia .trazado {
-    position: static;
-    order: 1;
-    grid-column: texto;
-    margin-top: 96px;
+  #yrurtia .lamina {
+    height: 76vh;
   }
 
   #acercarse .trazado {

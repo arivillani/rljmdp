@@ -266,9 +266,11 @@ test.describe('S13 — Contenido de la logia', () => {
     });
   }
 
-  test('S13.i — las dos láminas: el templo en progreso y Pueyrredón en pueyrredon', async ({ page }) => {
-    await expect(page.locator('main img.lamina')).toHaveCount(2);
-    for (const [id, file] of [['progreso', 'templo-buril.webp'], ['pueyrredon', 'pueyrredon-buril.webp']]) {
+  test('S13.i — las tres láminas, y Yrurtia sin lacre pleno ni trazado', async ({ page }) => {
+    await expect(page.locator('main img.lamina')).toHaveCount(3);
+    await expect(page.locator('#yrurtia svg')).toHaveCount(0);
+    await expect(page.locator('#yrurtia')).not.toHaveCSS('background-color', 'rgb(138, 11, 18)');
+    for (const [id, file] of [['progreso', 'templo-buril.webp'], ['pueyrredon', 'pueyrredon-buril.webp'], ['yrurtia', 'piedra-buril.webp']]) {
       const plate = page.locator(`#${id} > img.lamina`);
       await expect(plate).toHaveAttribute('src', `assets/img/${file}`);
       await plate.scrollIntoViewIfNeeded();
@@ -276,10 +278,18 @@ test.describe('S13 — Contenido de la logia', () => {
     }
   });
 
-  test('S13.g — sin mailto, tel ni WhatsApp, ni controles que parezcan activos', async ({ page }) => {
+  test('S13.g — los dos canales de contacto, como texto: sin enlaces ni controles que parezcan activos', async ({ page }) => {
     await expect(page.locator('section#contacto')).toHaveCount(1);
     await expect(page.locator('a[href^="mailto:"], a[href^="tel:"], a[href*="wa.me"], a[href*="whatsapp" i]')).toHaveCount(0);
     await expect(page.locator('button, input, select, textarea, form, [role="button"], [onclick]')).toHaveCount(0);
     await expect(page.locator('section#contacto a')).toHaveCount(0);
+    const channels = page.locator('section#contacto ul.lista > li');
+    await expect(channels).toHaveText(['Contactar por WhatsApp', 'Contactar por email']);
+    for (const channel of await channels.all()) {
+      await expect(channel).toBeVisible();
+      await expect(channel).toHaveCSS('text-decoration-line', 'none');
+      await expect(channel).not.toHaveCSS('cursor', 'pointer');
+    }
+    await expect(page.locator('section#contacto ul.lista + p')).toContainText('Datos de contacto disponibles próximamente.');
   });
 });

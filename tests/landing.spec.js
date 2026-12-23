@@ -1531,6 +1531,7 @@ test.describe('S12 — Protección del estilo (L40)', () => {
       'assets/img/gran-logia-argentina.png',
       'assets/img/mar-vertical.webp',
       'assets/img/mar.webp',
+      'assets/img/piedra-buril.webp',
       'assets/img/pueyrredon-buril.webp',
       'assets/img/pueyrredon-panorama.jpg',
       'assets/img/templo-buril.webp',

@@ -4,6 +4,10 @@ Lo más nuevo arriba. Cada tarea cerrada suma su línea.
 
 ## 23/12/2026
 
+### Yrurtia y contacto
+- «Rogelio Yrurtia» deja el fondo rojo plano y el rectángulo áureo. Tiene su propia lámina a buril: catorce figuras diminutas arrastran una piedra colosal hacia la luz, en alusión a «Canto al trabajo».
+- «Contacto» muestra «Contactar por WhatsApp» y «Contactar por email», como en la página de Ariel. Son texto, sin enlace, hasta tener los datos.
+
 ### Publicación
 - Esta versión reemplaza a la anterior en https://arivillani.github.io/rljmdp/. El historial del repositorio original se conserva completo.
 - Backup previo del repositorio y de la página en línea, con restauración probada.

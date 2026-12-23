@@ -218,9 +218,9 @@ Criterios:
 - S13.d — Un solo `h1`; un `h2` por sección, salvo `fuentes`, que no lleva; los `h3` siempre dentro de una sección con `h2`.
 - S13.e — Los `details` arrancan cerrados y se abren con teclado (Enter). El `summary` muestra foco visible en `--blanco`. No hay `button` (S3.b).
 - S13.f — Ningún renglón de párrafo supera 75 caracteres a 1440×900 y 1920×950. A 390×844 y 360×740 no hay scroll horizontal, y el texto queda a ≥ 24 px de los dos bordes.
-- S13.g — Mientras no haya datos de contacto reales, no hay enlaces `mailto:`, `tel:` ni a WhatsApp, ni controles que parezcan activos.
+- S13.g — `contacto` muestra los dos canales de la página original, «Contactar por WhatsApp» y «Contactar por email», y debajo el aviso de que los datos llegan pronto. Mientras no haya datos reales son texto: sin enlaces `mailto:`, `tel:` ni a WhatsApp, sin subrayado ni cursor de enlace.
 - S13.h — Todo renglón de `specs/contenido.md` está en `specs/origen/pagina-original.txt`, el texto de la página que pasó Ariel. Lo que no está ahí no se publica.
-- S13.i — Las dos láminas siguen en la página: el templo en `progreso` y Pueyrredón en `pueyrredon`.
+- S13.i — Hay tres láminas: el templo en `progreso`, Pueyrredón en `pueyrredon` y la piedra en `yrurtia`. `yrurtia` no lleva lacre pleno ni trazado geométrico (pedido de Ariel: «En rojo plano y con el Fibonacci no me gusta como quedó»).
 
 ### S14 — La inmensidad
 > "yo queria que me haga sentir la inmensidad del universo o la sensacion de estar en un barco en el medio del oceano pero lo que hizo fue poner mucas cosas de estrellas y planetas"

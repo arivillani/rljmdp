@@ -19,10 +19,10 @@ Vértigo y silencio, no espectáculo. Ante la duda, más vacío y menos luz.
 | `principios` | mar | La ola más alta; los tres ideales en los vértices de un triángulo |
 | travesía + `pueyrredon` | mar con bruma | El retrato a buril llega solo y queda fijo a la derecha mientras entra el texto |
 | travesía + `historia` | bruma | Título fijo a la izquierda, hitos a la derecha |
-| `yrurtia` | lacre pleno | Rectángulo áureo que se sale por el borde |
+| `yrurtia` | borravino pleno | Lámina de la piedra a pantalla completa y, debajo, el texto |
 | travesía + `acercarse` | mar | Texto entre las columnas, la Cruz del Sur arriba |
 | `preguntas` | bruma | Título a la izquierda, pliegues a la derecha |
-| travesía + `contacto` | mar quieto | Texto centrado en el umbral, sobre la línea de luz |
+| travesía + `contacto` | mar quieto | Texto centrado en el umbral, sobre la línea de luz. WhatsApp y email, como texto hasta tener los datos |
 | `fuentes` | lacre pleno | Se une con el pie |
 
 ## Mar (`js/mar.js`)
@@ -40,7 +40,8 @@ Vértigo y silencio, no espectáculo. Ante la duda, más vacío y menos luz.
 
 - `pueyrredon-buril.webp`: grabado hecho por código a partir de `pueyrredon.jpg` (`retrato.cjs`).
 - `templo-buril.webp`: obra propia, dibujada por código (`templo.cjs`). La figura humana, mínima, da la escala.
-- Tres trazados SVG de un píxel: triángulo con arcos de compás, rectángulo áureo y Cruz del Sur (posiciones reales). Opacidad ≤ 0,34.
+- `piedra-buril.webp`: obra propia (`piedra.cjs`). Catorce figuras a contraluz arrastran una piedra colosal: evoca «Canto al trabajo», no la reproduce.
+- Dos trazados SVG de un píxel: triángulo con arcos de compás y Cruz del Sur (posiciones reales). Opacidad ≤ 0,34.
 
 ## Tipografía y espacios
 
@@ -55,4 +56,4 @@ Vértigo y silencio, no espectáculo. Ante la duda, más vacío y menos luz.
 ## Marcado que se suma a S13
 
 - `div.mar`, primer hijo de `main`. `div.travesia` antes de `presentacion`, `taller`, `pueyrredon`, `historia`, `acercarse` y `contacto`.
-- Primer hijo de su sección: `img.lamina` (`alt=""`) en `progreso` y `pueyrredon`; `svg.trazado` en `principios`, `yrurtia` y `acercarse`.
+- Primer hijo de su sección: `img.lamina` (`alt=""`) en `progreso`, `pueyrredon` y `yrurtia`; `svg.trazado` en `principios` y `acercarse`.
