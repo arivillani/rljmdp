@@ -363,7 +363,7 @@ body {
   width: 100%;
   height: 100%;
   opacity: 0;
-  transition: opacity 1.6s ease;
+  transition: opacity 4.5s linear; /* el mar vivo es un 30 % más claro que la imagen fija: menos de 10 % por segundo (S14.g) */
 }
 
 .travesia {
@@ -597,11 +597,12 @@ body {
   opacity: 0.2;
 }
 
-.trazado path {
+.trazado :is(path, circle) {
   vector-effect: non-scaling-stroke;
 }
 
-.trazado circle {
+.constelacion circle,
+.trazado .punto {
   fill: var(--blanco);
   stroke: none;
 }
@@ -656,9 +657,13 @@ body {
   margin: 0 0 44px;
 }
 
-/* 4 · Tres ideales, tres vértices */
+/* 4 · Tres ideales, tres vértices: un círculo y el triángulo equilátero que lo toca en tres puntos (S15.f). Línea continua:
+   los arcos de puntos que tenía antes desaparecían en el celular. Los vértices llevan un punto lleno, como los ∴ del texto. */
 #principios .trazado {
   grid-column: texto;
+  opacity: 1;
+  stroke-opacity: 0.36;
+  fill-opacity: 0.8;
 }
 
 /* 6 · Pueyrredón sale de la bruma */
@@ -780,46 +785,61 @@ body {
     max-width: max(32vw, 340px);
   }
 
-  /* Los tres textos caen en los vértices de un triángulo; adentro queda el mar. */
-  #principios .bloque__cuerpo {
-    grid-column: texto;
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    column-gap: clamp(24px, 5vw, 72px);
+  /* Los tres ideales, en los vértices del triángulo; adentro queda el mar (S15.g). La grilla sale de la figura: la columna
+     del medio mide el diámetro del círculo y las otras dos, iguales, reciben los textos de la base. El cuerpo no arma caja
+     (display: contents) para que sus textos y el trazado compartan esa grilla. */
+  #principios {
+    --diametro: min(38vw, 70vh);
+    --aire-lados: clamp(16px, 2.2vw, 40px);
+    grid-template-columns: [todo-start] var(--margen-izq) [texto-start] minmax(0, 1fr) [figura-start] var(--diametro) [figura-end] minmax(0, 1fr) [texto-end] var(--margen-der) [todo-end];
   }
 
-  #principios .bloque__cabeza,
-  #principios .trazado {
+  #principios .bloque__cuerpo {
+    display: contents;
+  }
+
+  #principios .bloque__cabeza {
     grid-row: 1;
   }
 
-  #principios .bloque__cuerpo {
-    grid-row: 2;
-  }
-
   #principios .trazado {
-    position: absolute;
-    top: calc(var(--aire) + 21vw);
-    left: 50%;
-    width: 38vw;
-    translate: -50% 0;
+    grid-row: 3;
+    grid-column: figura;
+    align-self: start;
+    width: 100%;
   }
 
+  /* Los vértices de la base están a 3/4 del diámetro: los dos títulos arrancan 78 px antes y el texto los rodea. */
   #principios .hito {
-    margin-top: 43vw;
+    grid-row: 3;
+    grid-column: texto-start / figura-start;
+    margin-top: max(0px, var(--diametro) * 0.75 - 78px);
+    padding-right: var(--aire-lados);
   }
 
   #principios .hito:nth-of-type(2) {
-    margin-top: 0;
+    grid-row: 2;
+    grid-column: figura;
+    justify-self: center;
+    max-width: 23em;
+    margin: 0 0 clamp(28px, 5vw, 80px);
+    padding: 0;
     text-align: center;
   }
 
+  #principios .hito:nth-of-type(3) {
+    grid-column: figura-end / texto-end;
+    padding: 0 0 0 var(--aire-lados);
+  }
+
   #principios .hito ~ p {
-    grid-column: 1 / -1;
+    grid-row: 4;
+    grid-column: texto;
     margin-top: 120px;
   }
 
   #principios .hito ~ .accion {
+    grid-row: 5;
     margin-top: 8px;
   }
 
@@ -985,28 +1005,37 @@ body {
     letter-spacing: 0.12em;
   }
 
-  /* El triángulo al lado del título y, debajo, los tres ideales en fila. */
+  /* La misma figura, a la medida del alto. El título sube al lado de «Igualdad» y todo entra casi en una pantalla. */
+  #principios {
+    --diametro: min(38vw, 62vh);
+    --aire-lados: 18px;
+  }
+
   #principios .bloque__cabeza {
-    grid-column: texto-start / aurea;
+    grid-column: texto-start / figura-start;
   }
 
-  #principios .trazado {
-    position: static;
-    grid-column: aurea / texto-end;
-    justify-self: center;
-    width: min(30vw, 74vh);
-    margin-bottom: 44px;
-    translate: none;
+  #principios .hito {
+    font-size: 16px;
+    line-height: 1.5;
   }
 
-  #principios .hito,
+  #principios .hito h3 {
+    margin-bottom: 6px;
+    font-size: 21px;
+  }
+
   #principios .hito:nth-of-type(2) {
-    margin-top: 0;
-    text-align: left;
+    grid-row: 1;
+    margin: 0 -10px 14px;
   }
 
   #principios .hito ~ p {
     margin-top: 44px;
+  }
+
+  #principios .hito ~ .accion {
+    margin-top: 8px;
   }
 
   #pueyrredon :is(.bloque__cabeza, .bloque__cuerpo) {
@@ -1037,7 +1066,7 @@ body {
   }
 
   #principios .trazado {
-    width: 62%;
+    width: max(180px, 68%);
     margin: 0 auto 72px;
   }
 

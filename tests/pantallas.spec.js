@@ -148,6 +148,83 @@ test.describe('S15 — Cualquier pantalla', () => {
     });
   }
 
+  /** Círculo, triángulo y textos de «principios», en coordenadas de la ventana. @param {import('@playwright/test').Page} page */
+  const figura = (page) => page.evaluate(() => {
+    const tinta = (el) => {
+      const rango = document.createRange();
+      rango.selectNodeContents(el);
+      const cajas = [...rango.getClientRects()].filter((c) => c.width > 0);
+      return { izq: Math.min(...cajas.map((c) => c.left)), der: Math.max(...cajas.map((c) => c.right)), arriba: Math.min(...cajas.map((c) => c.top)), abajo: Math.max(...cajas.map((c) => c.bottom)) };
+    };
+    const svg = /** @type {SVGSVGElement} */ (document.querySelector('#principios .trazado'));
+    const circulo = /** @type {SVGCircleElement | null} */ (svg.querySelector('circle'));
+    const triangulo = /** @type {SVGPathElement} */ (svg.querySelector('path'));
+    const m = /** @type {DOMMatrix} */ (triangulo.getScreenCTM());
+    const vertices = (triangulo.getAttribute('d') || '').match(/^M([\d.]+) ([\d.]+)L([\d.]+) ([\d.]+)H([\d.]+)Z$/i)?.slice(1).map(Number);
+    const punto = (x, y) => { const p = new DOMPoint(x, y).matrixTransform(m); return { x: p.x, y: p.y }; };
+    const trazo = (el) => { const e = getComputedStyle(el); return { linea: e.stroke, continua: e.strokeDasharray === 'none', relleno: e.fill, grosor: parseFloat(e.strokeWidth), alfa: Number(e.strokeOpacity) * Number(e.opacity) * Number(getComputedStyle(svg).opacity) }; };
+    const [libertad, igualdad, fraternidad] = [...document.querySelectorAll('#principios .hito')].map((h) => ({ titulo: tinta(h.querySelector('h3')), ...tinta(h) }));
+    return {
+      puntos: [...svg.querySelectorAll('circle')].slice(1).map((p) => ({ ...punto(p.cx.baseVal.value, p.cy.baseVal.value), r: p.r.baseVal.value * m.a, relleno: getComputedStyle(p).fill, borde: getComputedStyle(p).stroke, alfa: Number(getComputedStyle(p).fillOpacity) * Number(getComputedStyle(svg).opacity) })),
+      circulo: circulo && { ...punto(circulo.cx.baseVal.value, circulo.cy.baseVal.value), r: circulo.r.baseVal.value * m.a, ...trazo(circulo) },
+      triangulo: vertices && { arriba: punto(vertices[0], vertices[1]), der: punto(vertices[2], vertices[3]), izq: punto(vertices[4], vertices[3]), ...trazo(triangulo) },
+      libertad, igualdad, fraternidad,
+    };
+  });
+
+  for (const [width, height] of [...PANTALLAS, [1440, 900]]) {
+    test(`S15.f — un círculo entero y su triángulo equilátero a ${width}×${height}`, async ({ page }) => {
+      await page.setViewportSize({ width, height });
+      await page.goto('/');
+      const { circulo: c, triangulo: t, puntos } = await figura(page);
+      expect(c, 'hay un círculo').toBeTruthy();
+      expect(t, 'hay un triángulo de tres vértices').toBeTruthy();
+      if (!c || !t) return;
+      const largo = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
+      const lados = [largo(t.arriba, t.der), largo(t.der, t.izq), largo(t.izq, t.arriba)];
+      expect.soft(Math.max(...lados) / Math.min(...lados), 'equilátero').toBeLessThanOrEqual(1.01);
+      for (const v of [t.arriba, t.der, t.izq]) expect.soft(Math.abs(largo(v, c) - c.r), 'el vértice toca el círculo').toBeLessThanOrEqual(1);
+      expect.soft(c.r * 2, 'ancho de la figura').toBeGreaterThanOrEqual(170);
+      expect.soft(Math.abs(c.x - width / 2), 'figura centrada').toBeLessThanOrEqual(1);
+      for (const [nombre, f] of /** @type {const} */ ([['círculo', c], ['triángulo', t]])) {
+        expect.soft(f.linea, nombre).toBe('rgb(240, 235, 227)');
+        expect.soft(f.continua, `${nombre} en línea continua`).toBe(true);
+        expect.soft(f.relleno, `${nombre} sin relleno`).toBe('none');
+        expect.soft(f.grosor, `${nombre}: grosor`).toBeGreaterThanOrEqual(1);
+        expect.soft(f.alfa, `${nombre}: se distingue del fondo`).toBeGreaterThanOrEqual(0.3);
+        expect.soft(f.alfa, `${nombre}: sutil`).toBeLessThanOrEqual(0.5);
+      }
+      expect(puntos.length, 'tres puntos y nada más').toBe(3);
+      [t.arriba, t.der, t.izq].forEach((v, i) => {
+        expect.soft(largo(puntos[i], v), 'el punto está en su vértice').toBeLessThanOrEqual(1);
+        expect.soft(puntos[i].r, 'radio del punto').toBeGreaterThanOrEqual(1.8);
+        expect.soft(puntos[i].r, 'radio del punto').toBeLessThanOrEqual(12);
+        expect.soft([puntos[i].relleno, puntos[i].borde], 'punto lleno, sin borde').toEqual(['rgb(240, 235, 227)', 'none']);
+        expect.soft(puntos[i].alfa, 'el punto se ve más que la línea').toBeGreaterThan(c.alfa);
+      });
+    });
+  }
+
+  for (const [width, height] of [[568, 320], [667, 331], [844, 390], [932, 430], [1024, 600], [1024, 768], [1180, 820], [1366, 650], [1440, 900], [1920, 950], [2560, 1300]]) {
+    test(`S15.g — los tres ideales en los vértices a ${width}×${height}`, async ({ page }) => {
+      await page.setViewportSize({ width, height });
+      await page.goto('/');
+      const { circulo: c, triangulo: t, libertad, igualdad, fraternidad } = await figura(page);
+      expect(c && t, 'hay círculo y triángulo').toBeTruthy();
+      if (!c || !t) return;
+      expect.soft(Math.abs((igualdad.titulo.izq + igualdad.titulo.der) / 2 - t.arriba.x), '«Igualdad» centrada en el vértice').toBeLessThanOrEqual(2);
+      expect.soft(t.arriba.y - igualdad.abajo, '«Igualdad» por encima del vértice').toBeGreaterThanOrEqual(8);
+      expect.soft(t.arriba.y - igualdad.abajo, '«Igualdad» cerca del vértice').toBeLessThanOrEqual(100);
+      expect.soft(c.x - c.r - libertad.der, 'aire entre «Libertad» y el círculo').toBeGreaterThanOrEqual(12);
+      expect.soft(fraternidad.izq - c.x - c.r, 'aire entre el círculo y «Fraternidad»').toBeGreaterThanOrEqual(12);
+      expect.soft(Math.abs(libertad.titulo.arriba - fraternidad.titulo.arriba), 'títulos a la misma altura').toBeLessThanOrEqual(1);
+      for (const [nombre, ideal, vertice] of /** @type {const} */ ([['Libertad', libertad, t.izq], ['Fraternidad', fraternidad, t.der]])) {
+        expect.soft(vertice.y, `el vértice queda debajo del comienzo de «${nombre}»`).toBeGreaterThanOrEqual(ideal.arriba);
+        expect.soft(vertice.y, `el vértice queda encima del final de «${nombre}»`).toBeLessThanOrEqual(ideal.abajo);
+      }
+    });
+  }
+
   test('S15.d — con muesca, de costado: hero y mar a sangre, texto a salvo', async ({ page }) => {
     const [width, height, muesca] = [844, 390, 59];
     await page.setViewportSize({ width, height });

@@ -328,6 +328,7 @@ const encender = async () => {
   try { preparar(programas); } catch { gl = null; return; }
   medirLienzo();
   mar.append(lienzo);
+  lienzo.getBoundingClientRect(); /* fija el opacity 0 de partida: sin esto a veces aparecía de golpe */
   vivo = true;
   arrancar();
 };

@@ -23,13 +23,10 @@ test.describe('S14 — El mar en movimiento', () => {
     await page.goto('/');
     await needsGpu(page);
     await page.waitForTimeout(3200); // termina la intro (S10)
-    await scrollTo(page, await page.evaluate(() => document.querySelector('#presentacion').getBoundingClientRect().top + scrollY), 600);
-    await expect(page.locator('.mar canvas')).toHaveCount(1);
+    await scrollTo(page, await page.evaluate(() => document.querySelector('#presentacion').getBoundingClientRect().top + scrollY), 0);
+    // El brillo se mira desde antes de que aparezca el mar: el paso de la imagen fija al movimiento tampoco puede destellar.
     const brightness = [];
-    for (let i = 0; i < 4; i++) {
-      const { count, bad } = await lowContrast(page, MIN_CONTRAST);
-      expect(count).toBeGreaterThan(0);
-      expect(bad).toEqual([]);
+    for (let i = 0; i < 14; i++) {
       const png = (await page.screenshot()).toString('base64');
       brightness.push({
         t: Date.now(),
@@ -47,6 +44,13 @@ test.describe('S14 — El mar en movimiento', () => {
           return sum / 4096;
         }, png),
       });
+      await page.waitForTimeout(350);
+    }
+    await expect(page.locator('.mar canvas')).toHaveCSS('opacity', '1');
+    for (let i = 0; i < 4; i++) {
+      const { count, bad } = await lowContrast(page, MIN_CONTRAST);
+      expect(count).toBeGreaterThan(0);
+      expect(bad).toEqual([]);
       await page.waitForTimeout(500);
     }
     for (let i = 1; i < brightness.length; i++) {

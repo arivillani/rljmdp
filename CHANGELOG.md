@@ -2,6 +2,14 @@
 
 Lo más nuevo arriba. Cada tarea cerrada suma su línea.
 
+## 25/12/2026
+
+### El círculo y el triángulo
+- «Principios» muestra un círculo entero con el triángulo equilátero adentro, en línea continua. Antes el círculo eran unos arcos de puntos que en el celular no se veían.
+- Libertad, Igualdad y Fraternidad vuelven a estar en los vértices en toda pantalla más ancha que alta. Con el último cambio habían quedado en fila con el celular de costado, y en algunas computadoras el texto rozaba el triángulo.
+- Un punto lleno marca cada vértice, como los ∴ de «R∴ L∴». Lo propuso el agente `simbolismo`, para que la figura no se confunda con el emblema de Alcohólicos Anónimos.
+- El mar en movimiento aparece de a poco sobre la imagen fija. Antes aclaraba un 30 % en un segundo y medio, y a veces de golpe.
+
 ## 23/12/2026
 
 ### Se adapta a cualquier pantalla

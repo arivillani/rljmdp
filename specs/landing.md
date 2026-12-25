@@ -238,7 +238,7 @@ Criterios:
 - S14.d — El texto conserva contraste WCAG ≥ 7:1 contra el píxel más claro que tiene detrás, con la imagen fija y con el mar en movimiento.
 - S14.e — La tormenta baja con el recorrido: `.mar` expone `--tormenta`, que vale 1 al empezar `presentacion`, nunca sube al avanzar y es ≤ 0,15 en `contacto`.
 - S14.f — Con `prefers-reduced-motion: reduce`, sin JavaScript o sin WebGL, se ve una imagen fija del mismo mar y no corre ninguna animación en las secciones.
-- S14.g — Sin destellos: ningún cambio brusco de luz. El brillo medio del mar varía menos de 10 % por segundo.
+- S14.g — Sin destellos: ningún cambio brusco de luz. El brillo medio del mar varía menos de 10 % por segundo, también cuando la imagen fija da paso al mar en movimiento.
 - S14.h — Liviano: el mar se dibuja a 1280 px de ancho como máximo, a 30 cuadros por segundo como máximo, y se detiene con la pestaña oculta o cuando no se ve. Publicados: HTML + CSS ≤ 80 KB, `js/mar.js` ≤ 20 KB, imágenes nuevas ≤ 600 KB en total.
 - S14.i — Sin scroll horizontal en ningún viewport de S2.d, y sin pedidos fuera del propio origen (S6.b).
 
@@ -257,3 +257,5 @@ Criterios:
 - S15.c — Con el celular de costado (667×331, 844×390 y 932×380) se usa el ancho: en `presentacion`, `taller`, `historia`, `yrurtia`, `acercarse` y `preguntas` el título queda a la izquierda y el texto a su derecha, a la misma altura, en una columna de al menos el 45 % del ancho. En `progreso`, el lema entra en la misma pantalla que el templo, sin pisarlo. En `contacto`, título y texto quedan centrados en la pantalla (±1 px).
 - S15.d — En celulares con muesca, de costado, el hero y el mar llegan a los dos bordes y ningún texto queda debajo de la muesca.
 - S15.e — Con un navegador de 2021, que ignora `svh`, `lvh`, `overflow: clip` y los rangos `(width <= …)` en `@media`, la página publicada se adapta igual: se cumplen S15.a y S15.b a 390×844 y 844×390.
+- S15.f — En `principios`, el trazado es un círculo entero con un triángulo equilátero (±1 %) adentro, que lo toca con sus tres vértices (±1 px); los dos en línea continua, y se distinguen del fondo en cualquier tamaño (pedido de Ariel: «se daño la geometría del triangulo», «el triángulo y el círculo ya no parecen tal»). Mide al menos 170 px de ancho y está centrado (±1 px). Tres puntos llenos marcan los vértices, como los ∴ de «R∴ L∴»: distinguen la figura del emblema de Alcohólicos Anónimos (revisión de `simbolismo`). El centro queda vacío.
+- S15.g — En toda pantalla apaisada, los tres ideales están en los vértices: «Igualdad» centrada sobre el de arriba (±2 px), entre 8 y 100 px por encima; «Libertad» y «Fraternidad» a los lados de los de abajo, con los títulos a la misma altura, el vértice dentro del alto de su texto y al menos 12 px de aire hasta el círculo.
